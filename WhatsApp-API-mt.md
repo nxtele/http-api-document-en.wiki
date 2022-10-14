@@ -50,137 +50,137 @@ preview_url | boolean | N | - | Whether preview url，` true or false. URL needs
 
 2. Image：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-image | JsonObject| 否 | [参照请求示例](#图片消息请求示例)  | 图片消息内容，type=image必填
+image | JsonObject| required if `type=image` | [Example](#Image)  |  
 
-- image object参数：
+- image object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-link | String | 否（与id 二选一） | - | 图片的URL链接。必须是 HTTP/HTTPS URLs。
-id | String | 否（与link 二选一） | - | 图片的存储ID，通过Media接口上传文件后获得。
-caption | String | 否 | - | 图片描述
+link | String | either this or id | - |  HTTP/HTTPS URLs。
+id | String | either this or link| - | Image ID，Get via image upload api.
+caption | String | N | - | Image description
 
 ***
 
-3. 视频消息参数：
+3. Video Message
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
 video | JsonObject| 否 | [参照请求示例](#视频消息请求示例)  | 视频消息内容，type=video必填
 
 - video object参数：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-link | String | 否（与id 二选一） | - | 视频文件的URL链接。必须是 HTTP/HTTPS URLs。
-id | String | 否（与link 二选一） | - | 视频文件的存储ID，通过Media接口上传文件后获得。
-caption | String | 否 | - | 视频描述
+link | String | either this or id | - | HTTP/HTTPS URLs
+id | String | either this or link | - | Video file ID, get via media upload api
+caption | String | N | - | Video description
 
 ***
 
-4. 音频消息参数：
+4. Audio
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-audio | JsonObject| 否 | [参照请求示例](#音频消息请求示例)  | 音频消息内容，type=audio必填
+audio | JsonObject| Yes if `type=audio` | [Example](#音频消息请求示例)  | 
 
-- audio object参数：
+- audio object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-link | String | 否（与id 二选一） | - | 音频文件的URL链接。必须是 HTTP/HTTPS URLs。
-id | String | 否（与link 二选一） | - | 音频文件的存储ID，通过Media接口上传文件后获得。
+link | String | either this or id | - |  HTTP/HTTPS URLs
+id | String | either this or link| - | Audio file id, get via media upload api
 
 ***
 
-5. 文档消息参数：
+5. Document Message
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-document | JsonObject| 否 | [参照请求示例](#文档消息请求示例)  | 文档消息内容，type=document必填
+document | JsonObject| Yes if `type=document` | [Example](#文档消息请求示例)  | 
 
-- document object参数：
+- document object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-link | String | 否（与id 二选一） | - | 文档文件的URL链接。必须是 HTTP/HTTPS URLs。
-id | String | 否（与link 二选一） | - | 文档文件的存储ID，通过Media接口上传文件后获得。
-filename | String | 否 | - | 文档文件名称。
+link | String | either this or id | - | HTTP/HTTPS URLs
+id | String | either this or link | - | Document file id, get via media upload api
+filename | String | N | - | Document name
 
 ***
 
-6. 位置消息参数：
+6. Location Message
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-location | JsonObject| 否 | [参照请求示例](#位置消息请求示例)  | 位置消息内容，type=location必填
+location | JsonObject| yes if `type=location` | [Example](#位置消息请求示例)  | 
 
-- location object参数：
+- location object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-longitude | Double | 是 | - | 经度信息。
-latitude | Double | 是 | - | 维度信息。
-name | String | 否 | - | 位置的名称。
-address | String | 否 | - | 位置的详细地址信息。
+longitude | Double | Y | - | 
+latitude | Double | Y | - | 
+name | String | N | - | name
+address | String | N | - | detail
 
-7. 贴图表情消息参数：
+7. sticker Message：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-sticker | JsonObject| 否 | [参照请求示例](#贴图表情消息请求示例)  | 贴图表情消息内容，type=sticker必填
+sticker | JsonObject| Yes if `type=sticker` | [Example](#贴图表情消息请求示例)  | 
 
-- sticker object参数：
+- sticker object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-link | String | 否（与id 二选一） | - | 贴图表情文件的URL链接。必须是 HTTP/HTTPS URLs。
-id | String | 否（与link 二选一） | - | 贴图表情文件的存储ID，通过Media接口上传文件后获得。
+link | String | either this or id | - | HTTP/HTTPS URLs
+id | String | either this or link | - | Sticker file id, get via media upload api
 
 ***
 
-8. 模板消息参数：
+8. Template Message
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-template | JsonObject| 否 | [参照请求示例](#模板消息请求示例)  | 模板消息内容，type=template必填
+template | JsonObject| Yes if `type=template` | [Example](#模板消息请求示例)  | 
 
-- template object参数：
+- template object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-name | String | 是 | - | 模板名称。
-language | JsonObject | 是 | - | 模板语言设置信息。
-components | array[component JsonObject] | 否 | - | 模板内组件的变量设置信息序列。
+name | String | Y | - | 
+language | JsonObject | Y | - | 
+components | array[component JsonObject] | N | - | 
 
-- language object参数：
+- language object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-code | String | 是 | - | 语言代码，[参照支持的模板语言](#模板语言)。
-policy | String | 是 | - | 固定值为deterministic。
+code | String | Y | - | language code [All languages](#模板语言)。
+policy | String | Y | - | must be: `deterministic`
 
-- component object参数：
+- component object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-type | String | 是 | - | 组件类型，可以是header，body，button <br> 1）当type=header时，设置模板头部的变量信息；<br>2）当type=body时，设置模板内容的变量信息；<br>3）当type=button时，设置模板按钮的变量信息
-sub_type | String | 否 | - | 所创建的按钮类型，仅type=button时为必须，可以是url, quick_reply。type为其它类型时无该项。
-index | String | 否 | - | 按钮的位置索引，仅type=button时为必须，仅type=button时为必须，按钮的序号，值域是0-2。
-parameters | array[parameter JsonObject] | 否 | - | 组件参数列表。
+type | String | Y | - | Component type, could be: header，body，button <br> 1）when type=header, set template header parameters <br>2）when type=body setting template content parameters; <br>3）when type=button, setting template buttion parameters
+sub_type | String | yes if `type=button` | - | Button type: url, quick_reply
+index | String | yes if `type=button` | - | index of button, 0-2。
+parameters | array[parameter JsonObject] | N | - | 
 
-- parameter object参数：
+- parameter object
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-type | String | 是 | - | 其中：<br>1）当component object的 type=header时，可以为text，image，video，document；<br>2）当component object的 type=body时，取值为text； <br>3）当component object的 type=button且sub_type=url时，取值为text；当component object的 type=button且sub_type= quick_reply时，取值为payload
-text | String | 否 | - | 仅type= text时为必须，设置对应参数的文本内容。type为其它类型时无该项
-payload | String | 否 | - | 仅type= payload时为必须，设置对应参数的负载内容，payload object定义参照视频消息。type为其它类型时无该项
-image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数的图片内容，image object定义参照图片消息。type为其它类型时无该项
-video | JsonObject | 否 | - | 仅type= video时为必须，设置对应参数的视频内容，video object定义参照视频消息。type为其它类型时无该项
-document | JsonObject | 否 | - | 仅type= document时为必须，设置对应参数的文档内容，document object定义参照文档消息。type为其它类型时无该项
+type | String | Y | - | <br>1）When component object, type=header, shoule be: text，image，video，document；<br>2）When component object, type=body, shoule be text； <br>3）When component object type=button and sub_type=url, shoule be: text；When component object  type=button and sub_type= quick_reply, shoule be payload
+text | String | Yes if `type= text` | - | Text content
+payload | String | Yes if `type= payload` | - | refer to video 
+image | JsonObject | Yes if `type= image` | - | image object
+video | JsonObject | Yes if `type= video` | - | video object
+document | JsonObject | Yes if `type= document` | - | document object
 
 ## Request Example
 
