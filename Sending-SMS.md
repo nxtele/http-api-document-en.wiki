@@ -14,7 +14,7 @@
 ```
 curl -d "appkey=1&secretkey=2&phone=123&content=abc" http://api2.nxcloud.com/api/sms/mtsend
 ```
-- Request example [HTTP form commit](https://github.com/nxtele/http-api-document/wiki/HTTP表单方式提交)、[C#请求短信接口代码示例](https://github.com/nxtele/http-api-document/wiki/C%23-短信发送接入代码示例)
+- Request example [HTTP form commit](https://github.com/nxtele/http-api-document/wiki/HTTP表单方式提交)、[C# code example](https://github.com/nxtele/http-api-document/wiki/C%23-短信发送接入代码示例)
 ![postman example](https://images.gitee.com/uploads/images/2021/0624/171916_82b515b9_4760078.jpeg "Dingtalk_2021062417\1539.jpg")
 
 
