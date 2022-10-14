@@ -37,7 +37,7 @@ type | String | y | text | Supporting following: <br> 1. text <br> 2. image <br>
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-text | JsonObject| N | [Example](#文本消息请求示例) | Terxt content，must set `type=text`
+text | JsonObject| Yes if `type=text` | [Example](#Text Message) | Text content
 
 - text object parameters：
 
@@ -68,9 +68,9 @@ caption | String | N | - | Image description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-video | JsonObject| 否 | [参照请求示例](#视频消息请求示例)  | 视频消息内容，type=video必填
+video | JsonObject| Yes if `type=video` | [Examples](#视频消息请求示例)  | 
 
-- video object参数：
+- video object
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
