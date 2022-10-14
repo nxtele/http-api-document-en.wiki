@@ -182,10 +182,10 @@ image | JsonObject | 否 | - | 仅type= image时为必须，设置对应参数�
 video | JsonObject | 否 | - | 仅type= video时为必须，设置对应参数的视频内容，video object定义参照视频消息。type为其它类型时无该项
 document | JsonObject | 否 | - | 仅type= document时为必须，设置对应参数的文档内容，document object定义参照文档消息。type为其它类型时无该项
 
-## 请求示例
+## Request Example
 
-### 文本消息请求示例
-body（application/json） 参数：
+### Text Message
+body（application/json）
 ```json
 {
     "appkey": "f543ertg",
@@ -201,8 +201,8 @@ body（application/json） 参数：
 }
 ```
 
-### 图片消息请求示例
-body（application/json） 参数：
+### Image Message
+body（application/json）
 ```json
 {
     "appkey": "f543ertg",
@@ -218,8 +218,8 @@ body（application/json） 参数：
 }
 ```
 
-### 视频消息请求示例
-body（application/json） 参数：
+### Video Message
+body（application/json） 
 ```json
 {
     "appkey": "f543ertg",
@@ -235,8 +235,8 @@ body（application/json） 参数：
 }
 ```
 
-### 音频消息请求示例
-body（application/json） 参数：
+### Audoi Message
+body（application/json）
 ```json
 {
     "appkey": "f543ertg",
@@ -251,8 +251,8 @@ body（application/json） 参数：
 }
 ```
 
-### 文档消息请求示例
-body（application/json） 参数：
+### Document Message
+body（application/json） 
 ```json
 {
     "appkey": "f543ertg",
@@ -268,8 +268,8 @@ body（application/json） 参数：
 }
 ```
 
-### 贴图表情消息请求示例
-body（application/json） 参数：
+### Emoji Message 
+body（application/json） Parameters
 ```json
 {
     "appkey": "f543ertg",
@@ -284,8 +284,8 @@ body（application/json） 参数：
 }
 ```
 
-### 位置消息请求示例
-body（application/json） 参数：
+### Location Message Example
+body（application/json） parameters：
 ```json
 {
     "appkey": "f543ertg",
@@ -297,15 +297,15 @@ body（application/json） 参数：
     "location": {
         "latitude": "22.550802897696343",
         "longitude": "113.93844723701477",
-        "name": "广东深圳",
-        "address": "科兴科学园"
+        "name": "xxxx",
+        "address": "yyyy"
     }
 }
 ```
-### 模板消息请求示例
-- 模板消息（参数模板消息）
+### Template Message Example
+- Template Parameter（Parameter Template Message）
 
-body（application/json） 参数：
+body (application/json) Parameters:
 ```json
 {
     "appkey": "f543ertg",
@@ -339,9 +339,9 @@ body（application/json） 参数：
 }
 ```
 
-- 模板消息（行动号召消息）
+- Template Message (行动号召消息)
 
-body（application/json） 参数：
+body（application/json） Parameters：
 ```json
 {
     "appkey": "f543ertg",
@@ -393,9 +393,9 @@ body（application/json） 参数：
 }
 ```
 
-- 模板消息（快速回复消息）
+- Template Mmessage( quick reply message)
 
-body（application/json） 参数：
+body (application/json) Parameters:
 ```json
 {
     "appkey": "f543ertg",
@@ -458,30 +458,30 @@ body（application/json） 参数：
 }
 ```
 
-## 响应参数
+## Resposnse parameter
 
-参数名 | 类型 | 说明
+Name | Type | Memo
 -- | -- | --
-code | Integer | 结果编码
-data | JsonObject | 请求结果
-message | String | 请求结果说明
+code | Integer | integer code
+data | JsonObject | response object
+message | String | result text
 
-- data object参数：
+- data object：
 
-参数名 | 类型 | 说明
+Name | Type | Memo
 -- | -- | --
-messaging_product | String | 通信通道类型
-messages | array[message JsonObject] | 消息序列
+messaging_product | String | product type
+messages | array[message JsonObject] | message object
 
 - message object参数：
 
-参数名 | 类型 | 说明
+Name | Type | Memo
 -- | -- | --
-id | String | 系统生成的唯一的ID
+id | String | unique ID
 
-## 响应示例
+## Response Example
 
-### 成功示例
+### Success Example
 ```json
 {
     "code": 0,
@@ -497,7 +497,7 @@ id | String | 系统生成的唯一的ID
 }
 ```
 
-### 失败示例
+### Fail example
 ```json
 {
     "code": -1,
@@ -506,24 +506,24 @@ id | String | 系统生成的唯一的ID
 }
 ```
 
-## 响应码说明
+## Response code
 
-code | message | 解决办法
+code | message | memo
 -- | -- | --
-0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9003 | 应用不存在/不可用 | 联系业务人员处理云平台应用创建/禁用问题
-9004 | 应用没有对应国家报价 | 联系业务人员处理应用报价问题
-9005 | 账号余额不足 | 请联系业务人员充值
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+0 | success | 
+-1 | fail | please contact noc
+1000~100X | invalid sign | please check api sign
+9000 | invalid parameters | Missing parameters
+9001 | system error | please contact noc
+9002 | wrong business phone number | please check the business wa number
+9003 | app not available | please contact sales
+9004 | no price | please contact sales
+9005 | no credit | please contact sales
+9006 | whatsapp not bind to any app| please contact noc
 
-## 模板语言
+## Template Language
 
-语言 | 代码 |   | 语言 | 代码 |   | 语言 | 代码
+Language | Code |   | Language | Code |   | Language | Code
 -- | -- | -- | -- | -- | -- | -- | --
 Afrikaans | af |   | Greek | el |   | Portuguese (BR) | pt_BR
 Albanian | sq |   | Gujarati | gu |   | Portuguese (POR) | pt_PT
