@@ -2,7 +2,7 @@
 
 > 160 chars per charging unit; calculate after adding signature into content (if more than 160 chars, charging per 154 chars)
 
-> GSM7 basic characters, each char count as 1; GSM7 extension characters, each char count as 2.
+> GSM7 basic characters, each char counts as 1; GSM7 extension characters, each char counts as 2.
 
 **For sms content contains non-GSM7 characters (Chinese, Japanese, ...)**
 
