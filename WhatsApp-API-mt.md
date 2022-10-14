@@ -1,25 +1,24 @@
-# 发送消息
-通过API发起WhatsApp号码消息发送服务
+# Sending whatsapp message
+Sending whatapp message via http api.
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
 - Content-Type：`applicatin/json`
-- 需要鉴权：`是`
 
-## 鉴权机制
+## Security Mech
 
-鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
 
-## 请求参数
+## Paremeters
 
-### header参数：
+### headers
 
-| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| **name** | **type** | **optional** | **example**               | **memo**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
-| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | mt                               | WhatsApp业务操作，取固定值“mt”                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| accessKey    | String       | no           | fme2na3kdi3ki                    | your app id from nxcloud.com                                                 |
+| ts           | String       | no           | 1655710885431                    | Current timestamp, between 60 seconds, or will fail |
+| bizType      | String       | no           | 2                                | WhatsApp business type, please set to 2                      |
+| action       | String       | no           | mt                               | WhatsApp business operation, please set to mt                     |
+| sign         | String       | no           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 ### body参数：
 
