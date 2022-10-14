@@ -3,7 +3,7 @@
 
 短信
 * [短信计费标准](https://github.com/nxtele/http-api-document-en/wiki/%E8%AE%A1%E8%B4%B9%E6%A0%87%E5%87%86)
-* [短信下行发送](https://github.com/nxtele/http-api-document-en/wiki/短信下行发送)
+* [Sending SMS](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
 * [短信回填率上报](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
 * [短信回执回调](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
 * [短信记录查询](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
