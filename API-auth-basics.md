@@ -40,7 +40,7 @@ Call nxcloud.com API need this siganiture. <br /> Please use **`hex(md5(headersS
    1. skip it if body is empty. (When uploading files)
    1. the json body used in the final request, and calc the sign, must be the same one,
 3. **accessSecretStr**：your access secret，ends with `&accessSecret=YOUR_ACCESS_SECRET`. Notice, `Access Secret` only use to calc final sign, no need to put into the call body.
-3. using **MD5** to get final string **hex to Lower Case**.
+3. using `MD5` `hex` and `Lower Case`.
 
 <br/>
 
@@ -135,30 +135,30 @@ public static void Main() {
 /**
  * sign
  *
- * @param headers      请求头中的公共参数
- * @param body         body中的json字符串
- * @param accessSecret 秘钥
+ * @param headers      
+ * @param body         
+ * @param accessSecret 
  * @return
  */
 public static string calcSign(IDictionary<string, string> headers, String body, string accessSecret) {
     StringBuilder str = new StringBuilder();
     
-    // step1: 拼接header参数
+    // step1: header
     str.Append("accessKey=").Append(headers["accessKey"]).Append("&action=").Append(headers["action"])
         .Append("&bizType=").Append(headers["bizType"]).Append("&ts=").Append(headers["ts"]);
     Console.WriteLine("step1: {0}", str); // step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
     
-    // step2: 拼接body参数
+    // step2: body
     if (!string.IsNullOrEmpty(body)) {
         str.Append("&body=").Append(body);
     }
-    Console.WriteLine("step2: {0}", str); // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"牛小信","id":10001}
+    Console.WriteLine("step2: {0}", str); // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"xxx","id":10001}
     
-    // step3: 拼接accessSecret
+    // step3: accessSecret
     str.Append("&").Append("accessSecret=").Append(accessSecret);
-    Console.WriteLine("step3: {0}", str); // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"牛小信","id":10001}&accessSecret=abciiiko2k3
+    Console.WriteLine("step3: {0}", str); // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"xxx","id":10001}&accessSecret=abciiiko2k3
     
-    // step4: MD5算法加密,结果转换成十六进制小写
+    // step4: MD5 hex lowercase
     MD5 md5 = MD5.Create();
     byte[] bytes = md5.ComputeHash(Encoding.UTF8.GetBytes(str.ToString()));
     StringBuilder result = new StringBuilder();
@@ -190,32 +190,23 @@ $accessSecret = "abciiiko2k3";
 $sign = calcSign($headers, $body, $accessSecret);
 echo "sign=" . $sign; // sign=7750759da06333f20d0640be09355e34
 
-
-/**
-  * 计算sign签名
-  *
-  * @param headers      请求头中的公共参数
-  * @param body         body中json字符串
-  * @param accessSecret 秘钥
-  * @return
-  */
 function calcSign($headers, $body, $accessSecret) {
-    // step1: 拼接header参数
+    // step1: header
     $str = "accessKey=".$headers['accessKey']."&action=".$headers['action']
         ."&bizType=".$headers['bizType']."&ts=".$headers['ts'];
     echo "step1: " . $str . "\n"; // step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
     
-    // step2: 拼接body参数
+    // step2: body
     if (!empty($body)) {
         $str = $str . "&body=" . $body;
     }
-    echo "step2: " . $str . "\n"; // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}
+    echo "step2: " . $str . "\n"; // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"xxx"}
     
     // step3: 拼接accessSecret
     $str = $str . "&accessSecret=" . $accessSecret;
-    echo "step3: " . $str . "\n"; // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}&accessSecret=abciiiko2k3
+    echo "step3: " . $str . "\n"; // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"xxx"}&accessSecret=abciiiko2k3
     
-    // step4: MD5算法加密,结果转换成十六进制小写
+    // step4: MD5 hex lowerCase
     $ret = md5($str);
     echo "step4: sign=" . $ret . "\n"; // step4: sign=7750759da06333f20d0640be09355e34
 
@@ -230,27 +221,22 @@ function calcSign($headers, $body, $accessSecret) {
 ### Python
 
 ```python
-'''
-计算sign签名
-headers      请求头中的公共参数
-body         body中json字符串
-accessSecret 秘钥
-'''
+
 def calc_sign(headers, body, accessSecret):
-    # step1: 拼接header参数
+    # step1: header
     string_raw = 'accessKey=' + str(headers['accessKey']) + '&action=' + str(headers['action']) + '&bizType=' + str(headers['bizType'])  + '&ts=' + str(headers['ts']) 
     print("step1:",string_raw); # step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
     
-    # step2: 拼接body参数
+    # step2: body
     if len(body) > 0:
         string_raw += '&body=' + body
-    print("step2:",string_raw); # step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id": 10001, "name": "牛小信"}
+    print("step2:",string_raw); # step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id": 10001, "name": "xxx"}
     
     # step3: 拼接accessSecret
     string_raw += '&accessSecret=' + accessSecret
-    print("step3:",string_raw); # step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id": 10001, "name": "牛小信"}&accessSecret=abciiiko2k3
+    print("step3:",string_raw); # step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id": 10001, "name": "xxx"}&accessSecret=abciiiko2k3
 
-    # step4: MD5算法加密,结果转换成十六进制小写
+    # step4: MD5 hex lowercase
     sign = hashlib.md5(string_raw.encode()).hexdigest()
     print("step4: sign=",sign); # step4: sign= d0c24a9886c629330d7f3f2056c65bc2
     return sign
@@ -258,9 +244,9 @@ def calc_sign(headers, body, accessSecret):
 
 headers = {'accessKey':'fme2na3kdi3ki','ts':'1655710885431','bizType':'1','action':'send'}
 
-params = {'id':10001,'name':'牛小信'}
+params = {'id':10001,'name':'xxx'}
 body = json.dumps(params, ensure_ascii=False)
-print("body=", body) # body= {"id": 10001, "name": "牛小信"}
+print("body=", body) # body= {"id": 10001, "name": "xxx"}
 
 accessSecret = 'abciiiko2k3'
 
@@ -284,14 +270,14 @@ func main() {
 	
 	postData := map[string]interface{}{
         "id": 10001,
-    	"name": "牛小信",
+    	"name": "xxx",
 	}
     bodyByte, err := json.Marshal(postData)
     if err != nil {
-      fmt.Printf("序列号错误 err=%v\n", err)
+      fmt.Printf("wrong err=%v\n", err)
     }
     body := string(bodyByte)
-	fmt.Println("body:", body) // body: {"id":10001,"name":"牛小信"}
+	fmt.Println("body:", body) // body: {"id":10001,"name":"xxx"}
 
     accessSecret := "abciiiko2k3"
 
@@ -300,18 +286,11 @@ func main() {
 }
 
 
-/**
- * 计算sign签名
- *
- * @param headers      请求头中的公共参数
- * @param body         body中json字符串
- * @param accessSecret 秘钥
- * @return
- */
+
 func calcSign(headers map[string]string, body string, accessSecret string) string {
     var build strings.Builder
     
-    // step1: 拼接header参数
+    // step1: header
     build.WriteString("accessKey=");
     build.WriteString(headers["accessKey"]);
     build.WriteString("&action=");
@@ -322,19 +301,19 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
     build.WriteString(headers["ts"]);
 	fmt.Println("step1:", build.String()) // step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
 	
-	// step2: 拼接body参数
+	// step2: body
 	if len(body) > 0 {
         build.WriteString("&body=");
         build.WriteString(body);
     }
-	fmt.Println("step2:", build.String()) // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}
+	fmt.Println("step2:", build.String()) // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"xxx"}
     
-    // step3: 拼接accessSecret
+    // step3: accessSecret
 	build.WriteString("&accessSecret=")
 	build.WriteString(accessSecret)
 	raw := build.String();
-	fmt.Println("step3:", raw) // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"牛小信"}&accessSecret=abciiiko2k3    
-    // step4: MD5算法加密,结果转换成十六进制小写
+	fmt.Println("step3:", raw) // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"id":10001,"name":"xxx"}&accessSecret=abciiiko2k3    
+    // step4: MD5 hex lowercase
     md5Result := md5.Sum([]byte(raw))
 	sign := fmt.Sprintf("%x", md5Result)
 	fmt.Println("step4: sign=", sign) // step4: sign= 7750759da06333f20d0640be09355e34
@@ -345,48 +324,48 @@ func calcSign(headers map[string]string, body string, accessSecret string) strin
 
 <br/>
 
-# 调用示例
+# Call example
 
-1. **设置参数值**
-- Header中的公共参数：
+1. **Setting parameters value**
+- Header：
    - `accessKey: fme2na3kdi3ki`
    - `bizType: 1`
    - `action: send`
    - `ts: 1655710885431`
-- body参数：
+- body：
 
-`{"name":"牛小信","id":10001}`
+`{"name":"xxx","id":10001}`
 
-2. **拼接Header、body、accessSecret**
+2. **Join Header、body、accessSecret**
 
-`accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"牛小信","id":10001}&accessSecret=abciiiko2k3`
+`accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"xxx","id":10001}&accessSecret=abciiiko2k3`
 
-3. **生成签名**
+3. **Sign**
 
-根据签名算法：`hex(md5(headersStr + bodyStr + accessSecretStr))` <br />进行MD5加密，得到的结果转为十六进制小写。sign:`87c3560d3331ae23f1021e2025722354`
+using: `hex(md5(headersStr + bodyStr + accessSecretStr))` <br />MD5 hex and lowercase。sign:`87c3560d3331ae23f1021e2025722354`
 
-4. **组装HTTP请求**
+4. **Do HTTP request**
 
-将签名加入到Header中，发起HTTP请求，最终请求Header、body如下：
+Add sign to Header, execute the request，final Header、body shoule be:
 
-- Header中的公共参数：
+- Header：
    - `accessKey: fme2na3kdi3ki`
    - `bizType: 1`
    - `action: send`
    - `ts: 1655710885431`
    - `sign: 87c3560d3331ae23f1021e2025722354`
-- body参数：
+- body：
 
-`{"name":"牛小信","id":10001}`
+`{"name":"xxx","id":10001}`
 
 <br/>
 
-# 常见错误码
+# Common error
 
-| **错误码** | **错误信息** | **错误原因/解决方案** |
+| **Error Code** | **Error Info** | **Memo** |
 | --- | --- | --- |
-| 1001 | 公共参数缺失 | Header中必须携带所有必填的公共参数 |
-| 1002 | 参数错误 | 检查Header和Body中的参数是否正确 |
-| 1003 | 无效签名 | 检查sign值签名计算是否有问题 |
-| 1004 | 时间戳已过期 | Header中ts参数有误，牛信服务端允许用户端请求最大时间误差为60秒 |
-| 1005 | 权限不足 | accessKey错误或当前账号没有相应业务的权限 |
+| 1001 | Missing parameter | Header must contains all required parameters|
+| 1002 | Wrong parameter | Check Header \ Body |
+| 1003 | Invalid sign | Check sign |
+| 1004 | Wrong timestamp | must between 60 seconds within standard timestamp |
+| 1005 | No privillage | accessKey wrong, or certain business type is not available |
