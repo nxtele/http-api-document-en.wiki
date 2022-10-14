@@ -74,9 +74,9 @@ DID号码
 * [发起号码检测并获取响应结果](https://github.com/nxtele/http-api-document-en/wiki/发起号码检测)
 
 WhatsApp
-* [发送消息](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
-* [标记入站消息已读](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
-* [上传媒体文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
-* [获取媒体文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
-* [删除媒体文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
+* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
+* [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
+* [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
+* [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
+* [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
 * [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
