@@ -22,15 +22,15 @@ curl -d "appkey=1&secretkey=2&phone=123&content=abc" http://api2.nxcloud.com/api
 
 |Name|Optional?|Type|Memo|
 |:----    |:---|:----- |-----   |
-|appkey   |no|string |短信应用appkey  |
-|secretkey   |no|string |短信应用secretkey  |
-|phone   |no|string |被叫号码(国码+手机号，比如：8615088888888),可以多个并且以","英文逗号隔开。如果是验证码通道的短信应用，不允许一次性提交超过5个号码  |
-|content   |no|string |短信内容,必须做urlencode(UTF-8)，内容最长1000个字符 |
-|source_address   |yes|string |sourceaddress/sender  |
-|sys_messageid   |yes|string |用户自定义messageid，长度为10-50位之间，类型【0-9a-zA-Z-】 |
-|short_link   |yes|string |短链，数据来自于短链列表；如果此处赋值，短信内容里面必须包含#1#才能起作用，请注意  |
-|linkVerbose   |yes|string |该参数设定的为是否收集用户点击行为，若选择收集用户点击行为，则可在控制台中查看点击了该短链接的号码信息。参数：1：收集；0：不收集。默认为收集|
-|dr_url   |yes|string |dr推送地址（如同时在短信应用上也配置有dr推送地址，优先推送dr给本接口配置的地址） ；（如果手机号码多于一个，此字段不生效，请联系noc，设置到具体的短信应用上） |
+|appkey   |no|string |sms app: appkey  |
+|secretkey   |no|string |sms app: secretkey  |
+|phone   |no|string |to phone numebr (country code + number，e.g：8615088888888)  |
+|content   |no|string |content, must urlencode(UTF-8) max length 1000 |
+|source_address   |yes|string |from, sourceaddress/sender  |
+|sys_messageid   |yes|string |messageid in your system, if not provided, will auto generate one for you, length 10~50, only contains [0-9a-zA-Z-] |
+|short_link   |yes|string |short link; should have short links in nxcloud before using it. Only works when content contains `#1#`|
+|linkVerbose   |yes|string |whether gather which number clicks the short link. 1 yes, 0 no. Default is no|
+|dr_url   |yes|string |dr webhook (this will override the webhook config in nxcloud console) only works for sending sms to single number |
 |ext   |yes|string |透传字段，该字段为自定义信息，在回执中会原样返回，仅支持http请求 |
 <!--|opt_entity_id   |yes|string |实体编号，当发送91方向的短信时需要填写 |
 |opt_template_id   |yes|string |模板编号，当发送91方向的短信时需要填写 |
