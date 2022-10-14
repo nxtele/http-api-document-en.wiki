@@ -1,4 +1,4 @@
-- C# 请求短信发送接口的示例代码，请参考
+- C# code example for sending sms
 ```
 using System;
 using System.Net;
@@ -11,12 +11,12 @@ namespace nxcloud
 {
     public class NxCloud
     {
-		// 注意！！！ 需要对 content 做 urlencode !!! HttpUtility.UrlEncode
+		//  content urlencode !!! HttpUtility.UrlEncode
         public static String send(String phone, String content, String appkey, String secretkey)
         {
-            Encoding myEncoding = Encoding.GetEncoding("UTF-8");  //选择编码字符集
+            Encoding myEncoding = Encoding.GetEncoding("UTF-8");  
             string data = "appkey=" + appkey + "&secretkey=" + secretkey + "&phone=" + phone + "&content=" + content;
-            byte[] bytesToPost = System.Text.Encoding.Default.GetBytes(data); //转换为bytes数据
+            byte[] bytesToPost = System.Text.Encoding.Default.GetBytes(data); 
 
             string responseResult = String.Empty;
             HttpWebRequest req = (HttpWebRequest)
