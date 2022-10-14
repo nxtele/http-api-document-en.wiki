@@ -6,7 +6,7 @@ Sending whatapp message via http api.
 
 ## Security Mech
 
-please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics)
 
 ## Paremeters
 
@@ -18,37 +18,37 @@ please refer to：[API signatures](https://github.com/nxtele/http-api-document/w
 | ts           | String       | no           | 1655710885431                    | Current timestamp, between 60 seconds, or will fail |
 | bizType      | String       | no           | 2                                | WhatsApp business type, please set to 2                      |
 | action       | String       | no           | mt                               | WhatsApp business operation, please set to mt                     |
-| sign         | String       | no           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | no           | 6e9506557d1f289501d333ee2c365826 | API sign，[How to sign](https://github.com/nxtele/http-api-document/wiki/API-auth-basics) |
 
-### body参数：
+### body：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-appkey | String | 是 | pem28kje | 应用appkey
-business_phone | String | 是 | 86158xxxx1795 | 消息发送方的WhatsApp号码，需要带国码。如86158xxxx1795
-messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-recipient_type | String | 是 | individual | 消息接收方类型，应用于WhatsApp消息的发送时，值必须为“individual”
-to | String | 是 | 86158xxxx1795 | 消息接收方的WhatsApp号码，需要带国码。如86158xxxx1795
-type | String | 是 | text | 支持以下消息类型的发送：<br> 1. text 文本<br> 2. image 图片<br> 3. video 视频<br> 4. audio 音频<br> 5. document 文档<br> 6. location 位置<br> 7. sticker 贴图表情<br> 8. template 模板<br>
+appkey | String | y | pem28kje | app key 
+business_phone | String | y | 86158xxxx1795 | From which WhatsApp business number, need country code. E.g. 62158xxxx1795
+messaging_product | String | y | whatsapp | must be whatsapp
+recipient_type | String | y | individual | must be individual
+to | String | y | 86158xxxx1795 | To which WhatsApp final number, need country code. E.g. 62158xxxx1795
+type | String | y | text | Supporting following: <br> 1. text <br> 2. image <br> 3. video <br> 4. audio <br> 5. document <br> 6. location <br> 7. sticker <br> 8. template <br>
 
-#### 消息类型
+#### Message Types
 
-1. 文本消息参数：
+1. Text：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-text | JsonObject| 否 | [参照请求示例](#文本消息请求示例) | 文本消息内容，type=text必填
+text | JsonObject| N | [Example](#文本消息请求示例) | Terxt content，must set `type=text`
 
-- text object参数：
+- text object parameters：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-body | String | 是 | - | 文本消息体，可以包含 URL 或者格式化标 识。 格式化标识说明如下： 加粗：*需要加粗的文字*，如 Your total is *$10.50*. 斜体：_需要斜体的文字_，如 Your total is _$10.50_. 划线：~需要划线的文字~，如 Your total is ~$10.50~.
-preview_url | boolean | 否 | - | 是否开启 URL 预览，`设置为 true 为开启预 览，设置为 false 为关闭预览。URL 需是以http://或者https://开头，后续以域名表达 的链接地址信息（不识别以 IP 地址表达的 链接地址）。URL 预览是 WhatsApp 客户端 支持的消息呈现功能`
+body | String | Y | - | Text, could contains URL or formating char. Formatting: Block：*Text need to block*，E.g. Your total is *$10.50*. Italic：_Text need italic_, E.g. Your total is _$10.50_. Delete Line：~Text~，如 Your total is ~$10.50~.
+preview_url | boolean | N | - | Whether preview url，` true or false. URL needs start with http:// or https://, only domain name supported, pure ip address not support. URL preview will be in whatsapp app`
 
 ***
 
-2. 图片消息参数：
+2. Image：
 
 参数名 | 类型 | 必选 | 示例值 | 说明
 -- | -- | -- | -- | --
