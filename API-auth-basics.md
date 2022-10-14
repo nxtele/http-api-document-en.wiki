@@ -1,72 +1,72 @@
-# 请求方式
-- 必须是**application/json**请求
-- 必须是**application/json**请求
-- 必须是**application/json**请求
+# Request Method
+- Must **application/json** !!
+- Must **application/json** !!
+- Must **application/json** !!
 <br/>
 
 
-# 公共参数
+# Public Parameters
 
-调用API接口时请求头Header中必须传入的参数，目前支持的公共参数有：
+API calls must contain these http headers.
 
-| **参数名称** | **参数类型** | **是否必填** | **示例值** | **参数描述** |
+| **Name** | **Type** | **Optional** | **Example** | **Memo** |
 | --- | --- | --- | --- | --- |
-| accessKey | String | 是 | fme2na3kdi3ki | 用户身份标识 |
-| ts | String | 是 | 1655710885431 | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType | String | 是 | 1 | [业务类型](#hGhKK) |
-| action | String | 是 | send | API接口方法，参数值参照各API接口文档中的说明 |
-| sign | String | 是 | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](#yFiqL) |
+| accessKey | String | no | fme2na3kdi3ki | Customer level access key, identify single nxcloud.com customer |
+| ts | String | no | 1655710885431 | Current timestamp in ms, must between 60 seconds with standard time. |
+| bizType | String | no | 1 | [business type](#hGhKK) |
+| action | String | no | send | API business operation, refer to each single api description |
+| sign | String | no | 6e9506557d1f289501d333ee2c365826 | API signature，[Sign algorithm](#yFiqL) |
 
 <br/>
 <a name="hGhKK"></a>
 
-**bizType参数说明：**
+**bizType Parameters**
 
-| **参数值** | **业务描述** |
+| **Value** | **Memo** |
 | --- | --- |
-| 1 | 号码检测 |
-| 2 | whatsapp业务 |
+| 1 | Phone number detection |
+| 2 | whatsapp messages |
 
 <a name="yFiqL"></a>
 
 <br/>
 
-# 签名算法
+# Sign algorithm
 
-为了防止API调用过程中被恶意篡改，调用API接口都需要携带请求签名。开放平台服务端会根据请求参数，对签名进行验证，签名不合法的请求将会被拒绝。<br />签名算法为：**`hex(md5(headersStr + bodyStr + accessSecretStr))`**，签名说明：
+Call nxcloud.com API need this siganiture. <br /> Please use **`hex(md5(headersStr + bodyStr + accessSecretStr))`**
 
-1. **headersStr** ：取全部必传的header参数（除了`sign`以外），字段排序按ASCII码升序，按`key=val`格式，字段之间以`&`拼接。得到拼接后字符串`accessKey=YOUR_ACCESS_KEY&action=ACTION&bizType=BIZ_TYPE&ts=CURRENT_TIMESTAMP`
-1. **bodyStr**：在上一步骤得到的字符串后拼接上 `&body=body中的json字符串`。注意事项：
-   1. 如果body中的json字符串为null或者为空字符串，无需拼接，跳过该步骤
-   1. 计算签名时取的body中的json字符串一定要和实际发起请求时的body中的json串一样
-3. **accessSecretStr**：账号对应密钥，最后以`&accessSecret=YOUR_ACCESS_SECRET`结尾
-3. 使用**MD5算法**生成签名，MD5算法得到的字节流结果转换成**十六进制小写**
+1. **headersStr** ：All required fields (beside `sign`), sort ASCII asc, each as `key=val`, join with `&` to gt final string. `accessKey=YOUR_ACCESS_KEY&action=ACTION&bizType=BIZ_TYPE&ts=CURRENT_TIMESTAMP`
+1. **bodyStr**：then add `&body={'body1':''}`. Notice:
+   1. skip it if body is empty. (When uploading files)
+   1. the json body used in the final request, and calc the sign, must be the same one,
+3. **accessSecretStr**：your access secret，ends with `&accessSecret=YOUR_ACCESS_SECRET`. Notice, `Access Secret` only use to calc final sign, no need to put into the call body.
+3. using **MD5** to get final string **hex to Lower Case**.
 
 <br/>
 
-## 计算签名代码示例
+## Calc Sign Code example
 
 ### Java
 ```java
 /**
- * 生成接口参数签名demo
+ * demo
  */
 @Test
 public void generateSignDemo() {
-    // header参数
+    // header
     Map<String, String> headers = new HashMap<>(8);
     headers.put("accessKey", "fme2na3kdi3ki");
     headers.put("ts", "1655710885431");
     headers.put("bizType", "1");
     headers.put("action", "send");
 
-    // 业务参数
+    // business parameter
     JSONObject postData = new JSONObject();
     postData.put("id", 10001);
-    postData.put("name", "牛小信");
+    postData.put("name", "xxx");
     String body = postData.toString();
     
-    // accessKey对应的密码
+    // accessKey secret
     String accessSecret = "abciiiko2k3";
 
     String sign = calcSign(headers, body, accessSecret);
@@ -74,32 +74,32 @@ public void generateSignDemo() {
 }
 
 /**
- * 计算sign签名
+ * Sign
  *
- * @param headers      请求头中的公共参数
- * @param body         body中的json字符串
- * @param accessSecret 秘钥
+ * @param headers      
+ * @param body         body  json
+ * @param accessSecret secret
  * @return
  */
 private String calcSign(Map<String, String> headers, String body, String accessSecret) {
     StringBuilder raw = new StringBuilder();
 
-    // step1: 拼接header参数
+    // step1: join headers
     raw.append("accessKey=").append(headers.get("accessKey")).append("&action=").append(headers.get("action"))
             .append("&bizType=").append(headers.get("bizType")).append("&ts=").append(headers.get("ts"));
     log.info("step1: {}", raw); // step1: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431
 
-    // step2: 拼接body参数
+    // step2: join body
     if (StringUtils.isNotEmpty(body)) {
         raw.append("&body=").append(body);
     }
-    log.info("step2: {}", raw); // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"牛小信","id":10001}
+    log.info("step2: {}", raw); // step2: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"xxx","id":10001}
 
-    // step3: 拼接accessSecret
+    // step3: add accessSecret
     raw.append("&accessSecret=").append(accessSecret);
-    log.info("step3: {}", raw); // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"牛小信","id":10001}&accessSecret=abciiiko2k3
+    log.info("step3: {}", raw); // step3: accessKey=fme2na3kdi3ki&action=send&bizType=1&ts=1655710885431&body={"name":"xxx","id":10001}&accessSecret=abciiiko2k3
 
-    // step4: MD5算法加密,结果转换成十六进制小写
+    // step4: md5, hex, lower case
     String sign = DigestUtils.md5Hex(raw.toString());
     log.info("step4: sign={}", sign); // step4: sign=87c3560d3331ae23f1021e2025722354
 
@@ -114,17 +114,17 @@ private String calcSign(Map<String, String> headers, String body, String accessS
 ```csharp
 public static void Main() {
 
-    // Header参数
+    // Header
     Dictionary<string, string> headers = new Dictionary<string, string>();
     headers.Add("accessKey", "fme2na3kdi3ki");
     headers.Add("ts", "1655710885431");
     headers.Add("bizType", "1");
     headers.Add("action", "send");
 
-    // 业务参数
-    string body = "{\"name\":\"牛小信\",\"id\":10001}";
+    // business parameters
+    string body = "{\"name\":\"xxx\",\"id\":10001}";
 
-    // accessKey对应的秘钥
+    // accessKey secret
     string accessSecret = "abciiiko2k3";
     
     string sign = calcSign(headers, body, accessSecret);
@@ -133,7 +133,7 @@ public static void Main() {
 
 
 /**
- * 计算sign签名
+ * sign
  *
  * @param headers      请求头中的公共参数
  * @param body         body中的json字符串
