@@ -24,12 +24,12 @@ please refer to：[API signatures](https://github.com/nxtele/http-api-document/w
 
 name | type | required | example | memo
 -- | -- | -- | -- | --
-business_phone | String | Y | 86158xxxx1795 | 商户手机号码，需要带国码。如86158xxxx1795
-messaging_product | String | Y | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-Media-ID | String | Y | fd81acff-eea8-4d9d-acc9-6c62904d6615 | 媒体文件ID
+business_phone | String | Y | 86158xxxx1795 | Merchant mobile phone number with country code. Such as 86158xxxx1795
+messaging_product | String | Y | whatsapp | The channel for sending messages, when applied to the sending of WhatsApp messages, the value must be "whatsapp"
+Media-ID | String | Y | fd81acff-eea8-4d9d-acc9-6c62904d6615 | Media file ID
 
-## 请求示例
-body（application/json） 参数：
+## Request example
+body（application/json） parameters：
 ```json
 {
     "business_phone": "86158xxxx1795",
@@ -38,21 +38,21 @@ body（application/json） 参数：
 }
 ```
 
-## 响应参数
+## response parameter
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-code | Integer | 结果编码
-data | JsonObject | 请求结果
-message | String | 请求结果说明
+code | Integer | result code
+data | JsonObject | result encoding
+message | String | Description of request result
 
-- data object参数：
+- data object parameter：
 
-参数名 | 类型 | 说明
+parameter  | type  | illustrate
 -- | -- | --
-mime_type | String | 文件类型
-file_name | String | 文件名称
-url | String | 文件下载地址
+mime_type | String | file type
+file_name | String | file name
+url | String | File download address
 
 
 ## Response example
