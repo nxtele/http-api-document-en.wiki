@@ -1,5 +1,5 @@
 # webhook
-To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status reply)，[message reply](# message reply)）
+To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status reply)，[message reply](#message reply)）
 
 - URL：`webhook_url`
 - Method：`POST`
@@ -216,7 +216,7 @@ parameter | type | illustrate
 -- | -- | --
 video | JsonObject | [Refer to the request example](#Video message request example) video message content, there is a value when type=video
 
-- video object：
+- video object参数：
 
 parameter | type | illustrate
 -- | -- | --
@@ -264,7 +264,7 @@ parameter | type | illustrate
 -- | -- | --
 document | JsonObject | [Refer to the request example](#Documentation message request example) document message content, there is a value when type=document
 
-- document object：
+- document object参数：
 
 parameter | type | illustrate
 -- | -- | --
@@ -323,7 +323,7 @@ id | String | The id of the media store, which can be used to get the media link
       "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
       "text": {
-        "body": "Hello"
+        "body": "你好"
       },
       "timestamp": "1663053831",
       "type": "text"
@@ -497,10 +497,10 @@ id | String | The id of the media store, which can be used to get the media link
       "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
       "location": {
-        "address": "Shenzhen, Guangdong",
+        "address": "深圳市, 广东",
         "latitude": 22.550802897696343,
         "longitude": 113.93844723701477,
-        "name": "KFC",
+        "name": "KFC (肯德基)",
         "url": "http://www.kfc.com.cn"
       },
       "timestamp": "1663053163",
