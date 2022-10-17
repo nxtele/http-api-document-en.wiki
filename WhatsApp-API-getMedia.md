@@ -65,7 +65,7 @@ url | String | File download address
         "file_name": "c5e744fab2a3b69941ed3c64",
         "url": "https://goss.oss-cn-hongkong.aliyuncs.com/1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64?Expires=1663747602&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=EW1KaByzd3rybo2swNSEKkpF5Lk%3D"
     },
-    "message": "success"
+    "message": "请求成功"
 }
 ```
 
@@ -73,7 +73,7 @@ url | String | File download address
 ```json
 {
     "code": -1,
-    "message": "failure",
+    "message": "请求失败",
     "data": null
 }
 ```
