@@ -4,7 +4,7 @@ Sending whatapp message via http api.
 - Method：`POST`
 - Content-Type：`applicatin/json`
 
-## Security Mech
+## Api Auth
 
 please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics)
 
