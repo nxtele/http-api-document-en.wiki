@@ -1,12 +1,12 @@
-# 上传媒体文件
-通过API上传本地媒体文件到WhatsApp
+# Upload Media File
+Upload Media API
 - URL：`https://api2.nxcloud.com/api/wa/uploadMedia`
 - Method：`POST`
 - Content-Type：`multipart/form-data`
-- 需要鉴权：`是`
+- Need Basic Auth：`Yes`
 
-## 鉴权机制
-鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+## Basic Auth
+Please refer to：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
 
 ## 请求参数
 ### header参数：
