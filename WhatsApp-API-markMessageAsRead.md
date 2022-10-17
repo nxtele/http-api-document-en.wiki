@@ -1,23 +1,23 @@
-# 标记入站消息已读
-通过API标记WhatsApp商户号码的入站消息为已读状态
+# Mark inbound message as read
+Mark inbound messages from WhatsApp merchant numbers as read via API
 - URL：`https://api2.nxcloud.com/api/wa/markMessageAsRead`
 - Method：`POST`
 - Content-Type：`applicatin/json`
-- 需要鉴权：`是`
+- Authentication required：`yes`
 
-## 鉴权机制
-鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+## Authentication mechanism
+For authentication rules, please refer to the address:[API接口调用约定](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
-## 请求参数
-### header参数：
+## request parameters
+### header parameter：
 
-| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| **parameter name** | **type** | **required** | **example value**               | **illustrate**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
-| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | read                               | WhatsApp业务操作，取固定值“read”                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| accessKey    | String       | Yes           | fme2na3kdi3ki                    | User ID                                                 |
+| ts           | String       | Yes           | 1655710885431                    | The timestamp of the current request (unit is milliseconds), the Niuxin server allows the client to request a maximum time error of 60 seconds |
+| bizType      | String       | Yes           | 2                                | WhatsApp business type, fixed value "2"                     |
+| action       | String       | Yes           | read                               | WhatsApp business operation, take the fixed value "read"                   |
+| sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 | API input parameter signature，[signature algorithm](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
 ### body参数：
 
