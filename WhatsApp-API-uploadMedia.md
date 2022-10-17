@@ -13,20 +13,20 @@ Please refer to：[API signatures](https://github.com/nxtele/http-api-document/w
 
 | **Name** | **Type** | **Required** | **Example**               | **Memo**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | fme2na3kdi3ki                    | Nxcloud WA app id                                                 |
-| ts           | String       | 是           | 1655710885431                    | Current Timestamp, 60 seconds with in standard time |
-| bizType      | String       | 是           | 2                                | please set to `2`                      |
-| action       | String       | 是           | uploadMedia                               | please set to `uploadMedia`                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| accessKey    | String       | Y           | fme2na3kdi3ki                    | Nxcloud WA app id                                                 |
+| ts           | String       | Y           | 1655710885431                    | Current Timestamp, 60 seconds with in standard time |
+| bizType      | String       | Y           | 2                                | Please set to `2`                      |
+| action       | String       | Y           | uploadMedia                               | Please set to `uploadMedia`                     |
+| sign         | String       | Y           | 6e9506557d1f289501d333ee2c365826 | Please check [API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics) |
 
-### body参数：
+### body
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+name | type | required | example | memo
 -- | -- | -- | -- | --
-business_phone | String | 是 | 86158xxxx1795 | 商户手机号码，需要带国码。如86158xxxx1795
-messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-file | file | 是 | - | 媒体文件
-type | String | 是 | [参照媒体文件格式说明](#媒体文件格式说明) | 媒体文件的上传类型
+business_phone | String | Y | 86158xxxx1795 | whatsapp business phone number, starts with country code. E.g. 46158xxxx1795
+messaging_product | String | Y | whatsapp | Shoule be `whatsapp`
+file | file | Y | - | Media file
+type | String | Y | [Media File Type](#Media File Type) | Media file type
 
 ## 请求示例
 body（multipart/form-data） 参数：
@@ -85,7 +85,7 @@ code | message | 解决办法
 9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
 9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
 
-## 媒体文件格式说明
+## Media File Type
 媒体类型 | 支持的格式 | 最大文件大小限制
 -- | -- | --
 image | image/jpeg, image/png<br> * Images must be 8-bit, RGB or RGBA | 5MB
