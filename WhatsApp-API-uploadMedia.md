@@ -28,8 +28,8 @@ messaging_product | String | Y | whatsapp | Shoule be `whatsapp`
 file | file | Y | - | Media file
 type | String | Y | [Media File Type](#Media File Type) | Media file type
 
-## 请求示例
-body（multipart/form-data） 参数：
+## Request Example
+body（multipart/form-data） parameters
 ```
 messaging_product = whatsapp
 business_phone = 18506008399
@@ -38,55 +38,55 @@ file =
 
 ```
 
-## 响应参数
+## Response Parameters
 
-参数名 | 类型 | 说明
+name | type | memo
 -- | -- | --
-code | Integer | 结果编码
-data | JsonObject | 请求结果
-message | String | 请求结果说明
+code | Integer | result code
+data | JsonObject | response object
+message | String | result description text
 
-- data object参数：
+- data object parameters：
 
-参数名 | 类型 | 说明
+name | type | memo
 -- | -- | --
-id | String | 系统生成的唯一的文件ID
+id | String | auto generated unique ID
 
-## 响应示例
-### 成功示例
+## Response Example
+### Success Example
 ```json
 {
     "code": 0,
     "data": {
         "id": "a75c6d9b-a7c8-4f41-8f61-94548e92cbee"
     },
-    "message": "请求成功"
+    "message": "Request Success"
 }
 ```
 
-### 失败示例
+### Fail Exmaple
 ```json
 {
     "code": -1,
-    "message": "请求失败",
+    "message": "Request Fail",
     "data": null
 }
 ```
 
-## 响应码说明
+## Response Code
 
-code | message | 解决办法
+code | message | memo
 -- | -- | --
-0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+0 | success | 
+-1 | fail | please contact noc
+1000~100X | api auth fail | refer to api auth basic
+9000 | parameters fail | missing required parameters
+9001 | system error | please contact noc
+9002 | business whatsapp number error | please check your business phone number
+9006 | business number not bind to app | please contact noc to bind your business number
 
 ## Media File Type
-媒体类型 | 支持的格式 | 最大文件大小限制
+media type | support format| max size
 -- | -- | --
 image | image/jpeg, image/png<br> * Images must be 8-bit, RGB or RGBA | 5MB
 audio | audio/aac, audio/mp4, audio/mpeg, audio/amr, audio/ogg (only opus codecs, base audio/ogg is not supported) | 16MB
