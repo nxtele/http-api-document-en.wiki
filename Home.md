@@ -56,20 +56,20 @@ Flash Call
 * [呼叫话机接入队列](https://github.com/nxtele/http-api-document/wiki/呼叫话机接入队列)
 * [预测试外呼回执回调](https://github.com/nxtele/http-api-document/wiki/预测试外呼回执回调)  -->
 
-短链
-* [生成短链](https://github.com/nxtele/http-api-document/wiki/生成短链)
-* [查询短链](https://github.com/nxtele/http-api-document/wiki/查询短链)
+Short Links
+* [Generate ShortLinks](https://github.com/nxtele/http-api-document/wiki/生成短链)
+* [View ShortLinks](https://github.com/nxtele/http-api-document/wiki/查询短链)
 
-邮件验证码
-* [发送邮件验证码](https://github.com/nxtele/http-api-document/wiki/发送邮件验证码)
-* [邮件验证码回执回调](https://github.com/nxtele/http-api-document/wiki/邮件验证码回执回调)
-* [邮件验证码记录查询](https://github.com/nxtele/http-api-document/wiki/邮件验证码记录查询)
+Email OTP
+* [Sending Email OTP](https://github.com/nxtele/http-api-document/wiki/发送邮件验证码)
+* [Webhook](https://github.com/nxtele/http-api-document/wiki/邮件验证码回执回调)
+* [Email Recordings](https://github.com/nxtele/http-api-document/wiki/邮件验证码记录查询)
 
 DID number
 * [DID receiving SMS](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
 * [DID sending SMS](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行)
 * [DID SMS DR Webhool](https://github.com/nxtele/http-api-document/wiki/短信下行回执回调)
-* [DID SMS recording](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
+* [DID SMS recordings](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
 
 Phone Number Check
 * [Phone Number Check API](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
