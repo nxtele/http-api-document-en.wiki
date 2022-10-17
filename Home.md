@@ -1,8 +1,17 @@
-欢迎使用 API 调用 [NXcloud](https://www.nxcloud.com/) 提供的各项云通讯服务！
+Welcome to use the API to call various cloud communication services provided by [NXcloud](https://www.nxcloud.com/)
 
-在开始之前，请参考： [以 http form方式提交](https://github.com/nxtele/http-api-document/wiki/HTTP%E8%A1%A8%E5%8D%95%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4) 和 [以 http json 方式提交](https://github.com/nxtele/http-api-document/wiki/HTTP-JSON%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4)
+Before starting, please refer to: [Submit as http form](https://github.com/nxtele/http-api-document/wiki/HTTP%E8%A1%A8%E5%8D%95%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4) and Submit [as http json](https://github.com/nxtele/http-api-document/wiki/HTTP-JSON%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4)
 
-如无特殊说明，我们的接口都是以 http form 方式提交。我们提供如下的接口：
+Unless otherwise specified, our interfaces are submitted in http form. We provide the following interfaces:
+
+
+WhatsApp
+* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
+* [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
+* [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
+* [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
+* [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
+* [Webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
 
 短信
 
@@ -73,14 +82,6 @@ DID number
 
 Phone Number Check
 * [Phone Number Check API](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
-
-WhatsApp
-* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
-* [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
-* [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
-* [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
-* [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
-* [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
 
 Basic
 * [Get Credit Balnace](https://github.com/nxtele/http-api-document/wiki/余额查询)
