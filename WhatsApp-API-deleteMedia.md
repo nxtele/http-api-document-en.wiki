@@ -59,7 +59,7 @@ success | boolean | success sign
     "data": {
         "success": true,
     },
-    "message": "请求成功"
+    "message": "Success"
 }
 ```
 
@@ -67,7 +67,7 @@ success | boolean | success sign
 ```json
 {
     "code": -1,
-    "message": "请求失败",
+    "message": "Failed",
     "data": null
 }
 ```
