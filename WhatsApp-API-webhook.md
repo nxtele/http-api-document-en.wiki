@@ -1,56 +1,56 @@
 # webhook
-对提供的webhook地址，进行WhatsApp业务相关的推送信息（目前webhook支持推送[状态回复](#状态回复)，[消息回复](#消息回复)）
+To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status reply)，[message reply](#message reply)）
 
 - URL：`webhook_url`
 - Method：`POST`
 - Content-Type：`applicatin/json`
 
-## 状态回复
-对调用WhatsApp-API发送消息的场景，提供消息的回执情况
+## Status reply
+For the scenario of calling WhatsApp-API to send a message, provide the receipt of the message
 
-### 请求参数
-body参数：
+### request parameters
+body parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-statuses | array[status JsonObject] | 结果编码
-business_phone | String | 商户电话
-messaging_product | String | 消息类型，固定值”whatsapp“
+statuses | array[status JsonObject] | 	result encoding
+business_phone | String | Merchant Phone
+messaging_product | String | Message type, fixed value "whatsapp"
 
-- status object参数：
+- status object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-conversation | JsonObject | 会话信息
-errors | array[error JsonObject] | 错误信息
-conversation | String | 收件人WhatsApp_id
-timestamp | String | 回调时间戳
-status | String | 消息的状态，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)，[deleted（已删除）](#消息已删除)
-id | String | 消息ID
+conversation | JsonObject | session information
+errors | array[error JsonObject] | error message
+conversation | String | recipient WhatsApp_id
+timestamp | String | 	callback timestamp
+status | String | The status of the message，[sent（已发送）](#消息已发送)，[delivered（已送达)](#消息已送达)，[read（已读）](#消息已读)，[failed（发送失败）](#消息发送失败)，[deleted（已删除）](#消息已删除)
+id | String | message id
 
-- conversation object参数：
+- conversation object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-id | String | 会话ID
-expiration_timestamp | String | 会话过期时间戳
-origin | JsonObject | 会话类型信息
+id | String | session id
+expiration_timestamp | String | session expiration timestamp
+origin | JsonObject | session type information
 
-- origin object参数：
+- origin object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-type| String | 会话类型
+type| String | session type
 
-- error object参数：
+- error object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-code| Integer | 错误码
-title| String | 错误信息
+code| Integer | error code
+title| String | error message
 
-### 请求示例
-#### 消息已发送
+### Request example
+#### message sent
 ```json
 {
   "statuses": [
@@ -71,7 +71,7 @@ title| String | 错误信息
 }
 ```
 
-#### 消息已送达
+#### message delivered
 ```json
 {
   "statuses": [
@@ -91,7 +91,7 @@ title| String | 错误信息
 }
 ```
 
-#### 消息已读
+#### message read
 ```json
 {
   "statuses": [
@@ -105,7 +105,7 @@ title| String | 错误信息
 }
 ```
 
-#### 消息发送失败
+#### Failed to send message
 ```json
 {
   "statuses": [
@@ -125,7 +125,7 @@ title| String | 错误信息
 }
 ```
 
-#### 消息已删除
+#### message deleted
 ```json
 {
   "statuses": [
@@ -143,172 +143,171 @@ title| String | 错误信息
 }
 ```
 
-## 消息回复
-对WhatsApp用户发送消息到商户号码的场景，提供入站消息的推送情况
+## message reply
+For scenarios where WhatsApp users send messages to merchant numbers, provide the push status of inbound messages
 
-### 请求参数
-body参数：
+### request parameters
+body parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-contacts | array[contact JsonObject] | 提供联系人的信息
-messages | array[message JsonObject] | 入站消息
-business_phone | String | 商户电话
-messaging_product | String | 消息类型，固定值”whatsapp“
+contacts | array[contact JsonObject] | Provide contact information
+messages | array[message JsonObject] | Inbound message
+business_phone | String | Merchant Phone
+messaging_product | String | Message type, fixed value "whatsapp"
 
-- contact object参数：
+- contact object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-profile | JsonObject | 配置文件对象
-wa_id | String | 联系人的 WhatsApp ID
+profile | JsonObject | 	Profile object
+wa_id | String | WhatsApp ID of the contact
 
-- profile object参数：
+- profile object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-name | String | 发件人的配置文件名称
+name | String | Sender's profile name
 
-- message object参数：
+- message object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-from | String | 发件人的 WhatsApp ID
-id | String | 消息标识，此 ID 可用于将消息标记为已读
-timestamp | String | 消息接收时间戳
-type | String | 支持接收的消息类型<br>1. text 文本<br>2. image  图片<br>3. video  视频<br>4. voice  语音<br>5. audio  音频<br>6. document  文件<br>7. location 位置<br>8. sticker 贴图表情
+from | String | Sender's WhatsApp ID
+id | String | Message ID, this ID can be used to mark the message as read
+timestamp | String | 	message receipt timestamp
+type | String | Supported message types<br>1. text <br>2. image  <br>3. video  <br>4. voice  <br>5. audio  <br>6. document  <br>7. location <br>8. sticker 
 
-- 消息类型
-1. 文本消息参数：
+- message type
+1. Text message parameters:
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-text | JsonObject | [参照请求示例](#文本消息请求示例) 文本消息内容，type=text时有值
+text | JsonObject | [Refer to the request example](#文本消息请求示例) text message content, there is a value when type=text
 
-- text object参数：
+- text object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-body | String | 消息文本
+body | String | message text
 
 ***
 
-2. 图片消息参数：
+2. Picture message parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-image | JsonObject | [参照请求示例](#图片消息请求示例) 图片消息内容，type=image时有值
+image | JsonObject | [Refer to the request example](#图片消息请求示例) image message content, there is a value when type=image
 
-- image object参数：
+- image object parameter：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-id | String | 媒体存储的id，可用于获取媒体链接
-caption | String | 图片的描述
-mime_type | String | 媒体文件的MiME类型
-sha256 | String | 媒体文件的校验签名
+id | String | The id of the media store, which can be used to get the media link
+caption | String | Description of the picture
+mime_type | String | MiME type of the media file
+sha256 | String | Verification signature of media files
 
 ***
 
-3. 视频消息参数：
+3. Video message parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-video | JsonObject | [参照请求示例](#视频消息请求示例) 视频消息内容，type=video时有值
+video | JsonObject | [Refer to the request example](#视频消息请求示例) video message content, there is a value when type=video
 
 - video object参数：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-id | String | 媒体存储的id，可用于获取媒体链接
-caption | String | 视频的描述
-mime_type | String | 媒体文件的MiME类型
-sha256 | String | 媒体文件的校验签名
+id | String | The id of the media store, which can be used to get the media link
+caption | String | Description of the video
+mime_type | String | MiME type of the media file
+sha256 | String | Verification signature of media files
+***
+
+4. Voice message parameters：
+
+parameter | type | illustrate
+-- | -- | --
+voice | JsonObject | [Refer to the request example](#语音消息请求示例)Voice message content, there is a value when type=voice
+
+- voice object parameter：
+
+parameter | type | illustrate
+-- | -- | --
+id | String | The id of the media store, which can be used to get the media link
+mime_type | String | MiME type of the media file
+sha256 | String | Verification signature of media files
 
 ***
 
-4. 语音消息参数：
+5. Audio message parameters:
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-voice | JsonObject | [参照请求示例](#语音消息请求示例) 语音消息内容，type=voice时有值
+audio | JsonObject | [Refer to the request example](#音频消息请求示例) Audio message content, there is a value when type=audio
 
-- voice object参数：
+- audio object parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-id | String | 媒体存储的id，可用于获取媒体链接
-mime_type | String | 媒体文件的MiME类型
-sha256 | String | 媒体文件的校验签名
+id | String | The id of the media store, which can be used to get the media link
+mime_type | String | MiME type of the media file
+sha256 | String | Verification signature of media files
 
 ***
 
-5. 音频消息参数：
+6. Document message parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-audio | JsonObject | [参照请求示例](#音频消息请求示例) 音频消息内容，type=audio时有值
-
-- audio object参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-id | String | 媒体存储的id，可用于获取媒体链接
-mime_type | String | 媒体文件的MiME类型
-sha256 | String | 媒体文件的校验签名
-
-***
-
-6. 文档消息参数：
-
-参数名 | 类型 | 说明
--- | -- | --
-document | JsonObject | [参照请求示例](#文档消息请求示例) 文档消息内容，type=document时有值
+document | JsonObject | [Refer to the request example](#文档消息请求示例) document message content, there is a value when type=document
 
 - document object参数：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-id | String | 媒体存储的id，可用于获取媒体链接
-mime_type | String | 媒体文件的MiME类型
-sha256 | String | 媒体文件的校验签名
-filename | String | 文档文件名称
+id | String | The id of the media store, which can be used to get the media link
+mime_type | String | MiME type of the media file
+sha256 | String | Verification signature of media files
+filename | String | document file name
 
 ***
 
-7. 位置消息参数：
+7. Location message parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-location | JsonObject | [参照请求示例](#位置消息请求示例) 位置消息内容，type=location时有值
+location | JsonObject | [Refer to the request example](#位置消息请求示例) Location message content, there is a value when type=location
 
-- location object参数：
+- location object parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-longitude | String | 位置的经度信息
-latitude | String | 位置的维度信息
-name | String | 位置的名称
-address | String | 位置的详细地址信息
+longitude | String | Longitude information of the location
+latitude | String | Location dimension information
+name | String | the name of the location
+address | String | Location details
 
 ***
 
-8. 贴图表情消息参数：
+8. Sticker emoticon message parameters：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-sticker | JsonObject | [参照请求示例](#贴图表情消息请求示例) 贴图表情消息内容，type=sticker时有值
+sticker | JsonObject | [Refer to the request example for](#贴图表情消息请求示例) the content of the sticker emoticon message, which has a value when type=sticker
 
-- sticker object参数：
+- sticker object parameter ：
 
-参数名 | 类型 | 说明
+parameter | type | illustrate
 -- | -- | --
-id | String | 媒体存储的id，可用于获取媒体链接
+id | String | The id of the media store, which can be used to get the media link
 
 ***
 
-### 请求示例
-#### 文本消息请求示例
+### Request example
+#### Example of a text message request
 ```json
 {
   "contacts": [
@@ -335,7 +334,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 图片消息请求示例
+#### Image message request example
 ```json
 {
   "contacts": [
@@ -364,7 +363,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 视频消息请求示例
+#### Video message request example
 ```json
 {
   "contacts": [
@@ -393,7 +392,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 语音消息请求示例
+#### Voice message request example
 ```json
 {
   "contacts": [
@@ -422,7 +421,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 音频消息请求示例
+#### Audio message request example
 ```json
 {
   "contacts": [
@@ -451,7 +450,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 文档消息请求示例
+#### Documentation message request example
 ```json
 {
   "contacts": [
@@ -482,7 +481,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 位置消息请求示例
+#### Location message request example
 ```json
 {
   "contacts": [
@@ -513,7 +512,7 @@ id | String | 媒体存储的id，可用于获取媒体链接
 }
 ```
 
-#### 贴图表情消息请求示例
+#### Sticker emoticon message request example
 ```json
 {
   "contacts": [
