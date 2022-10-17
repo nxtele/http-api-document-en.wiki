@@ -214,7 +214,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-video | JsonObject | [Refer to the request example](#Video&nbsp;message&nbsp;request&nbsp;example) video message content, there is a value when type=video
+video | JsonObject | [Refer to the request example](#request-example-1) video message content, there is a value when type=video
 
 - video object参数：
 
@@ -230,7 +230,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-voice | JsonObject | [Refer to the request example](#Voice&nbsp;message&nbsp;request&nbsp;example)Voice message content, there is a value when type=voice
+voice | JsonObject | [Refer to the request example](#request-example-1)Voice message content, there is a value when type=voice
 
 - voice object parameter：
 
@@ -246,7 +246,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-audio | JsonObject | [Refer to the request example](#Audio&nbsp;message&nbsp;request&nbsp;example) Audio message content, there is a value when type=audio
+audio | JsonObject | [Refer to the request example](#request-example-1) Audio message content, there is a value when type=audio
 
 - audio object parameters：
 
@@ -262,7 +262,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-document | JsonObject | [Refer to the request example](#Documentation&nbsp;message&nbsp;request&nbsp;example) document message content, there is a value when type=document
+document | JsonObject | [Refer to the request example](#request-example-1) document message content, there is a value when type=document
 
 - document object参数：
 
@@ -279,7 +279,7 @@ filename | String | document file name
 
 parameter | type | illustrate
 -- | -- | --
-location | JsonObject | [Refer to the request example](#Location&nbsp;message&nbsp;request&nbsp;example) Location message content, there is a value when type=location
+location | JsonObject | [Refer to the request example](#request-example-1) Location message content, there is a value when type=location
 
 - location object parameters：
 
@@ -296,7 +296,7 @@ address | String | Location details
 
 parameter | type | illustrate
 -- | -- | --
-sticker | JsonObject | [Refer to the request example for](#Sticker&nbsp;emoticon&nbsp;message&nbsp;request&nbsp;example) the content of the sticker emoticon message, which has a value when type=sticker
+sticker | JsonObject | [Refer to the request example for](#request-example-1) the content of the sticker emoticon message, which has a value when type=sticker
 
 - sticker object parameter ：
 
