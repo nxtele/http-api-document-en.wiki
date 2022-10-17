@@ -14,19 +14,19 @@ please refer to：[API signatures](https://github.com/nxtele/http-api-document-e
 
 | **name** | **type** | **required** | **example**               | **memo**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | Y           | fme2na3kdi3ki                    | Nxcloud WA app id                                                |
-| ts           | String       | Y           | 1655710885431                    | Current Timestamp, must within 60 seconds of standard time |
-| bizType      | String       | Y           | 2                                | Please set to `2`                      |
-| action       | String       | Y           | getMedia                               | Please set to `getMedia`                     |
-| sign         | String       | Y           | 6e9506557d1f289501d333ee2c365826 | [API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+| accessKey    | String       | Yes           | fme2na3kdi3ki                    | Nxcloud WA app id                                                |
+| ts           | String       | Yes           | 1655710885431                    | Current Timestamp, must within 60 seconds of standard time |
+| bizType      | String       | Yes           | 2                                | Please set to `2`                      |
+| action       | String       | Yes           | getMedia                               | Please set to `getMedia`                     |
+| sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 | [API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body
 
 name | type | required | example | memo
 -- | -- | -- | -- | --
-business_phone | String | Y | 86158xxxx1795 | Merchant mobile phone number with country code. Such as 86158xxxx1795
-messaging_product | String | Y | whatsapp | The channel for sending messages, when applied to the sending of WhatsApp messages, the value must be "whatsapp"
-Media-ID | String | Y | fd81acff-eea8-4d9d-acc9-6c62904d6615 | Media file ID
+business_phone | String | Yes | 86158xxxx1795 | Merchant mobile phone number with country code. Such as 86158xxxx1795
+messaging_product | String | Yes | whatsapp | The channel for sending messages, when applied to the sending of WhatsApp messages, the value must be "whatsapp"
+Media-ID | String | Yes | fd81acff-eea8-4d9d-acc9-6c62904d6615 | Media file ID
 
 ## Request example
 body（application/json） parameters：
