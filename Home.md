@@ -1,8 +1,5 @@
 Welcome to use the API to call various cloud communication services provided by [NXcloud](https://www.nxcloud.com/)
 
-Before starting, please refer to: [Submit as http form](https://github.com/nxtele/http-api-document/wiki/HTTP%E8%A1%A8%E5%8D%95%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4) and Submit [as http json](https://github.com/nxtele/http-api-document/wiki/HTTP-JSON%E6%96%B9%E5%BC%8F%E6%8F%90%E4%BA%A4)
-
-Unless otherwise specified, our interfaces are submitted in http form. We provide the following interfaces:
 
 
 WhatsApp
