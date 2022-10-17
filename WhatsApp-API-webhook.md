@@ -183,7 +183,7 @@ type | String | Supported message types<br>1. text <br>2. image  <br>3. video  <
 
 parameter | type | illustrate
 -- | -- | --
-text | JsonObject | [Refer to the request example](#TextExample) text message content, there is a value when type=text
+text | JsonObject | [Refer to the request example](#Example of a text message request) text message content, there is a value when type=text
 
 - text object parameter：
 
@@ -307,8 +307,7 @@ id | String | The id of the media store, which can be used to get the media link
 ***
 
 ### Request example
-#### TextExample
-Example of a text message request
+#### Example of a text message request
 ```json
 {
   "contacts": [
