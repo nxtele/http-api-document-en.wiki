@@ -1,5 +1,5 @@
 # Webhook
-To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status reply)，[message reply](#message reply)）
+To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status-reply)，[message reply](#message reply)）
 
 - URL：`webhook_url`
 - Method：`POST`
@@ -216,7 +216,7 @@ parameter | type | illustrate
 -- | -- | --
 video | JsonObject | [Refer to the request example](#Video message request example) video message content, there is a value when type=video
 
-- video object：
+- video object参数：
 
 parameter | type | illustrate
 -- | -- | --
@@ -264,7 +264,7 @@ parameter | type | illustrate
 -- | -- | --
 document | JsonObject | [Refer to the request example](#Documentation message request example) document message content, there is a value when type=document
 
-- document object：
+- document object参数：
 
 parameter | type | illustrate
 -- | -- | --
