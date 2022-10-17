@@ -183,7 +183,7 @@ type | String | Supported message types<br>1. text <br>2. image  <br>3. video  <
 
 parameter | type | illustrate
 -- | -- | --
-text | JsonObject | [Refer to the request example](#Example&nbsp;of&nbsp;a&nbsp;text&nbsp;message&nbsp;request) text message content, there is a value when type=text
+text | JsonObject | [Refer to the request example](#request-example-1) text message content, there is a value when type=text
 
 - text object parameter：
 
@@ -197,7 +197,7 @@ body | String | message text
 
 parameter | type | illustrate
 -- | -- | --
-image | JsonObject | [Refer to the request example](#Image&nbsp;message&nbsp;request&nbsp;example) image message content, there is a value when type=image
+image | JsonObject | [Refer to the request example](#request-example-1) image message content, there is a value when type=image
 
 - image object parameter：
 
