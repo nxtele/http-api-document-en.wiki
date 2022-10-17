@@ -1,4 +1,4 @@
-简介
+Introduction
 * [Home](https://github.com/nxtele/http-api-document-en/wiki/Home)
 
 WhatsApp
@@ -9,7 +9,7 @@ WhatsApp
 * [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
 * [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
 
-短信
+Short message
 * [Sms length](https://github.com/nxtele/http-api-document-en/wiki/Sms-length-and-price)
 * [Sending SMS](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
 * [短信回填率上报](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
@@ -18,7 +18,7 @@ WhatsApp
 * [短信记录单条查询](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
 * [短信对账单\报表](https://github.com/nxtele/http-api-document-en/wiki/短信对账单报表)
 
-语音
+Voice
 * [上传语音录音文件](https://github.com/nxtele/http-api-document-en/wiki/上传语音录音文件)
 * [已上传录音文件查询](https://github.com/nxtele/http-api-document-en/wiki/已上传录音文件查询)
 * [发送语音群呼](https://github.com/nxtele/http-api-document-en/wiki/发送语音群呼)
@@ -60,7 +60,7 @@ Flash Call
 * [呼叫话机接入队列](https://github.com/nxtele/http-api-document-en/wiki/呼叫话机接入队列)
 * [预测试外呼回执回调](https://github.com/nxtele/http-api-document-en/wiki/预测试外呼回执回调)  -->
 
-短链
+Short links
 * [生成短链](https://github.com/nxtele/http-api-document-en/wiki/生成短链)
 * [查询短链](https://github.com/nxtele/http-api-document-en/wiki/查询短链)
 
