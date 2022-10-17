@@ -6,7 +6,7 @@ Mark inbound messages from WhatsApp merchant numbers as read via API
 - Authentication required：`yes`
 
 ## Authentication mechanism
-For authentication rules, please refer to the address:[API接口调用约定](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+For authentication rules, please refer to the address:[API interface calling convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## request parameters
 ### header parameter：
@@ -19,17 +19,17 @@ For authentication rules, please refer to the address:[API接口调用约定](ht
 | action       | String       | Yes           | read                               | WhatsApp business operation, take the fixed value "read"                   |
 | sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 | API input parameter signature，[signature algorithm](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
-### body参数：
+### body parameter：
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+parameter name | type | required | example value | illustrate
 -- | -- | -- | -- | --
-business_phone | String | 是 | 86158xxxx1795 | 商户手机号码，需要带国码。如86158xxxx1795
-messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-message_id | String | 是 | gBGHhhdgYFCBnwIJRtOSxJNsbq7p | 入站消息ID
-status | String | 是 | read | 固定值为read
+business_phone | String | Yes | 86158xxxx1795 | Merchant mobile phone number with country code. Such as 86158xxxx1795
+messaging_product | String | Yes | whatsapp | The channel for sending messages, when applied to the sending of WhatsApp messages, the value must be "whatsapp"
+message_id | String | Yes | gBGHhhdgYFCBnwIJRtOSxJNsbq7p | Inbound message ID
+status | String | Yes | read | The fixed value is read
 
-## 请求示例
-body（application/json） 参数：
+## Request example
+body（application/json） parameters：
 ```json
 {
     "business_phone": "185xxxx8399",
@@ -39,44 +39,44 @@ body（application/json） 参数：
 }
 ```
 
-## 响应参数
+## response parameter
 
-参数名 | 类型 | 说明
+parameter name | type | illustrate
 -- | -- | --
-code | Integer | 结果编码
-data | JsonObject | 请求结果
-message | String | 请求结果说明
+code | Integer | result encoding
+data | JsonObject | request result
+message | String | Description of request result
 
-- data object参数：null
+- data object parameter：null
 
-## 响应示例
-### 成功示例
+## Response example
+### Successful example
 ```json
 {
     "code": 0,
     "data": null,
-    "message": "请求成功"
+    "message": "success"
 }
 ```
 
-### 失败示例
+### Example of failure
 ```json
 {
     "code": -1,
-    "message": "请求失败",
+    "message": "failure",
     "data": null
 }
 ```
 
-## 响应码说明
+## Response code description
 
-code | message | 解决办法
+code | message | Solution
 -- | -- | --
-0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+0 | request succeeded | 
+-1 | Request failed | Please contact a technician to troubleshoot the problem
+1000~100X | Authentication problem | For details, see the API Authentication section
+9000 | 	parameter exception | Missing parameters, please check the required parameters
+9001 |  System business error | Please contact a technician to troubleshoot the problem
+9002 |  Merchant phone number is wrong | Please confirm if the merchant number is a whatsapp number
+9006 | The whatsapp number is not bound to the app | Please contact the sales staff to handle the application and mobile phone number binding operation
 
