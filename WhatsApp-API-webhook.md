@@ -1,5 +1,5 @@
 # webhook
-To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status reply)，[message reply](#message reply)）
+To the provided webhook address, push information related to WhatsApp business（currently webhook supports push[status reply](#status reply)，[message reply](# message reply)）
 
 - URL：`webhook_url`
 - Method：`POST`
@@ -183,7 +183,7 @@ type | String | Supported message types<br>1. text <br>2. image  <br>3. video  <
 
 parameter | type | illustrate
 -- | -- | --
-text | JsonObject | [Refer to the request example](#Example of a text message request) text message content, there is a value when type=text
+text | JsonObject | [Refer to the request example](# Example of a text message request) text message content, there is a value when type=text
 
 - text object parameter：
 
