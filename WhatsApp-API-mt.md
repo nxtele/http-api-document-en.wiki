@@ -52,7 +52,7 @@ preview_url | boolean | N | - | Whether preview url，` true or false. URL needs
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-image | JsonObject| required if `type=image` | [Example](#Image)  |  
+image | JsonObject| required if `type=image` | [Example](#request-example)  |  
 
 - image object
 
@@ -68,7 +68,7 @@ caption | String | N | - | Image description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-video | JsonObject| Yes if `type=video` | [Examples](#视频消息请求示例)  | 
+video | JsonObject| Yes if `type=video` | [Examples](#request-example)  | 
 
 - video object
 
@@ -84,7 +84,7 @@ caption | String | N | - | Video description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-audio | JsonObject| Yes if `type=audio` | [Example](#音频消息请求示例)  | 
+audio | JsonObject| Yes if `type=audio` | [Example](#request-example)  | 
 
 - audio object
 
@@ -99,7 +99,7 @@ id | String | either this or link| - | Audio file id, get via media upload api
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-document | JsonObject| Yes if `type=document` | [Example](#文档消息请求示例)  | 
+document | JsonObject| Yes if `type=document` | [Example](#request-example)  | 
 
 - document object
 
@@ -115,7 +115,7 @@ filename | String | N | - | Document name
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-location | JsonObject| yes if `type=location` | [Example](#位置消息请求示例)  | 
+location | JsonObject| yes if `type=location` | [Example](#request-example)  | 
 
 - location object
 
@@ -130,7 +130,7 @@ address | String | N | - | detail
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-sticker | JsonObject| Yes if `type=sticker` | [Example](#贴图表情消息请求示例)  | 
+sticker | JsonObject| Yes if `type=sticker` | [Example](#request-example)  | 
 
 - sticker object
 
@@ -145,7 +145,7 @@ id | String | either this or link | - | Sticker file id, get via media upload ap
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-template | JsonObject| Yes if `type=template` | [Example](#模板消息请求示例)  | 
+template | JsonObject| Yes if `type=template` | [Example](#request-example)  | 
 
 - template object
 
@@ -159,7 +159,7 @@ components | array[component JsonObject] | N | - |
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-code | String | Y | - | language code [All languages](#模板语言)。
+code | String | Y | - | language code [All languages](#template-language)。
 policy | String | Y | - | must be: `deterministic`
 
 - component object
