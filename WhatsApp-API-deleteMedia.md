@@ -6,7 +6,7 @@ Delete file information that has been uploaded to WhatsApp via API
 - Authentication required：`yes`
 
 ## Authentication mechanism
-For authentication rules, please refer to the address：[API interface calling convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+For authentication rules, please refer to the address：[API interface calling convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## request parameters
 ### header parameter：
