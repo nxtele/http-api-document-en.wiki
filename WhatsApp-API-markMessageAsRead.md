@@ -17,7 +17,7 @@ For authentication rules, please refer to the address:[API interface calling con
 | ts           | String       | Yes           | 1655710885431                    | The timestamp of the current request (unit is milliseconds), the Niuxin server allows the client to request a maximum time error of 60 seconds |
 | bizType      | String       | Yes           | 2                                | WhatsApp business type, fixed value "2"                     |
 | action       | String       | Yes           | read                               | WhatsApp business operation, take the fixed value "read"                   |
-| sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 | API input parameter signature，[signature algorithm](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 | API input parameter signature，[signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body parameter：
 
