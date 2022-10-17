@@ -339,7 +339,7 @@ body (application/json) Parameters:
 }
 ```
 
-- Template Message (行动号召消息)
+- Template Message
 
 body（application/json） Parameters：
 ```json
@@ -473,7 +473,7 @@ Name | Type | Memo
 messaging_product | String | product type
 messages | array[message JsonObject] | message object
 
-- message object参数：
+- message object：
 
 Name | Type | Memo
 -- | -- | --
