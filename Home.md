@@ -13,7 +13,7 @@ WhatsApp
 * [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
 * [Webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
 
-短信
+Short Message
 
 * [短信计费标准](https://github.com/nxtele/http-api-document/wiki/%E8%AE%A1%E8%B4%B9%E6%A0%87%E5%87%86)
 * [短信下行发送](https://github.com/nxtele/http-api-document/wiki/短信下行发送)
@@ -23,7 +23,7 @@ WhatsApp
 * [短信记录单条查询](https://github.com/nxtele/http-api-document/wiki/短信记录单条查询)
 * [短信对账单\报表](https://github.com/nxtele/http-api-document/wiki/短信对账单\报表)
 
-语音
+Voice
 * [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
 * [已上传录音文件查询](https://github.com/nxtele/http-api-document/wiki/已上传录音文件查询)
 * [发送语音群呼](https://github.com/nxtele/http-api-document/wiki/发送语音群呼)
