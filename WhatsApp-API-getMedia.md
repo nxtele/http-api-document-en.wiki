@@ -1,31 +1,32 @@
-# 获取媒体文件
-通过API获取已上传到WhatsApp的文件信息
+# Getting media files
+Get files already uploaded
+
 - URL：`https://api2.nxcloud.com/api/wa/getMedia`
 - Method：`POST`
 - Content-Type：`applicatin/json`
-- 需要鉴权：`是`
+- Basic Auth：`Yes`
 
-## 鉴权机制
-鉴权规则请参考地址：[API接口调用约定](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+## API Auth
+please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics)
 
-## 请求参数
-### header参数：
+## Request Parameters
+### header
 
-| **参数名** | **类型** | **必选** | **示例值**               | **说明**                                                 |
+| **name** | **type** | **required** | **example**               | **memo**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | 是           | fme2na3kdi3ki                    | 用户身份标识                                                 |
-| ts           | String       | 是           | 1655710885431                    | 当前请求的时间戳（单位是毫秒），牛信服务端允许用户端请求最大时间误差为60秒 |
-| bizType      | String       | 是           | 2                                | WhatsApp业务类型，取固定值“2”                      |
-| action       | String       | 是           | getMedia                               | WhatsApp业务操作，取固定值“getMedia”                     |
-| sign         | String       | 是           | 6e9506557d1f289501d333ee2c365826 | API入参参数签名，[签名算法](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| accessKey    | String       | Y           | fme2na3kdi3ki                    | Nxcloud WA app id                                                |
+| ts           | String       | Y           | 1655710885431                    | Current Timestamp, must within 60 seconds of standard time |
+| bizType      | String       | Y           | 2                                | Please set to `2`                      |
+| action       | String       | Y           | getMedia                               | Please set to `getMedia`                     |
+| sign         | String       | Y           | 6e9506557d1f289501d333ee2c365826 | [API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics) |
 
-### body参数：
+### body
 
-参数名 | 类型 | 必选 | 示例值 | 说明
+name | type | required | example | memo
 -- | -- | -- | -- | --
-business_phone | String | 是 | 86158xxxx1795 | 商户手机号码，需要带国码。如86158xxxx1795
-messaging_product | String | 是 | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
-Media-ID | String | 是 | fd81acff-eea8-4d9d-acc9-6c62904d6615 | 媒体文件ID
+business_phone | String | Y | 86158xxxx1795 | 商户手机号码，需要带国码。如86158xxxx1795
+messaging_product | String | Y | whatsapp | 发送消息的通道，应用于WhatsApp消息的发送时，值必须为“whatsapp”
+Media-ID | String | Y | fd81acff-eea8-4d9d-acc9-6c62904d6615 | 媒体文件ID
 
 ## 请求示例
 body（application/json） 参数：
