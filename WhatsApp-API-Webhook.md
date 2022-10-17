@@ -216,7 +216,7 @@ parameter | type | illustrate
 -- | -- | --
 video | JsonObject | [Refer to the request example](#Video message request example) video message content, there is a value when type=video
 
-- video object参数：
+- video object：
 
 parameter | type | illustrate
 -- | -- | --
@@ -264,7 +264,7 @@ parameter | type | illustrate
 -- | -- | --
 document | JsonObject | [Refer to the request example](#Documentation message request example) document message content, there is a value when type=document
 
-- document object参数：
+- document object：
 
 parameter | type | illustrate
 -- | -- | --
