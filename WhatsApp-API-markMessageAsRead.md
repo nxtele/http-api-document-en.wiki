@@ -55,7 +55,7 @@ message | String | Description of request result
 {
     "code": 0,
     "data": null,
-    "message": "success"
+    "message": "请求成功"
 }
 ```
 
@@ -63,7 +63,7 @@ message | String | Description of request result
 ```json
 {
     "code": -1,
-    "message": "failure",
+    "message": "请求失败",
     "data": null
 }
 ```
