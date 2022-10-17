@@ -3,7 +3,7 @@ Welcome to use the API to call various cloud communication services provided by 
 
 
 WhatsApp
-* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
+* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API)
 * [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
 * [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
 * [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
