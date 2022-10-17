@@ -55,8 +55,8 @@ file_name | String | 文件名称
 url | String | 文件下载地址
 
 
-## 响应示例
-### 成功示例
+## Response example
+### Successful example
 ```json
 {
     "code": 0,
@@ -65,28 +65,28 @@ url | String | 文件下载地址
         "file_name": "c5e744fab2a3b69941ed3c64",
         "url": "https://goss.oss-cn-hongkong.aliyuncs.com/1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64?Expires=1663747602&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=EW1KaByzd3rybo2swNSEKkpF5Lk%3D"
     },
-    "message": "请求成功"
+    "message": "success"
 }
 ```
 
-### 失败示例
+### Example of failure
 ```json
 {
     "code": -1,
-    "message": "请求失败",
+    "message": "failure",
     "data": null
 }
 ```
 
-## 响应码说明
+## Response code description
 
-code | message | 解决办法
+code | message | Solution
 -- | -- | --
-0 | 请求成功 | 
--1 | 请求失败 | 请联系技术人员排除问题
-1000~100X | 鉴权问题 | 详情查看API鉴权部分
-9000 | 参数异常 | 参数遗漏，请检查必须的参数
-9001 | 系统业务错误 | 请联系技术人员排除问题
-9002 | 商户手机号错误 | 请确认商户号码是否属于whatsapp号码
-9006 | 该whatsapp号码未绑定应用 | 请联系业务人员处理应用和手机号绑定操作
+0 | request succeeded | 
+-1 | Request failed | Please contact a technician to troubleshoot the problem
+1000~100X | Authentication problem | For details, see the API Authentication section
+9000 | 	parameter exception | Missing parameters, please check the required parameters
+9001 |  System business error | Please contact a technician to troubleshoot the problem
+9002 |  Merchant phone number is wrong | Please confirm if the merchant number is a whatsapp number
+9006 | The whatsapp number is not bound to the app | Please contact the sales staff to handle the application and mobile phone number binding operation
 
