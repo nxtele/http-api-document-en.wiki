@@ -65,22 +65,22 @@ Flash Call
 * [邮件验证码回执回调](https://github.com/nxtele/http-api-document/wiki/邮件验证码回执回调)
 * [邮件验证码记录查询](https://github.com/nxtele/http-api-document/wiki/邮件验证码记录查询)
 
-DID号码
-* [通过DID号码进行短信上行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
-* [通过DID号码进行短信下行](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行)
-* [短信下行回执回调](https://github.com/nxtele/http-api-document/wiki/短信下行回执回调)
-* [DID号码短信记录查询](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
+DID number
+* [DID receiving SMS](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信上行)
+* [DID sending SMS](https://github.com/nxtele/http-api-document/wiki/通过DID号码进行短信下行)
+* [DID SMS DR Webhool](https://github.com/nxtele/http-api-document/wiki/短信下行回执回调)
+* [DID SMS recording](https://github.com/nxtele/http-api-document/wiki/DID号码短信记录查询)
 
-号码检测
-* [发起号码检测并获取检测结果](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
+Phone Number Check
+* [Phone Number Check API](https://github.com/nxtele/http-api-document/wiki/发起号码检测)
 
 WhatsApp
-* [发送消息](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-mt)
-* [标记入站消息已读](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-markMessageAsRead)
-* [上传媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-uploadMedia)
-* [获取媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-getMedia)
-* [删除媒体文件](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-deleteMedia)
-* [webhook](https://github.com/nxtele/http-api-document/wiki/WhatsApp-API-webhook)
+* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
+* [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
+* [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
+* [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
+* [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
+* [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
 
-通用
-* [余额查询](https://github.com/nxtele/http-api-document/wiki/余额查询)
+Basic
+* [Get Credit Balnace](https://github.com/nxtele/http-api-document/wiki/余额查询)
