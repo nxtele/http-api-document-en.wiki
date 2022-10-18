@@ -458,7 +458,7 @@ body (application/json) Parameters:
 }
 ```
 
-## Resposnse parameter
+## Response parameter
 
 Name | Type | Memo
 -- | -- | --
