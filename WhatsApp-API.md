@@ -126,7 +126,7 @@ latitude | Double | Y | - |
 name | String | N | - | name
 address | String | N | - | detail
 
-7. sticker Message：
+7. Sticker Message：
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
