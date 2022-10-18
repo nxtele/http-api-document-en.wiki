@@ -235,7 +235,7 @@ body（application/json）
 }
 ```
 
-### Audoi Message
+### Audio Message
 body（application/json）
 ```json
 {
@@ -268,7 +268,7 @@ body（application/json）
 }
 ```
 
-### Emoji Message 
+### Sticker Message 
 body（application/json） Parameters
 ```json
 {
@@ -284,7 +284,7 @@ body（application/json） Parameters
 }
 ```
 
-### Location Message Example
+### Location Message
 body（application/json） parameters：
 ```json
 {
@@ -302,7 +302,7 @@ body（application/json） parameters：
     }
 }
 ```
-### Template Message Example
+### Template Message
 - Template Parameter（Parameter Template Message）
 
 body (application/json) Parameters:
@@ -393,7 +393,7 @@ body（application/json） Parameters：
 }
 ```
 
-- Template Mmessage( quick reply message)
+- Template Message( quick reply message)
 
 body (application/json) Parameters:
 ```json
@@ -497,7 +497,7 @@ id | String | unique ID
 }
 ```
 
-### Fail example
+### Fail Example
 ```json
 {
     "code": -1,
