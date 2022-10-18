@@ -1,4 +1,4 @@
-# Mark inbound message as read
+# Make Incoming message read
 Mark inbound messages from WhatsApp merchant numbers as read via API
 - URL：`https://api2.nxcloud.com/api/wa/markMessageAsRead`
 - Method：`POST`
