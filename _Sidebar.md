@@ -2,7 +2,7 @@ Introduction
 * [Home](https://github.com/nxtele/http-api-document-en/wiki/Home)
 
 WhatsApp
-* [Sending Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
+* [Send Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API)
 * [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
 * [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
 * [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
