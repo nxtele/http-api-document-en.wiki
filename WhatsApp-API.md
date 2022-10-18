@@ -493,15 +493,15 @@ id | String | unique ID
             }
         ]
     },
-    "message": "请求成功"
+    "message": "Success"
 }
 ```
 
-### Fail Example
+### Failed Example
 ```json
 {
     "code": -1,
-    "message": "请求失败",
+    "message": "Failed",
     "data": null
 }
 ```
