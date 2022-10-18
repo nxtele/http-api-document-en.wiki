@@ -1,4 +1,4 @@
-# Sending whatsapp message
+# Send whatsapp message
 Sending whatapp message via http api.
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
