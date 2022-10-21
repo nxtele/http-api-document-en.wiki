@@ -8,7 +8,7 @@ To the provided webhook address, push information related to WhatsApp businessï¼
 ## Status&nbsp;reply
 For the scenario of calling WhatsApp-API to send a message, provide the receipt of the message
 
-### request parameters
+### response parameters
 body parameterï¼š
 
 parameter | type | illustrate
