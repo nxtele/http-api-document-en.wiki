@@ -8,7 +8,7 @@ To the provided webhook address, push information related to WhatsApp business�
 ## Status&nbsp;reply
 For the scenario of calling WhatsApp-API to send a message, provide the receipt of the message
 
-### response parameters
+### Response parameters
 body parameter：
 
 parameter | type | illustrate
@@ -49,7 +49,7 @@ parameter | type | illustrate
 code| Integer | error code
 title| String | error message
 
-### Request example
+### Response example
 #### message sent
 ```json
 {
@@ -146,7 +146,7 @@ title| String | error message
 ## message reply
 For scenarios where WhatsApp users send messages to merchant numbers, provide the push status of inbound messages
 
-### request parameters
+### Response parameters
 body parameters：
 
 parameter | type | illustrate
@@ -183,7 +183,7 @@ type | String | Supported message types<br>1. text <br>2. image  <br>3. video  <
 
 parameter | type | illustrate
 -- | -- | --
-text | JsonObject | [Refer to the request example](#request-example-1) text message content, there is a value when type=text
+text | JsonObject | [Refer to the response example](#response-example-1) text message content, there is a value when type=text
 
 - text object parameter：
 
@@ -197,7 +197,7 @@ body | String | message text
 
 parameter | type | illustrate
 -- | -- | --
-image | JsonObject | [Refer to the request example](#request-example-1) image message content, there is a value when type=image
+image | JsonObject | [Refer to the response example](#response-example-1) image message content, there is a value when type=image
 
 - image object parameter：
 
@@ -214,7 +214,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-video | JsonObject | [Refer to the request example](#request-example-1) video message content, there is a value when type=video
+video | JsonObject | [Refer to the response example](#response-example-1) video message content, there is a value when type=video
 
 - video object参数：
 
@@ -230,7 +230,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-voice | JsonObject | [Refer to the request example](#request-example-1)Voice message content, there is a value when type=voice
+voice | JsonObject | [Refer to the response example](#response-example-1)Voice message content, there is a value when type=voice
 
 - voice object parameter：
 
@@ -246,7 +246,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-audio | JsonObject | [Refer to the request example](#request-example-1) Audio message content, there is a value when type=audio
+audio | JsonObject | [Refer to the response example](#response-example-1) Audio message content, there is a value when type=audio
 
 - audio object parameters：
 
@@ -262,7 +262,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-document | JsonObject | [Refer to the request example](#request-example-1) document message content, there is a value when type=document
+document | JsonObject | [Refer to the response example](#response-example-1) document message content, there is a value when type=document
 
 - document object参数：
 
@@ -279,7 +279,7 @@ filename | String | document file name
 
 parameter | type | illustrate
 -- | -- | --
-location | JsonObject | [Refer to the request example](#request-example-1) Location message content, there is a value when type=location
+location | JsonObject | [Refer to the response example](#response-example-1) Location message content, there is a value when type=location
 
 - location object parameters：
 
@@ -296,7 +296,7 @@ address | String | Location details
 
 parameter | type | illustrate
 -- | -- | --
-sticker | JsonObject | [Refer to the request example for](#request-example-1) the content of the sticker emoticon message, which has a value when type=sticker
+sticker | JsonObject | [Refer to the response example for](#response-example-1) the content of the sticker emoticon message, which has a value when type=sticker
 
 - sticker object parameter ：
 
@@ -306,8 +306,8 @@ id | String | The id of the media store, which can be used to get the media link
 
 ***
 
-### Request example
-#### Example of a text message request
+### Response example
+#### Example of a text message response
 ```json
 {
   "contacts": [
@@ -334,7 +334,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Image message request example
+#### Image message response example
 ```json
 {
   "contacts": [
@@ -363,7 +363,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Video message request example
+#### Video message response example
 ```json
 {
   "contacts": [
@@ -392,7 +392,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Voice message request example
+#### Voice message response example
 ```json
 {
   "contacts": [
@@ -421,7 +421,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Audio message request example
+#### Audio message response example
 ```json
 {
   "contacts": [
@@ -450,7 +450,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Documentation message request example
+#### Documentation message response example
 ```json
 {
   "contacts": [
@@ -481,7 +481,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Location message request example
+#### Location message response example
 ```json
 {
   "contacts": [
@@ -512,7 +512,7 @@ id | String | The id of the media store, which can be used to get the media link
 }
 ```
 
-#### Sticker emoticon message request example
+#### Sticker emoticon message response example
 ```json
 {
   "contacts": [
