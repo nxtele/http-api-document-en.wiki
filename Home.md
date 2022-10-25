@@ -12,8 +12,8 @@ WhatsApp
 
 SMS
 
-* [Charging rules](https://github.com/nxtele/http-api-document-en/wiki/%E8%AE%A1%E8%B4%B9%E6%A0%87%E5%87%86)
-* [Sending sms](https://github.com/nxtele/http-api-document-en/wiki/短信下行发送)
+* [Charging rules](https://github.com/nxtele/http-api-document-en/wiki/Sms-length-and-price)
+* [Sending sms](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
 * [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
 * [Webhooks](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
 * [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
