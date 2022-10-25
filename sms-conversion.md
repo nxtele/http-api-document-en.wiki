@@ -20,6 +20,7 @@ Share your customer conversion with us, with better service quality.
 
  **Response**  
 When success will get String：`success`
+
 Not success will get String：`fail`. E.g. the wrong message id.
 
  **Note** 
