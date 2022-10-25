@@ -19,8 +19,7 @@ Share your customer conversion with us, with better service quality.
 |status     |N  |string | 10 success converted. (All other value will be treat as non-converted)    |
 
  **Response**  
-When success will get String：`success`
-
+When success will get String：`success` .
 Not success will get String：`fail`. E.g. the wrong message id.
 
  **Note** 
