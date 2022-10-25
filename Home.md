@@ -14,8 +14,8 @@ SMS
 
 * [Charging rules](https://github.com/nxtele/http-api-document-en/wiki/Sms-length-and-price)
 * [Sending sms](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
-* [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
-* [Webhooks](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
+* [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/sms-conversion)
+* [Webhooks](https://github.com/nxtele/http-api-document-en/wiki/Webhooks)
 * [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
 * [Query single SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
 * [SMS reporting](https://github.com/nxtele/http-api-document-en/wiki/短信对账单\报表)
