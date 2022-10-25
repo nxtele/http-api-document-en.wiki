@@ -10,15 +10,15 @@ WhatsApp
 * [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
 * [Webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
 
-Short Message
+SMS
 
-* [短信计费标准](https://github.com/nxtele/http-api-document/wiki/%E8%AE%A1%E8%B4%B9%E6%A0%87%E5%87%86)
-* [短信下行发送](https://github.com/nxtele/http-api-document/wiki/短信下行发送)
-* [短信回填率上报](https://github.com/nxtele/http-api-document/wiki/短信回填率上报)
-* [短信回执回调](https://github.com/nxtele/http-api-document/wiki/短信回执回调)
-* [短信记录查询](https://github.com/nxtele/http-api-document/wiki/短信记录查询)
-* [短信记录单条查询](https://github.com/nxtele/http-api-document/wiki/短信记录单条查询)
-* [短信对账单\报表](https://github.com/nxtele/http-api-document/wiki/短信对账单\报表)
+* [Charging rules](https://github.com/nxtele/http-api-document-en/wiki/%E8%AE%A1%E8%B4%B9%E6%A0%87%E5%87%86)
+* [Sending sms](https://github.com/nxtele/http-api-document-en/wiki/短信下行发送)
+* [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
+* [Webhooks](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
+* [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
+* [Query single SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
+* [SMS reporting](https://github.com/nxtele/http-api-document-en/wiki/短信对账单\报表)
 
 Voice
 * [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
