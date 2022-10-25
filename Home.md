@@ -16,9 +16,9 @@ SMS
 * [Sending sms](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
 * [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/sms-conversion)
 * [Webhooks](https://github.com/nxtele/http-api-document-en/wiki/Webhooks)
-* [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
-* [Query single SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
-* [SMS reporting](https://github.com/nxtele/http-api-document-en/wiki/短信对账单\报表)
+* [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/Query-Sms)
+* [Query single SMS](https://github.com/nxtele/http-api-document-en/wiki/Query-Sms-Single)
+* [SMS reporting](https://github.com/nxtele/http-api-document-en/wiki/SMS-report)
 
 Voice
 * [上传语音录音文件](https://github.com/nxtele/http-api-document/wiki/上传语音录音文件)
