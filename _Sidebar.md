@@ -12,11 +12,11 @@ WhatsApp
 Short message
 * [Sms length](https://github.com/nxtele/http-api-document-en/wiki/Sms-length-and-price)
 * [Sending SMS](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
-* [短信回填率上报](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
-* [短信回执回调](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
-* [短信记录查询](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
-* [短信记录单条查询](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
-* [短信对账单\报表](https://github.com/nxtele/http-api-document-en/wiki/短信对账单报表)
+* [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
+* [Webhook](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
+* [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
+* [Query Single SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
+* [SMS Report](https://github.com/nxtele/http-api-document-en/wiki/短信对账单报表)
 
 Voice
 * [上传语音录音文件](https://github.com/nxtele/http-api-document-en/wiki/上传语音录音文件)
