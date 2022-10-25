@@ -12,8 +12,8 @@ WhatsApp
 Short message
 * [Sms length](https://github.com/nxtele/http-api-document-en/wiki/Sms-length-and-price)
 * [Sending SMS](https://github.com/nxtele/http-api-document-en/wiki/Sending-SMS)
-* [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/短信回填率上报)
-* [Webhook](https://github.com/nxtele/http-api-document-en/wiki/短信回执回调)
+* [Conversion API](https://github.com/nxtele/http-api-document-en/wiki/sms-conversion)
+* [Webhook](https://github.com/nxtele/http-api-document-en/wiki/Webhooks)
 * [Query SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录查询)
 * [Query Single SMS](https://github.com/nxtele/http-api-document-en/wiki/短信记录单条查询)
 * [SMS Report](https://github.com/nxtele/http-api-document-en/wiki/短信对账单报表)
