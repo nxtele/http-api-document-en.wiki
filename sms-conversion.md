@@ -16,7 +16,7 @@ Share your customer conversion with us, with better service quality.
 |:----    |:---|:----- |-----   |
 |messageid |Y  |string |Message ID returned when commit your send sms request  |
 |phone |N  |string | the destination phone number     |
-|status     |N  |string | 10 success converted. (All other value will be treat as non-converted)    |
+|status     |N  |string | `10` success converted. (All other value will be treat as non-converted)    |
 
  **Response**  
 When success will get String：`success` .
