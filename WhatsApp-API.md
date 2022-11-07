@@ -18,7 +18,7 @@ please refer to：[API signatures](https://github.com/nxtele/http-api-document-e
 | ts           | String       | no           | 1655710885431                    | Current timestamp, between 60 seconds, or will fail |
 | bizType      | String       | no           | 2                                | WhatsApp business type, please set to 2                      |
 | action       | String       | no           | mt                               | WhatsApp business operation, please set to mt                     |
-| sign         | String       | no           | 6e9506557d1f289501d333ee2c365826 | API sign，[How to sign](https://github.com/nxtele/http-api-document/wiki/API-auth-basics) |
+| sign         | String       | no           | 6e9506557d1f289501d333ee2c365826 | API sign，[How to sign](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body：
 
