@@ -3,6 +3,7 @@ Sending whatapp message via http api.
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
 - Content-Type：`applicatin/json`
+- Authentication required：`yes`
 
 ## Api Auth
 
