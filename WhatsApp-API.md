@@ -6,7 +6,7 @@ Sending whatapp message via http api.
 
 ## Api Auth
 
-please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics)
+please refer to：[API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Paremeters
 
@@ -37,7 +37,7 @@ type | String | y | text | Supporting following: <br> 1. text <br> 2. image <br>
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-text | JsonObject| Yes if `type=text` | [Example](#Text Message) | Text content
+text | JsonObject| Yes if `type=text` | [Example](#Text-Message) | Text content
 
 - text object parameters：
 
@@ -52,7 +52,7 @@ preview_url | boolean | N | - | Whether preview url，` true or false. URL needs
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-image | JsonObject| required if `type=image` | [Example](#request-example)  |  
+image | JsonObject| required if `type=image` | [Example](#Image-Message)  |  
 
 - image object
 
@@ -68,7 +68,7 @@ caption | String | N | - | Image description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-video | JsonObject| Yes if `type=video` | [Examples](#request-example)  | 
+video | JsonObject| Yes if `type=video` | [Examples](#Video-Message)  | 
 
 - video object
 
@@ -84,7 +84,7 @@ caption | String | N | - | Video description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-audio | JsonObject| Yes if `type=audio` | [Example](#request-example)  | 
+audio | JsonObject| Yes if `type=audio` | [Example](#Audio-Message)  | 
 
 - audio object
 
@@ -99,7 +99,7 @@ id | String | either this or link| - | Audio file id, get via media upload api
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-document | JsonObject| Yes if `type=document` | [Example](#request-example)  | 
+document | JsonObject| Yes if `type=document` | [Example](#Document-Message)  | 
 
 - document object
 
@@ -115,7 +115,7 @@ filename | String | N | - | Document name
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-location | JsonObject| yes if `type=location` | [Example](#request-example)  | 
+location | JsonObject| yes if `type=location` | [Example](#Location-Message)  | 
 
 - location object
 
@@ -130,7 +130,7 @@ address | String | N | - | detail
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-sticker | JsonObject| Yes if `type=sticker` | [Example](#request-example)  | 
+sticker | JsonObject| Yes if `type=sticker` | [Example](#Sticker-Message)  | 
 
 - sticker object
 
@@ -145,7 +145,7 @@ id | String | either this or link | - | Sticker file id, get via media upload ap
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-template | JsonObject| Yes if `type=template` | [Example](#request-example)  | 
+template | JsonObject| Yes if `type=template` | [Example](#Template-Message)  | 
 
 - template object
 
