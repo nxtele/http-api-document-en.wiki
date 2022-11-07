@@ -6,7 +6,7 @@ Upload Media API
 - Need Basic Auth：`Yes`
 
 ## Basic Auth
-Please refer to：[API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics)
+Please refer to：[API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Parameters
 ### header：
@@ -17,7 +17,7 @@ Please refer to：[API signatures](https://github.com/nxtele/http-api-document/w
 | ts           | String       | Y           | 1655710885431                    | Current Timestamp, 60 seconds with in standard time |
 | bizType      | String       | Y           | 2                                | Please set to `2`                      |
 | action       | String       | Y           | uploadMedia                               | Please set to `uploadMedia`                     |
-| sign         | String       | Y           | 6e9506557d1f289501d333ee2c365826 | Please check [API signatures](https://github.com/nxtele/http-api-document/wiki/API-auth-basics) |
+| sign         | String       | Y           | 6e9506557d1f289501d333ee2c365826 | Please check [API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body
 
