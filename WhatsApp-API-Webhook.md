@@ -25,7 +25,7 @@ conversation | JsonObject | session information
 errors | array[error JsonObject] | error message
 recipient_id | String | recipient WhatsApp_id
 timestamp | String | 	callback timestamp
-status | String | The status of the message，[sent](#sent)，[delivered](#delivered)，[read](#read)，[failed](#failed)，[deleted](#deleted)
+status | String | The status of the message，[sent](#message-sent)，[delivered](#message-delivered)，[read](#message-read)，[failed](#Failed-to-send-message)，[deleted](#message-deleted)
 id | String | message id
 
 - conversation object parameter：
