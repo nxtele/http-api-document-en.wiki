@@ -108,7 +108,7 @@ Get CDR page by page
 |hangup_cause |Yes  |string |reason of hangup |
 
 
- **API failed reason** 
+**API failed reason** 
 
 |info |desc|
 |:-----  |-----                           |
@@ -116,3 +116,6 @@ Get CDR page by page
 |mobile no exist  |-  |
 |page_size or page_index  invalid  | please check page or page_size limit  | 
 |time invalid  | please check start_time < end_time and the span cannot exceed 24 hours|
+
+**hangup_cause**
+please refer: [WebCall CDR Hangup Cause](https://github.com/nxtele/http-api-document-en/wiki/WebCall-CDR-Hangup-Cause)
