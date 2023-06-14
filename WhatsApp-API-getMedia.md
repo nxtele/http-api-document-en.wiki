@@ -6,7 +6,7 @@ Get information about files uploaded to WhatsApp through the API.
 - Requires authentication: Yes
 
 ## Authentication Mechanism
-Please refer to the authentication rules at [API Interface Calling Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A).
+Please refer to the authentication rules at [API Interface Calling Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics).
 
 ## Request Parameters
 ### Header parameters:
@@ -17,7 +17,7 @@ Please refer to the authentication rules at [API Interface Calling Convention](h
 | ts             | String | Yes      | 1655710885431      | The timestamp (in milliseconds) of the current request. The server allows a maximum time difference of 60 seconds between the client and the server. |
 | bizType        | String | Yes      | 2                  | WhatsApp business type, fixed value "2"                     |
 | action         | String | Yes      | getMedia        | WhatsApp business operation, fixed value "getMedia"      |
-| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
+| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### Body parameters:
 
