@@ -1,34 +1,34 @@
-# delete media files
-Delete file information that has been uploaded to WhatsApp via API
-- URL：`https://api2.nxcloud.com/api/wa/deleteMedia`
-- Method：`POST`
-- Content-Type：`applicatin/json`
-- Authentication required：`yes`
+# Delete Media File
+Delete information about files uploaded to WhatsApp through the API.
+- URL: `https://api2.nxcloud.com/api/wa/deleteMedia`
+- Method: `POST`
+- Content-Type: `application/json`
+- Requires authentication: Yes
 
-## Authentication mechanism
-For authentication rules, please refer to the address：[API interface calling convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+## Authentication Mechanism
+Please refer to the authentication rules at [API Interface Calling Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A).
 
-## request parameters
-### header parameter：
+## Request Parameters
+### Header parameters:
 
-| **parameter ** | **type** | **required** | **example value**               | **illustrate**                                                 |
-| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | Yes           | fme2na3kdi3ki                    | User ID                                                 |
-| ts           | String       | Yes          | 1655710885431                    | The timestamp of the current request (unit is milliseconds), the Niuxin server allows the client to request a maximum time error of 60 seconds |
-| bizType      | String       | Yes           | 2                                | WhatsApp business type, fixed value "2"                      |
-| action       | String       |Yes           | deleteMedia                               | WhatsApp business operation, take the fixed value "deleteMedia"                    |
-| sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 |API input parameter signature,，[signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+| Parameter Name | Type   | Required | Example            | Description                                                 |
+| -------------- | ------ | -------- | ------------------ | ----------------------------------------------------------- |
+| accessKey      | String | Yes      | fme2na3kdi3ki      | User identity identifier                                   |
+| ts             | String | Yes      | 1655710885431      | The timestamp (in milliseconds) of the current request. The server allows a maximum time difference of 60 seconds between the client and the server. |
+| bizType        | String | Yes      | 2                  | WhatsApp business type, fixed value "2"                     |
+| action         | String | Yes      | deleteMedia        | WhatsApp business operation, fixed value "deleteMedia"       |
+| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
-### body parameter：
+### Body parameters:
 
-parameter  | type| required| example | illustrate
--- | -- | -- | -- | --
-business_phone | String | Yes | 86158xxxx1795 | Merchant mobile phone number with country code. Such as 86158xxxx1795
-messaging_product | String | Yes | whatsapp | 	The channel for sending messages, when applied to the sending of WhatsApp messages, the value must be "whatsapp"
-Media-ID | String | Yes | fd81acff-eea8-4d9d-acc9-6c62904d6615 | Media file ID
+Parameter Name  | Type   | Required | Example          | Description                                              |
+---------------- | ------ | -------- | ---------------- | -------------------------------------------------------- |
+business_phone   | String | Yes      | 86158xxxx1795   | Merchant phone number with country code. e.g., 86158xxxx1795 |
+messaging_product| String | Yes      | whatsapp         | Channel used for sending messages. When sending WhatsApp messages, the value must be "whatsapp". |
+Media-ID             | String   | Yes      | fd81acff-eea8-4d9d-acc9-6c62904d6615                | Media file ID
 
-## Request example
-body（application/json） parameters：
+## Request Example
+Body (application/json) parameters:
 ```json
 {
     "business_phone": "86158xxxx1795",
@@ -37,50 +37,49 @@ body（application/json） parameters：
 }
 ```
 
-## response parameter
+## Response Parameters
 
-parameter | type | illustrate
--- | -- | --
-code | Integer | result encoding
-data | JsonObject | request result
-message | String | Description of request result
+Parameter Name | Type    | Description
+-------------- | ------- | -----------
+code           | Integer | Result code
+data           | JsonObject | Request result
+message        | String  | Description of the request result
 
-- data object parameter：
+- data object parameters:
 
-parameter  | type | illustrate
--- | -- | --
-success | boolean | success sign
+Parameter Name | Type    | Description
+-------------- | ------- | -----------
+success        | boolean | Success flag
 
-## Response example
-### Successful example
+## Response Example
+### Successful Example
 ```json
 {
     "code": 0,
     "data": {
-        "success": true,
+        "success": true
     },
-    "message": "Success"
+    "message": "Request successful"
 }
 ```
 
-### Example of failure
+### Failed Example
 ```json
 {
     "code": -1,
-    "message": "Failed",
+    "message": "Request failed",
     "data": null
 }
 ```
 
-## Response code description
+## Response Code Description
 
 code | message | Solution
--- | -- | --
-0 | request succeeded | 
--1 | Request failed | Please contact a technician to troubleshoot the problem
-1000~100X | Authentication problem | For details, see the API Authentication section
-9000 | 	parameter exception | Missing parameters, please check the required parameters
-9001 |  System business error | Please contact a technician to troubleshoot the problem
-9002 |  Merchant phone number is wrong | Please confirm if the merchant number is a whatsapp number
-9006 | The whatsapp number is not bound to the app | Please contact the sales staff to handle the application and mobile phone number binding operation
-
+---- | ------- | --------
+0 | Request successful | 
+-1 | Request failed | Please contact technical personnel to troubleshoot the issue
+1000~100X | Authentication issues | Refer to the API authentication section for details
+9000 | Parameter exception | Missing parameters, please check the required parameters
+9001 | System business error | Please contact technical personnel to troubleshoot the issue
+9002 | Merchant phone number error | Confirm if the merchant number belongs to a WhatsApp number
+9006 | The WhatsApp number is not bound to any application | Contact the business personnel to handle the application and phone number binding.
