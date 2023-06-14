@@ -81,9 +81,7 @@ Body (application/json) parameters:
 | 0 | Request successful | |
 | -1 | Request failed | Please contact technical support to troubleshoot the issue. |
 | 1000~100X | Authentication issue | Refer to the API authentication section for details. |
-| 9000 | Parameter exception | Missing parameters, please check the
-
- required parameters. |
+| 9000 | Parameter exception | Missing parameters, please check the required parameters. |
 | 9001 | System business error | Please contact technical support to troubleshoot the issue. |
 | 9002 | Merchant phone number error | Please confirm whether the merchant number belongs to a WhatsApp number. |
 | 9006 | The WhatsApp number is not bound to the application | Please contact the business personnel to handle the binding operation between the application and the phone number. |
