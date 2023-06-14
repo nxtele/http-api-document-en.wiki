@@ -43,11 +43,11 @@ parameter | type | illustrate
 type| String | session type
 
 ```
-"marketing": "(2023-06-01生效)商家使用划为 MARKETING 类的消息模板发起对话",对应direction=4营销
-"utility": "(2023-06-01生效)商家使用划为 UTILITY 类的消息模板发起对话",对应direction=5通知
-"authentication": "(2023-06-01生效)商家使用划为 AUTHENTICATION 类的消息模板发起对话", 对应direction=6验证
-"service": "(2023-06-01生效)用户发起对话",对应direction=7服务
-"referral_conversion": "(2023-06-01生效) (免费) 用户通过点击 WhatsApp 直达广告或 Facebook 公共主页行动号召按钮发起对话",对应direction=8免费会话
+"marketing": "(Effective from 2023-06-01) Merchants initiate conversations using message templates categorized as MARKETING", corresponding to direction=4 (marketing).
+"utility": "(Effective from 2023-06-01) Merchants initiate conversations using message templates categorized as UTILITY", corresponding to direction=5 (notification).
+"authentication": "(Effective from 2023-06-01) Merchants initiate conversations using message templates categorized as AUTHENTICATION", corresponding to direction=6 (verification).
+"service": "(Effective from 2023-06-01) Users initiate conversations", corresponding to direction=7 (service).
+"referral_conversion": "(Effective from 2023-06-01) (Free) Users initiate conversations by clicking on WhatsApp ads or Facebook Page call-to-action buttons", corresponding to direction=8 (free session).
 ```
 
 - error object parameter：
