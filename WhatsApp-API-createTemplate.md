@@ -10,7 +10,7 @@ Please note that if you use a rich media interactive template while creating the
 - Requires authentication: Yes
 
 ## Authentication Mechanism
-Please refer to the following address for authentication rules: [API Interface Call Agreement](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+Please refer to the following address for authentication rules: [API Interface Call Agreement](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Request Parameters
 ### Header Parameters:
@@ -21,7 +21,7 @@ Please refer to the following address for authentication rules: [API Interface C
 | ts | String | Yes | 1655710885431 | The timestamp of the current request in milliseconds. The maximum allowable time difference between the user and server is 60 seconds. |
 | bizType | String | Yes | 2 | WhatsApp business type. It should have a fixed value of "2". |
 | action | String | Yes | createTemplate | WhatsApp business operation. It should have a fixed value of "createTemplate". |
-| sign | String | Yes | 6e95xxx826 | API parameter signature. [Signature algorithm](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
+| sign | String | Yes | 6e95xxx826 | API parameter signature. [Signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### Body Parameters:
 
