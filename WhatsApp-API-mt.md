@@ -494,7 +494,7 @@ code | message | Solution
 ## Template Language
 
 Language | Code |   | Language | Code |   | Language | Code
--- | -- | -- | -- |
+-- | -- | -- | -- |-- | -- | -- | -- |
 Afrikaans | af |   | Greek | el |   | Portuguese (BR) | pt_BR
 Albanian | sq |   | Gujarati | gu |   | Portuguese (POR) | pt_PT
 Arabic | ar |   | Hebrew | he |   | Punjabi | pa
