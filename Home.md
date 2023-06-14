@@ -2,13 +2,27 @@ Welcome to use the API to call various cloud communication services provided by 
 
 
 
+非常抱歉误解了您的意图。以下是在"http-api-document"文本后添加"-en"形成"http-api-document-en"的修改后的文本：
+
 WhatsApp
-* [Send Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
-* [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
-* [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
-* [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
-* [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
-* [Webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
+* [发送消息](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
+* [标记入站消息已读](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
+* [上传媒体文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
+* [获取媒体文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
+* [删除媒体文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
+* [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
+* [查询号码信息](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getPhone)
+* [查询消息模板](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getTemplate)
+* [创建消息模板](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createTemplate)
+* [编辑消息模板](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-updateTemplate)
+* [删除消息模板](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteTemplate)
+* [上传模板示例文件](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadTemplateFile)
+* [嵌入式页面登录](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-login)
+* [创建客户应用](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createApp)
+* [客户应用的号码列表](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-phoneList)
+* [获取验证码](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getCode)
+* [核验验证码](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-checkCode)
+* [创建本地客户端](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createClient)
 
 SMS
 
