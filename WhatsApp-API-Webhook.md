@@ -348,7 +348,7 @@ address | String | Location details
 
 parameter | type | illustrate
 -- | -- | --
-sticker | JsonObject | [Refer to the response example for](#response-example-1) the content of the sticker emoticon message, which has a value when type=sticker
+sticker | JsonObject | [Refer to the response example for](#Sticker emoticon message response example) the content of the sticker emoticon message, which has a value when type=sticker
 
 - sticker object parameter ：
 
