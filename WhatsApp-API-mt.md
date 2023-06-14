@@ -159,7 +159,7 @@ components | array[component JsonObject] | No | - | Variable settings for templa
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-code | String | Yes | - | Language code. [Refer to supported template languages](#Template-Languages).
+code | String | Yes | - | Language code. [Refer to supported template languages](#Template Language).
 policy | String | Yes | - | Fixed value: deterministic.
 
 - Parameters for the component object:
