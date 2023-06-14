@@ -8,7 +8,7 @@ Query the message template bound to a single number under the WhatsApp applicati
 - Authentication required: Yes
 
 ## Authentication Mechanism
-Please refer to the following link for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+Please refer to the following link for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Request Parameters
 ### Header parameters:
@@ -19,7 +19,7 @@ Please refer to the following link for authentication rules: [API Interface Call
 | ts             | String  | Yes      | 1655710885431 | Timestamp of the current request (in milliseconds)           |
 | bizType        | String  | Yes      | 2           | WhatsApp business type, fixed value: "2"                     |
 | action         | String  | Yes      | getTemplate | WhatsApp business operation, fixed value: "getTemplate"      |
-| sign           | String  | Yes      | 6e95xxx826  | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
+| sign           | String  | Yes      | 6e95xxx826  | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### Body parameters:
 
