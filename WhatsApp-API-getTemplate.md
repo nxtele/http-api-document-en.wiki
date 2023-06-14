@@ -68,17 +68,7 @@ Body (application/json) parameters:
 | category         | string | Template type                      |
 | language         | string | Template language                  |
 | name             | string | Template name                      |
-| status           | string | Audit Status Enum<br>
-Enumeration Values:<br>
-APPROVED: In Use<br>
-IN_APPEAL: Appeal Submitted<br>
-PENDING: Pending<br>
-REJECTED: Rejected<br>
-PENDING_DELETION: Pending Deletion<br>
-DELETED: Deleted<br>
-DISABLED: Disabled<br>
-PAUSED: Temporarily Paused<br>
-LIMIT_EXCEEDED: Limit Exceeded<br>        |
+| status           | string | Audit Status Enum Enumeration Values:<br> APPROVED: In Use<br>IN_APPEAL: Appeal Submitted<br>PENDING: Pending<br>REJECTED: Rejected<br>PENDING_DELETION: Pending Deletion<br>DELETED: Deleted<br>DISABLED: Disabled<br>PAUSED: Temporarily Paused<br>LIMIT_EXCEEDED: Limit Exceeded<br>        |
 | rejected_reason  | string | Rejection reason                   |
 | quality_score    | object | Template quality                   |
 | components       | array[component object] | Template components       |
