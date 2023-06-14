@@ -7,7 +7,7 @@ Initiate WhatsApp number message sending service through API.
 
 ## Api Auth
 
-please refer to：[API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+For authentication rules, please refer to the address: API interface calling convention：[API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Paremeters
 
@@ -15,22 +15,22 @@ please refer to：[API signatures](https://github.com/nxtele/http-api-document-e
 
 | **name** | **type** | **optional** | **example**               | **memo**                                                 |
 | ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | no           | fme2na3kdi3ki                    | your app id from nxcloud.com                                                 |
-| ts           | String       | no           | 1655710885431                    | Current timestamp, between 60 seconds, or will fail |
-| bizType      | String       | no           | 2                                | WhatsApp business type, please set to 2                      |
-| action       | String       | no           | mt                               | WhatsApp business operation, please set to mt                     |
-| sign         | String       | no           | 6e9506557d1f289501d333ee2c365826 | API sign，[How to sign](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+| accessKey    | String       | yes           | fme2na3kdi3ki                    | your app id from nxcloud.com                                                 |
+| ts           | String       | yes           | 1655710885431                    | The timestamp of the current request (in milliseconds), the NXCLOUD server allows the client to request a maximum time error of 60 seconds |
+| bizType      | String       | yes           | 2                                | WhatsApp business type, please set to 2                      |
+| action       | String       | yes           | mt                               | WhatsApp business operation, please set to mt                     |
+| sign         | String       | yes           | 6e9506557d1f289501d333ee2c365826 | API sign，[How to sign](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body：
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-appkey | String | y | pem28kje | app key 
-business_phone | String | y | 86158xxxx1795 | From which WhatsApp business number, need country code. E.g. 62158xxxx1795
-messaging_product | String | y | whatsapp | must be whatsapp
-recipient_type | String | y | individual | must be individual
-to | String | y | 86158xxxx1795 | To which WhatsApp final number, need country code. E.g. 62158xxxx1795
-type | String | y | text | Supporting following: <br> 1. text <br> 2. image <br> 3. video <br> 4. audio <br> 5. document <br> 6. location <br> 7. sticker <br> 8. template <br>
+appkey | String | yes | pem28kje | application appkey 
+business_phone | String | yes | 86158xxxx1795 | From which WhatsApp business number, need country code. E.g. 62158xxxx1795
+messaging_product | String | yes | whatsapp | The channel for sending messages. When it is used to send WhatsApp messages, the value must be "whatsapp"
+recipient_type | String | yes | individual | Message receiver type, when it is used to send WhatsApp messages, the value must be "individual
+to | String | yes | 86158xxxx1795 | The WhatsApp number of the recipient of the message, including the country code. Such as 86158xxxx1795
+type | String | yes | text | Supporting following: <br> 1. text <br> 2. image <br> 3. video <br> 4. audio <br> 5. document <br> 6. location <br> 7. sticker <br> 8. template <br>
 
 #### Message Types
 
@@ -38,14 +38,14 @@ type | String | y | text | Supporting following: <br> 1. text <br> 2. image <br>
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-text | JsonObject| Yes if `type=text` | [Example](#Text-Message) | Text content
+text | JsonObject| no | [Example](#Text-Message) | Text message content, type=text is required
 
 - text object parameters：
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-body | String | Y | - | Text, could contains URL or formating char. Formatting: Block：*Text need to block*，E.g. Your total is *$10.50*. Italic：_Text need italic_, E.g. Your total is _$10.50_. Delete Line：~Text~，如 Your total is ~$10.50~.
-preview_url | boolean | N | - | Whether preview url，` true or false. URL needs start with http:// or https://, only domain name supported, pure ip address not support. URL preview will be in whatsapp app`
+body | String | yes | - | Text message body, which can contain URL or formatted flags. Formatting marks are described as follows: Bold: text that needs to be bold, such as Your total is $10.50. Italic: text that needs to be italic, such as Your total is $10.50. Strike: text that needs to be lined, such as Your total is $10.50.
+preview_url | boolean | no | - | Whether preview url，` true or false. URL needs start with http:// or https://, only domain name supported, pure ip address not support. URL preview will be in whatsapp app`
 
 ***
 
