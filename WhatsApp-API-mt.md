@@ -53,15 +53,15 @@ preview_url | boolean | no | - | Whether preview url，` true or false. URL need
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-image | JsonObject| required if `type=image` | [Example](#Image-Message)  |  
+image | JsonObject| no | [Example](#Image-Message)  |  Image message content, type=image is required
 
 - image object
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-link | String | either this or id | - |  HTTP/HTTPS URLs。
-id | String | either this or link| - | Image ID，Get via image upload api.
-caption | String | N | - | Image description
+link | String | either this or id | - |  Image URL link. Must be HTTP/HTTPS URLs.。
+id | String | either this or link| - | The storage ID of the image, obtained after uploading the file through the Media interface.
+caption | String | no | - | Image description
 
 ***
 
@@ -69,7 +69,7 @@ caption | String | N | - | Image description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-video | JsonObject| Yes if `type=video` | [Examples](#Video-Message)  | 
+link | String | Yes if `type=video` | [Examples](#Video-Message)  | 
 
 - video object
 
@@ -77,7 +77,7 @@ Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
 link | String | either this or id | - | HTTP/HTTPS URLs
 id | String | either this or link | - | Video file ID, get via media upload api
-caption | String | N | - | Video description
+caption | String | no | - | Video description
 
 ***
 
@@ -85,7 +85,9 @@ caption | String | N | - | Video description
 
 Name | Type | Required | Example | Memo
 -- | -- | -- | -- | --
-audio | JsonObject| Yes if `type=audio` | [Example](#Audio-Message)  | 
+link  | String | either this or id  | -  | The URL link to the video file. Must be HTTP/HTTPS URLs.
+id | String | either this or link | - | The storage ID of the video file, obtained after uploading the file through the Media interface.
+caption | String | no | - | Video description
 
 - audio object
 
