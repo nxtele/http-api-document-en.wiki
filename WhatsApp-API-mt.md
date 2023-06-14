@@ -1,194 +1,195 @@
-# Send whatsapp message
-Initiate WhatsApp number message sending service through API.
-- URL：`https://api2.nxcloud.com/api/wa/mt`
-- Method：`POST`
-- Content-Type：`applicatin/json`
-- Authentication required：`yes`
+# Send Message
+Initiate WhatsApp number message sending service through API
+- URL: `https://api2.nxcloud.com/api/wa/mt`
+- Method: `POST`
+- Content-Type: `application/json`
+- Requires authentication: Yes
 
-## Api Auth
+## Authentication Mechanism
 
-For authentication rules, please refer to the address: API interface calling convention：[API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+Please refer to the following link for authentication rules: [API Interface Call Agreement](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
 
-## Paremeters
+## Request Parameters
 
-### headers
+### Header Parameters:
 
-| **name** | **type** | **optional** | **example**               | **memo**                                                 |
-| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | yes           | fme2na3kdi3ki                    | your app id from nxcloud.com                                                 |
-| ts           | String       | yes           | 1655710885431                    | The timestamp of the current request (in milliseconds), the NXCLOUD server allows the client to request a maximum time error of 60 seconds |
-| bizType      | String       | yes           | 2                                | WhatsApp business type, please set to 2                      |
-| action       | String       | yes           | mt                               | WhatsApp business operation, please set to mt                     |
-| sign         | String       | yes           | 6e9506557d1f289501d333ee2c365826 | API sign，[How to sign](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+| **Parameter** | **Type** | **Required** | **Example**            | **Description**                                           |
+| -------------- | ------------ | ------------ | ---------------------- | -------------------------------------------------------- |
+| accessKey        | String        | Yes           | fme2na3kdi3ki               | User identity identifier                                    |
+| ts                     | String        | Yes           | 1655710885431               | Current timestamp of the request (in milliseconds). The maximum time difference allowed between the user and the Nuix server is 60 seconds. |
+| bizType             | String        | Yes           | 2                               | WhatsApp business type, fixed value: "2"                      |
+| action              | String        | Yes           | mt                              | WhatsApp business operation, fixed value: "mt"                    |
+| sign                  | String        | Yes           | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document/wiki/API接口调用约定) |
 
-### body：
+### Body Parameters:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-appkey | String | yes | pem28kje | application appkey 
-business_phone | String | yes | 86158xxxx1795 | From which WhatsApp business number, need country code. E.g. 62158xxxx1795
-messaging_product | String | yes | whatsapp | The channel for sending messages. When it is used to send WhatsApp messages, the value must be "whatsapp"
-recipient_type | String | yes | individual | Message receiver type, when it is used to send WhatsApp messages, the value must be "individual
-to | String | yes | 86158xxxx1795 | The WhatsApp number of the recipient of the message, including the country code. Such as 86158xxxx1795
-type | String | yes | text | Supporting following: <br> 1. text <br> 2. image <br> 3. video <br> 4. audio <br> 5. document <br> 6. location <br> 7. sticker <br> 8. template <br>
+appkey | String | Yes | pem28kje | Application appkey
+business_phone | String | Yes | 86158xxxx1795 | WhatsApp number of the message sender, including the country code. For example, 86158xxxx1795
+messaging_product | String | Yes | whatsapp | Channel for sending messages. When sending WhatsApp messages, the value must be "whatsapp".
+recipient_type | String | Yes | individual | Type of message recipient. When sending WhatsApp messages, the value must be "individual".
+to | String | Yes | 86158xxxx1795 | WhatsApp number of the message recipient, including the country code. For example, 86158xxxx1795
+type | String | Yes | text | Supports the following message types:<br> 1. text: Text<br> 2. image: Image<br> 3. video: Video<br> 4. audio: Audio<br> 5. document: Document<br> 6. location: Location<br> 7. sticker: Sticker<br> 8. template: Template<br>
 
 #### Message Types
 
-1. Text：
+1. Parameters for text messages:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-text | JsonObject| no | [Example](#Text-Message) | Text message content, type=text is required
+text | JsonObject| No | [Refer to the request example](#Text-Message-Request-Example) | Content of the text message. Required when type=text.
 
-- text object parameters：
+- Parameters for the text object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-body | String | yes | - | Text message body, which can contain URL or formatted flags. Formatting marks are described as follows: Bold: text that needs to be bold, such as Your total is $10.50. Italic: text that needs to be italic, such as Your total is $10.50. Strike: text that needs to be lined, such as Your total is $10.50.
-preview_url | boolean | no | - | Whether preview url，` true or false. URL needs start with http:// or https://, only domain name supported, pure ip address not support. URL preview will be in whatsapp app`
+body | String | Yes | - | Text message body, which can contain URLs or formatting tags. The formatting tags are explained as follows: Bold: *Text to be bolded*, such as Your total is *$10.50*. Italic: _Text to be italicized_, such as Your total is _$10.50_. Strikethrough: ~Text to be strik
+
+ethrough~, such as Your total is ~$10.50~.
+preview_url | boolean | No | - | Whether to enable URL preview. Set to true to enable preview, false to disable preview. The URL must start with "http://" or "https://". URL preview is a message rendering feature supported by the WhatsApp client.
 
 ***
 
-2. Image：
+2. Parameters for image messages:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-image | JsonObject| no | [Example](#Image-Message)  |  Image message content, type=image is required
+image | JsonObject| No | [Refer to the request example](#Image-Message-Request-Example) | Content of the image message. Required when type=image.
 
-- image object
+- Parameters for the image object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link | String | either this or id | - |  Image URL link. Must be HTTP/HTTPS URLs.。
-id | String | either this or link| - | The storage ID of the image, obtained after uploading the file through the Media interface.
-caption | String | no | - | Image description
+link | String | No (either link or id is required) | - | URL link of the image. It must be an HTTP/HTTPS URL.
+id | String | No (either link or id is required) | - | Storage ID of the image obtained after uploading the file through the Media interface.
+caption | String | No | - | Image description
 
 ***
 
-3. Video Message
+3. Parameters for video messages:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link | String | Yes if `type=video` | [Examples](#Video-Message)  | 
+video | JsonObject| No | [Refer to the request example](#Video-Message-Request-Example) | Content of the video message. Required when type=video.
 
-- video object
+- Parameters for the video object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link | String | either this or id | - | HTTP/HTTPS URLs
-id | String | either this or link | - | Video file ID, get via media upload api
-caption | String | no | - | Video description
+link | String | No (either link or id is required) | - | URL link of the video file. It must be an HTTP/HTTPS URL.
+id | String | No (either link or id is required) | - | Storage ID of the video file obtained after uploading through the Media interface.
+caption | String | No | - | Video description
 
 ***
 
-4. Audio
+4. Parameters for audio messages:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link  | String | either this or id  | -  | The URL link to the video file. Must be HTTP/HTTPS URLs.
-id | String | either this or link | - | The storage ID of the video file, obtained after uploading the file through the Media interface.
-caption | String | no | - | Video description
+audio | JsonObject| No | [Refer to the request example](#Audio-Message-Request-Example) | Content of the audio message. Required when type=audio.
 
-- audio object
+- Parameters for the audio object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link | String | either this or id | - |  HTTP/HTTPS URLs
-id | String | either this or link| - | Audio file id, get via media upload api
+link | String | No (either link or id is required) | - | URL link of the audio file. It must be an HTTP/HTTPS URL.
+id | String | No (either link or id is required) | - | Storage ID of the audio file obtained after uploading through the Media interface.
+
+***
+5. Document message parameters:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+document | JsonObject | No | [Refer to the request example](#Document-Message-Request-Example) | Content of the document message. Required when type=document.
+
+- Parameters for the document object:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+link | String | No (either link or id is required) | - | URL link of the document file. It must be an HTTP/HTTPS URL.
+id | String | No (either link or id is required) | - | Storage ID of the document file obtained after uploading through the Media interface.
+filename | String | No | - | Document file name.
 
 ***
 
-5. Document Message
+6. Location message parameters:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-document | JsonObject| Yes if `type=document` | [Example](#Document-Message)  | 
+location | JsonObject | No | [Refer to the request example](#Location-Message-Request-Example) | Content of the location message. Required when type=location.
 
-- document object
+- Parameters for the location object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link | String | either this or id | - | HTTP/HTTPS URLs
-id | String | either this or link | - | Document file id, get via media upload api
-filename | String | N | - | Document name
+longitude | Double | Yes | - | Longitude information.
+latitude | Double | Yes | - | Latitude information.
+name | String | No | - | Name of the location.
+address | String | No | - | Detailed address information of the location.
+
+7. Sticker message parameters:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+sticker | JsonObject | No | [Refer to the request example](#Sticker-Message-Request-Example) | Content of the sticker message. Required when type=sticker.
+
+- Parameters for the sticker object:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+link | String | No (either link or id is required) | - | URL link of the sticker file. It must be an HTTP/HTTPS URL.
+id | String | No (either link or id is required) | - | Storage ID of the sticker file obtained after uploading through the Media interface.
 
 ***
 
-6. Location Message
+8. Template message parameters:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-location | JsonObject| yes if `type=location` | [Example](#Location-Message)  | 
+template | JsonObject | No | [Refer to the request example](#Template-Message-Request-Example) | Content of the template message. Required when type=template.
 
-- location object
+- Parameters for the template object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-longitude | Double | Y | - | 
-latitude | Double | Y | - | 
-name | String | N | - | name
-address | String | N | - | detail
+name | String | Yes | - | Template name.
+language | JsonObject | Yes | - | Template language settings.
+components | array[component JsonObject] | No | - | Variable settings for template components.
 
-7. Sticker Message：
+- Parameters for the language object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-sticker | JsonObject| Yes if `type=sticker` | [Example](#Sticker-Message)  | 
+code | String | Yes | - | Language code. [Refer to supported template languages](#Template-Languages).
+policy | String | Yes | - | Fixed value: deterministic.
 
-- sticker object
+- Parameters for the component object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-link | String | either this or id | - | HTTP/HTTPS URLs
-id | String | either this or link | - | Sticker file id, get via media upload api
+type | String | Yes | - | Component type, can be header, body, button.<br>1) When type=header, set variable information for the template header.<br>2) When type=body, set variable information for the template content.<br>3) When type=button, set variable information for the template buttons.
+sub_type | String | No | - | Button type created, only required when type=button, can be url, quick_reply. Not applicable for other types
 
-***
+.
+index | String | No | - | Button position index, only required when type=button, button's index, value range is 0-2.
+parameters | array[parameter JsonObject] | No | - | Component parameter list.
 
-8. Template Message
+- Parameters for the parameter object:
 
-Name | Type | Required | Example | Memo
+Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-template | JsonObject| Yes if `type=template` | [Example](#Template-Message)  | 
+type | String | Yes | - | Where:<br>1) When the component object's type=header, it can be text, image, video, document;<br>2) When the component object's type=body, it takes the value text;<br>3) When the component object's type=button and sub_type=url, it takes the value text; when the component object's type=button and sub_type=quick_reply, it takes the value payload.
+text | String | No | - | Only required when type=text, set the text content for the corresponding parameter. Not applicable for other types.
+payload | String | No | - | Only required when type=payload, set the payload content for the corresponding parameter. Refer to the video message for payload object definition. Not applicable for other types.
+image | JsonObject | No | - | Only required when type=image, set the image content for the corresponding parameter. Refer to the image message for image object definition. Not applicable for other types.
+video | JsonObject | No | - | Only required when type=video, set the video content for the corresponding parameter. Refer to the video message for video object definition. Not applicable for other types.
+document | JsonObject | No | - | Only required when type=document, set the document content for the corresponding parameter. Refer to the document message for document object definition. Not applicable for other types.
 
-- template object
+## 请求示例
 
-Name | Type | Required | Example | Memo
--- | -- | -- | -- | --
-name | String | Y | - | 
-language | JsonObject | Y | - | 
-components | array[component JsonObject] | N | - | 
-
-- language object
-
-Name | Type | Required | Example | Memo
--- | -- | -- | -- | --
-code | String | Y | - | language code [All languages](#template-language)。
-policy | String | Y | - | must be: `deterministic`
-
-- component object
-
-Name | Type | Required | Example | Memo
--- | -- | -- | -- | --
-type | String | Y | - | Component type, could be: header，body，button <br> 1）when type=header, set template header parameters <br>2）when type=body setting template content parameters; <br>3）when type=button, setting template buttion parameters
-sub_type | String | yes if `type=button` | - | Button type: url, quick_reply
-index | String | yes if `type=button` | - | index of button, 0-2。
-parameters | array[parameter JsonObject] | N | - | 
-
-- parameter object
-
-Name | Type | Required | Example | Memo
--- | -- | -- | -- | --
-type | String | Y | - | <br>1）When component object, type=header, shoule be: text，image，video，document；<br>2）When component object, type=body, shoule be text； <br>3）When component object type=button and sub_type=url, shoule be: text；When component object  type=button and sub_type= quick_reply, shoule be payload
-text | String | Yes if `type= text` | - | Text content
-payload | String | Yes if `type= payload` | - | refer to video 
-image | JsonObject | Yes if `type= image` | - | image object
-video | JsonObject | Yes if `type= video` | - | video object
-document | JsonObject | Yes if `type= document` | - | document object
-
-## Request Example
-
-### Text Message
-body（application/json）
+### 文本消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -204,8 +205,8 @@ body（application/json）
 }
 ```
 
-### Image Message
-body（application/json）
+### 图片消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -221,8 +222,8 @@ body（application/json）
 }
 ```
 
-### Video Message
-body（application/json） 
+### 视频消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -238,8 +239,8 @@ body（application/json）
 }
 ```
 
-### Audio Message
-body（application/json）
+### 音频消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -254,8 +255,8 @@ body（application/json）
 }
 ```
 
-### Document Message
-body（application/json） 
+### 文档消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -271,8 +272,8 @@ body（application/json）
 }
 ```
 
-### Sticker Message 
-body（application/json） Parameters
+### 贴图表情消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -287,28 +288,30 @@ body（application/json） Parameters
 }
 ```
 
-### Location Message
-body（application/json） parameters：
+### 位置消息请求示例
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
     "business_phone": "185xxxx8399",
     "messaging_product": "whatsapp",
-    "recipient_type": "individual",
+    "recipient_type": "
+
+individual",
     "to": "86136xxxx9759",
     "type": "location",
     "location": {
         "latitude": "22.550802897696343",
         "longitude": "113.93844723701477",
-        "name": "xxxx",
-        "address": "yyyy"
+        "name": "Guangdong Shenzhen",
+        "address": "Ke Xing Science Park"
     }
 }
 ```
-### Template Message
-- Template Parameter（Parameter Template Message）
+### 模板消息请求示例
+- 模板消息（参数模板消息）
 
-body (application/json) Parameters:
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -341,10 +344,9 @@ body (application/json) Parameters:
 	}
 }
 ```
+- 模板消息（复制验证码消息）
 
-- Template Message
-
-body（application/json） Parameters：
+body（application/json） 参数：
 ```json
 {
     "appkey": "f543ertg",
@@ -354,137 +356,87 @@ body（application/json） Parameters：
     "to": "86136xxxx9759",
     "type": "template",
     "template": {
-		"name": "tempalte_media_button_1",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-			{
-				"type": "body",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "David"
-					}
-				]
-			},
-			{
-				"type": "header",
-				"parameters": [
-					{
-						"type": "image",
-						"image":{
-							"link": "http://www.yjz8.cn/xx/1.png"
-						}
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "url",
-				"index": "0",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "a"
-					}
-				]
-			}
-		]
-	}
+        "name": "otp_test_02",
+        "language": {
+            "policy": "deterministic",
+            "code": "zh_CN"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "123456"
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "url",
+                "index": "0",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "123456"
+                    }
+                ]
+            }
+        ]
+    }
 }
 ```
 
-- Template Message( quick reply message)
+## Response Parameters
 
-body (application/json) Parameters:
-```json
-{
-    "appkey": "f543ertg",
-    "business_phone": "185xxxx8399",
-    "messaging_product": "whatsapp",
-    "recipient_type": "individual",
-    "to": "86136xxxx9759",
-    "type": "template",
-    "template": {
-		"name": "xy_button_tempalte",
-		"language": {
-			"code": "en_US",
-			"policy": "deterministic"
-		},
-		"components": [
-			{
-				"type": "header",
-				"parameters": [
-					{
-						"type": "text",
-						"text": "header"
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "quick_reply",
-				"index": "0",
-				"parameters": [
-					{
-						"type": "payload",
-						"payload": "text1"
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "quick_reply",
-				"index": "1",
-				"parameters": [
-					{
-						"type": "payload",
-						"payload": "text2"
-					}
-				]
-			},
-			{
-				"type": "button",
-				"sub_type": "quick_reply",
-				"index": "2",
-				"parameters": [
-					{
-						"type": "payload",
-						"payload": "text3"
-					}
-				]
-			}
-		]
-	}
-}
-```
-
-## Response parameter
-
-Name | Type | Memo
+Parameter Name | Type | Description
 -- | -- | --
-code | Integer | integer code
-data | JsonObject | response object
-message | String | result text
+code | Integer | Result code
+data | JsonObject | Request result
+message | String | Description of the request result
 
-- data object：
+### Successful response
+- data object parameters:
 
-Name | Type | Memo
+Parameter Name | Type | Description
 -- | -- | --
-messaging_product | String | product type
-messages | array[message JsonObject] | message object
+messaging_product | String | Type of communication channel
+messages | array[message JsonObject] | Message sequence
 
-- message object：
+- message object parameters:
 
-Name | Type | Memo
+Parameter Name | Type | Description
 -- | -- | --
-id | String | unique ID
+id | String | Unique ID generated by the system
 
-## Response Example
+### Failed response, meta error
+- data object parameters:
 
-### Success Example
+Parameter Name | Type | Description
+-- | -- | --
+error | JsonObject | Meta error
+
+- error object parameters:
+
+Parameter Name | Type | Description
+-- | -- | --
+code | String | Meta code
+message | String | Meta error message
+type | String | Meta error type
+fbtrace_id | String | Meta trace
+error_data | JsonObject | Meta error data
+
+- error_data object parameters:
+
+Parameter Name | Type | Description
+-- | -- | --
+messaging_product | String | Type of communication channel
+details | String | Meta error details
+
+
+## Response Examples
+
+### Successful Example
 ```json
 {
     "code": 0,
@@ -496,38 +448,61 @@ id | String | unique ID
             }
         ]
     },
-    "message": "Success"
+    "message": "Request succeeded"
 }
 ```
 
 ### Failed Example
+#### nxcloud failure
 ```json
 {
     "code": -1,
-    "message": "Failed",
+    "message": "Request failed",
     "data": null
 }
 ```
+#### meta failure
+```json
+{
+    "code": 9099,
+    "message": "WhatsApp error",
+    "data":{
+        "error":{
+            "code":100,
+            "message":"(#100) Invalid parameter",
+            "type":"OAuthException",
+            "fbtrace_id":"AmCuD7sOjcEDetBNhlT2cJm",
+            "error_data":{
+                "messaging_product":"whatsapp",
+                "details":"Invalid parameter"
+            }
+        }
+    }
+}
+```
+## Explanation of Response Codes
 
-## Response code
-
-code | message | memo
+code | message | Solution
 -- | -- | --
-0 | success | 
--1 | fail | please contact noc
-1000~100X | invalid sign | please check api sign
-9000 | invalid parameters | Missing parameters
-9001 | system error | please contact noc
-9002 | wrong business phone number | please check the business wa number
-9003 | app not available | please contact sales
-9004 | no price | please contact sales
-9005 | no credit | please contact sales
-9006 | whatsapp not bind to any app| please contact noc
+0 | Request succeeded | 
+-1 | Request failed | nxcloud failure, please contact technical personnel to troubleshoot the issue
+1000~100X | Authentication issue | nxcloud failure, see details in the API authentication section
+9000 | Parameter exception | nxcloud failure, missing parameters, please check the required parameters
+9001 | System business error | nxcloud failure, please contact technical personnel to troubleshoot the issue
+9002 | Incorrect merchant phone number | nxcloud failure, please confirm if the merchant number belongs to a WhatsApp number
+9003 | Application does not exist/unavailable | nxcloud failure, contact business personnel to handle the creation/disabling of the cloud platform application
+9004 | No corresponding country price for the application | nxcloud failure, contact business personnel to handle the application pricing issue
+9005 | Insufficient account balance | nxcloud failure, please contact business personnel for recharge
+9006 | The WhatsApp number is not bound to the application | nxcloud failure, please contact business personnel to handle the binding operation between the application and the phone number
+9007 | Downstream communication port exception | nxcloud failure, please contact technical personnel to troubleshoot the issue
+9099 | WhatsApp error | meta failure, official meta error prompt
 
 ## Template Language
 
 Language | Code |   | Language | Code |   | Language | Code
--- | -- | -- | -- | -- | -- | -- | --
+-- | -- | -- | -- |
+
+ -- | -- | -- | --
 Afrikaans | af |   | Greek | el |   | Portuguese (BR) | pt_BR
 Albanian | sq |   | Gujarati | gu |   | Portuguese (POR) | pt_PT
 Arabic | ar |   | Hebrew | he |   | Punjabi | pa
@@ -535,7 +510,7 @@ Azerbaijani | az |   | Hindi | hi |   | Romanian | ro
 Bengali | bn |   | Hungarian | hu |   | Russian | ru
 Bulgarian | bg |   | Indonesian | id |   | Serbian | sr
 Catalan | ca |   | Irish | ga |   | Slovak | sk
-Chinese (CHN) | zh_CN |   | Italian | it |   | Slovenian | sl
+Chinese (CHN) | zh_CN |   | Italian | it |   | Slovenian | sl
 Chinese (HKG) | zh_HK |   | Japanese | ja |   | Spanish | es
 Chinese (TAI) | zh_TW |   | Kannada | kn |   | Spanish (ARG) | es_AR
 Croatian | hr |   | Kazakh | kk |   | Spanish (SPA) | es_ES
@@ -550,346 +525,3 @@ Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
 German | de |   |   |   |   | Vietnamese | vi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
