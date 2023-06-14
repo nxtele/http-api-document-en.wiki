@@ -73,9 +73,7 @@ message        | String  | Description of the request result
 code | message | Solution
 ---- | ------- | --------
 0    | Request succeeded | 
--1   | Request failed | Contact technical personnel to troubleshoot
-
- the issue
+-1   | Request failed | Contact technical personnel to troubleshoot the issue
 1000~100X | Authentication issues | Refer to the API authentication section for details
 9000 | Parameter exception | Missing parameters, please check the required parameters
 9001 | System business error | Contact technical personnel to troubleshoot the issue
