@@ -42,6 +42,14 @@ parameter | type | illustrate
 -- | -- | --
 type| String | session type
 
+```
+"marketing": "(2023-06-01生效)商家使用划为 MARKETING 类的消息模板发起对话",对应direction=4营销
+"utility": "(2023-06-01生效)商家使用划为 UTILITY 类的消息模板发起对话",对应direction=5通知
+"authentication": "(2023-06-01生效)商家使用划为 AUTHENTICATION 类的消息模板发起对话", 对应direction=6验证
+"service": "(2023-06-01生效)用户发起对话",对应direction=7服务
+"referral_conversion": "(2023-06-01生效) (免费) 用户通过点击 WhatsApp 直达广告或 Facebook 公共主页行动号召按钮发起对话",对应direction=8免费会话
+```
+
 - error object parameter：
 
 parameter | type | illustrate
