@@ -59,11 +59,11 @@ Parameter Name | Type | Description
 display_phone_number | string | Registered WhatsApp number
 quality_rating | string | Quality rating of the number. Enum values: GREEN: High quality; YELLOW: Medium quality; RED: Low quality; UNKNOW: Quality unknown
 verified_name | string | Display name of the number
-name_status | string | Name approval status. Enum values: APPROVED: The name has not been approved yet. NONE: No available certificate. AVAILABLE_WITHOUT_REVIEW: The certificate for downloading the phone number is available without review. DECLINED: The name has not been approved. You cannot download the certificate. EXPIRED: Your certificate has expired and cannot be downloaded. PENDING_REVIEW: Your name request is under review. You cannot download the certificate
+name_status | string | Name approval status. <br>Enum values: <br>APPROVED: The name has not been approved yet. <br>NONE: No available certificate. <br>AVAILABLE_WITHOUT_REVIEW: The certificate for downloading the phone number is available without review. <br>DECLINED: The name has not been approved. You cannot download the certificate. <br>EXPIRED: Your certificate has expired and cannot be downloaded. <br>PENDING_REVIEW: Your name request is under review. You cannot download the certificate
 
 .
-status | string | Number status. Enum values: PENDING, DELETED, MIGRATED, BANNED, RESTRICTED, RATE_LIMITED, FLAGGED, CONNECTED, DISCONNECTED, UNKNOWN, UNVERIFIED
-current_limit | string | 24-hour limit level for initiating merchant conversations. Enum values: TIER_1K: 1,000 customers/24 hours; TIER_10K: 10,000 customers/24 hours; TIER_100K: 100,000 customers/24 hours; TIER_50: 50 customers/24 hours; TIER_250: 250 customers/24 hours; TIER_UNLIMITED: Not applicable
+status | string | Number status. <br>Enum values:<br> PENDING, DELETED, <br>MIGRATED, BANNED, <br>RESTRICTED, RATE_LIMITED, <br>FLAGGED, CONNECTED, <br>DISCONNECTED, UNKNOWN,<br> UNVERIFIED
+current_limit | string | 24-hour limit level for initiating merchant conversations. Enum values:<br> TIER_1K: 1,000 customers/24 hours; <br>TIER_10K: 10,000 customers/24 hours; <br>TIER_100K: 100,000 customers/24 hours; <br>TIER_50: 50 customers/24 hours; <br>TIER_250: 250 customers/24 hours;<br> TIER_UNLIMITED: Not applicable
 code_verification_status | string | Number verification status. Enum values: NOT_VERIFIED: Not verified; VERIFIED: Verified
 
 ## Response Example
