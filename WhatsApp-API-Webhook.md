@@ -235,7 +235,7 @@ direction | Integer | Direction: 1 (outgoing), 2 (incoming)
 
 parameter | type | illustrate
 -- | -- | --
-text | JsonObject | [Refer to the response example](#response-example-1) text message content, there is a value when type=text
+text | JsonObject | [Refer to the response example](#Example-of-a-text-message-response) text message content, there is a value when type=text
 
 - text object parameter：
 
@@ -249,7 +249,7 @@ body | String | message text
 
 parameter | type | illustrate
 -- | -- | --
-image | JsonObject | [Refer to the response example](#response-example-1) image message content, there is a value when type=image
+image | JsonObject | [Refer to the response example](#Image-message-response-example) image message content, there is a value when type=image
 
 - image object parameter：
 
@@ -266,7 +266,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-video | JsonObject | [Refer to the response example](#response-example-1) video message content, there is a value when type=video
+video | JsonObject | [Refer to the response example](#Video-message-response-example) video message content, there is a value when type=video
 
 - video object参数：
 
@@ -282,7 +282,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-voice | JsonObject | [Refer to the response example](#response-example-1)Voice message content, there is a value when type=voice
+voice | JsonObject | [Refer to the response example](#Voice-message-response-example)Voice message content, there is a value when type=voice
 
 - voice object parameter：
 
@@ -298,7 +298,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-audio | JsonObject | [Refer to the response example](#response-example-1) Audio message content, there is a value when type=audio
+audio | JsonObject | [Refer to the response example](#Audio-message-response-example) Audio message content, there is a value when type=audio
 
 - audio object parameters：
 
@@ -314,7 +314,7 @@ sha256 | String | Verification signature of media files
 
 parameter | type | illustrate
 -- | -- | --
-document | JsonObject | [Refer to the response example](#response-example-1) document message content, there is a value when type=document
+document | JsonObject | [Refer to the response example](#Documentation-message-response-example) document message content, there is a value when type=document
 
 - document object参数：
 
@@ -331,7 +331,7 @@ filename | String | document file name
 
 parameter | type | illustrate
 -- | -- | --
-location | JsonObject | [Refer to the response example](#response-example-1) Location message content, there is a value when type=location
+location | JsonObject | [Refer to the response example](#Location-message-response-example) Location message content, there is a value when type=location
 
 - location object parameters：
 
