@@ -44,9 +44,7 @@ text | JsonObject| No | [Refer to the request example](#Text-Message-Request-Exa
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-body | String | Yes | - | Text message body, which can contain URLs or formatting tags. The formatting tags are explained as follows: Bold: *Text to be bolded*, such as Your total is *$10.50*. Italic: _Text to be italicized_, such as Your total is _$10.50_. Strikethrough: ~Text to be strik
-
-ethrough~, such as Your total is ~$10.50~.
+body | String | Yes | - | Text message body, which can contain URLs or formatting tags. The formatting tags are explained as follows: Bold: *Text to be bolded*, such as Your total is *$10.50*. Italic: _Text to be italicized_, such as Your total is _$10.50_. Strikethrough: ~Text to be strik ethrough~, such as Your total is ~$10.50~.
 preview_url | boolean | No | - | Whether to enable URL preview. Set to true to enable preview, false to disable preview. The URL must start with "http://" or "https://". URL preview is a message rendering feature supported by the WhatsApp client.
 
 ***
