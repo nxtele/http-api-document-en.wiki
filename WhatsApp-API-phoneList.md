@@ -52,7 +52,7 @@ Body (application/json) parameters:
 | register_status | integer | Connection status. 1: Creation failed (local client); 2: Registration of local client failed; 3: Creation in progress (local client); 4: Creation successful (local client); 5: Registration of local client successful |
 | status | string | Number status. Enum values: PENDING, DELETED, MIGRATED, BANNED, RESTRICTED, RATE_LIMITED, FLAGGED, CONNECTED, DISCONNECTED, UNKNOWN, UNVERIFIED |
 | current_limit | string | Merchant-initiated conversation 24-hour limit level. <br> Enum values:<br>  TIER_1K: 1,000 customers/24 hours;<br>  TIER_10K: 10,000 customers/24 hours; <br> TIER_100K: 100,000 customers/24 hours; <br> TIER_50: 50 customers/24 hours; <br> TIER_250: 250 customers/24 hours;<br>  TIER_UNLIMITED: Not applicable |
-| code_verification_status | string | Number verification status. Enum values: NOT_VERIFIED: Not verified; VERIFIED: Verified |
+| code_verification_status | string | Number verification status. <br>Enum values:<br> NOT_VERIFIED: Not verified; VERIFIED: Verified |
 
 ## Response Example
 ### Success Example
