@@ -3,11 +3,23 @@ Introduction
 
 WhatsApp
 * [Send Message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)
-* [Make Incoming message read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
+* [Mark Incoming Message as Read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)
 * [Upload Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)
 * [Get Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)
 * [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)
 * [Webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-webhook)
+* [Query Number Information](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getPhone)
+* [Query Message Template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getTemplate)
+* [Create Message Template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createTemplate)
+* [Edit Message Template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-updateTemplate)
+* [Delete Message Template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteTemplate)
+* [Upload Template Example File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadTemplateFile)
+* [Embedded Page Login](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-login)
+* [Create Client Application](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createApp)
+* [List of Phone Numbers for Client Application](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-phoneList)
+* [Get Verification Code](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getCode)
+* [Verify Verification Code](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-checkCode)
+* [Create Local Client](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createClient)
 
 Short message
 * [Sms length](https://github.com/nxtele/http-api-document-en/wiki/Sms-length-and-price)
