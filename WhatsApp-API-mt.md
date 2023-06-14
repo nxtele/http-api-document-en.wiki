@@ -53,7 +53,7 @@ preview_url | boolean | No | - | Whether to enable URL preview. Set to true to e
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-image | JsonObject| No | [Refer to the request example](#Image-Message-Request-Example) | Content of the image message. Required when type=image.
+image | JsonObject| No | [Refer to the request example](#Example-of-Image-Message-Request) | Content of the image message. Required when type=image.
 
 - Parameters for the image object:
 
@@ -69,7 +69,7 @@ caption | String | No | - | Image description
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-video | JsonObject| No | [Refer to the request example](#Video-Message-Request-Example) | Content of the video message. Required when type=video.
+video | JsonObject| No | [Refer to the request example](#Example-of-video-message-request) | Content of the video message. Required when type=video.
 
 - Parameters for the video object:
 
@@ -85,7 +85,7 @@ caption | String | No | - | Video description
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-audio | JsonObject| No | [Refer to the request example](#Audio-Message-Request-Example) | Content of the audio message. Required when type=audio.
+audio | JsonObject| No | [Refer to the request example](#Example-of-Audio-Message-Request) | Content of the audio message. Required when type=audio.
 
 - Parameters for the audio object:
 
@@ -99,7 +99,7 @@ id | String | No (either link or id is required) | - | Storage ID of the audio f
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-document | JsonObject | No | [Refer to the request example](#Document-Message-Request-Example) | Content of the document message. Required when type=document.
+document | JsonObject | No | [Refer to the request example](#Example-of-Document-Message-Request) | Content of the document message. Required when type=document.
 
 - Parameters for the document object:
 
@@ -115,7 +115,7 @@ filename | String | No | - | Document file name.
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-location | JsonObject | No | [Refer to the request example](#Location-Message-Request-Example) | Content of the location message. Required when type=location.
+location | JsonObject | No | [Refer to the request example](#Example-of-texture-emoticon-message-request) | Content of the location message. Required when type=location.
 
 - Parameters for the location object:
 
@@ -130,7 +130,7 @@ address | String | No | - | Detailed address information of the location.
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-sticker | JsonObject | No | [Refer to the request example](#Sticker-Message-Request-Example) | Content of the sticker message. Required when type=sticker.
+sticker | JsonObject | No | [Refer to the request example](#Example of Location Message Request) | Content of the sticker message. Required when type=sticker.
 
 - Parameters for the sticker object:
 
