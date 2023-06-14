@@ -101,7 +101,7 @@ Body (application/json) parameters:
 
 | Parameter Name | Type   | Description                                 |
 | -------------- | ------ | ------------------------------------------- |
-| type           | string | Button type, including: QUICK_REPLY, URL, PHONE_NUMBER |
+| type           | string | Button Types, including QUICK_REPLY, URL, PHONE_NUMBER,QUICK_REPLY refers to quick reply buttons.URL refers to a button with a call-to-action URL.PHONE_NUMBER refers to a button with a call-to-action phone number. |
 | text           | string | Displayed text on the button                 |
 | url            | string | URL configured on the action button, only available when type=URL |
 | phone_number   | string | Phone number configured on the action button, only available when type=PHONE_NUMBER |
