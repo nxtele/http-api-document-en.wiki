@@ -115,7 +115,7 @@ filename | String | No | - | Document file name.
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-location | JsonObject | No | [Refer to the request example](#Example-of-texture-emoticon-message-request) | Content of the location message. Required when type=location.
+location | JsonObject | No | [Refer to the request example](#Example-of-Location-Message-Request) | Content of the location message. Required when type=location.
 
 - Parameters for the location object:
 
@@ -130,7 +130,7 @@ address | String | No | - | Detailed address information of the location.
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-sticker | JsonObject | No | [Refer to the request example](#Example of Location Message Request) | Content of the sticker message. Required when type=sticker.
+sticker | JsonObject | No | [Refer to the request example](#Example-of-texture-emoticon-message-request) | Content of the sticker message. Required when type=sticker.
 
 - Parameters for the sticker object:
 
@@ -145,7 +145,7 @@ id | String | No (either link or id is required) | - | Storage ID of the sticker
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-template | JsonObject | No | [Refer to the request example](#Template-Message-Request-Example) | Content of the template message. Required when type=template.
+template | JsonObject | No | [Refer to the request example](#Sample-Template-Message-Request) | Content of the template message. Required when type=template.
 
 - Parameters for the template object:
 
