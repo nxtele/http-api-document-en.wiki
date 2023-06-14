@@ -69,7 +69,6 @@ Body (application/json) parameters:
 | language         | string | Template language                  |
 | name             | string | Template name                      |
 | status           | string | Audit Status Enum<br>
-<br>
 Enumeration Values:<br>
 APPROVED: In Use<br>
 IN_APPEAL: Appeal Submitted<br>
