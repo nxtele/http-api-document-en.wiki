@@ -182,10 +182,10 @@ image | JsonObject | No | - | Only required when type=image, set the image conte
 video | JsonObject | No | - | Only required when type=video, set the video content for the corresponding parameter. Refer to the video message for video object definition. Not applicable for other types.
 document | JsonObject | No | - | Only required when type=document, set the document content for the corresponding parameter. Refer to the document message for document object definition. Not applicable for other types.
 
-## 请求示例
+## Request Example
 
-### 文本消息请求示例
-body（application/json） 参数：
+### Text Message Request Example
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -201,8 +201,8 @@ body（application/json） 参数：
 }
 ```
 
-### 图片消息请求示例
-body（application/json） 参数：
+### Example of Image Message Request
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -218,8 +218,8 @@ body（application/json） 参数：
 }
 ```
 
-### 视频消息请求示例
-body（application/json） 参数：
+### Example of video message request
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -235,8 +235,8 @@ body（application/json） 参数：
 }
 ```
 
-### 音频消息请求示例
-body（application/json） 参数：
+### Example of Audio Message Request
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -251,8 +251,8 @@ body（application/json） 参数：
 }
 ```
 
-### 文档消息请求示例
-body（application/json） 参数：
+### Example of Document Message Request
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -268,8 +268,8 @@ body（application/json） 参数：
 }
 ```
 
-### 贴图表情消息请求示例
-body（application/json） 参数：
+### Example of texture emoticon message request
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -284,8 +284,8 @@ body（application/json） 参数：
 }
 ```
 
-### 位置消息请求示例
-body（application/json） 参数：
+### Example of Location Message Request
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -304,10 +304,10 @@ individual",
     }
 }
 ```
-### 模板消息请求示例
-- 模板消息（参数模板消息）
+### Sample Template Message Request
+- Template message (parameter template message)
 
-body（application/json） 参数：
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
@@ -340,9 +340,9 @@ body（application/json） 参数：
 	}
 }
 ```
-- 模板消息（复制验证码消息）
+- Template message (copy verification code message)
 
-body（application/json） 参数：
+body（application/json） parameter：
 ```json
 {
     "appkey": "f543ertg",
