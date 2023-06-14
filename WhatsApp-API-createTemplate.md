@@ -201,9 +201,7 @@ Body (application/json) parameters:
 	"components": [
 		{
 			"type": "BODY",
-			"text": "
-
-Your code is {{1}},  please do not share with others.",
+			"text": "Your code is {{1}},  please do not share with others.",
 			"example": {
 				"body_text": [
 					[
