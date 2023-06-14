@@ -77,7 +77,7 @@ Body (application/json) parameters:
 
 | Parameter Name | Type   | Description                      |
 | -------------- | ------ | -------------------------------- |
-| score          | string | Template quality enumeration     |
+| score          | string | Template Quality Enum<br>Enumeration Values:<br>GREEN: High<br>YELLOW: Medium<br>RED: Low<br>UNKNOWN: Quality Undetermined  |
 
 - component object parameters:
 
