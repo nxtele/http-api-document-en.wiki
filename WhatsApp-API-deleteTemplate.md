@@ -6,7 +6,7 @@ Delete specified template information under a WhatsApp number through the API.
 - Requires authentication: Yes
 
 ## Authentication Mechanism
-Refer to the following address for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+Refer to the following address for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Request Parameters
 ### Header parameters:
@@ -17,7 +17,7 @@ Refer to the following address for authentication rules: [API Interface Call Con
 | ts | String | Yes | 1655710885431 | Current timestamp of the request in milliseconds. The maximum allowable time difference between the server and the user is 60 seconds. |
 | bizType | String | Yes | 2 | WhatsApp business type, fixed value "2" |
 | action | String | Yes | deleteTemplate | WhatsApp business operation, fixed value "deleteTemplate" |
-| sign | String | Yes | 6e95xxx826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
+| sign | String | Yes | 6e95xxx826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### Body parameters:
 
