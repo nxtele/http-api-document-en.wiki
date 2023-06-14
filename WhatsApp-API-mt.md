@@ -291,9 +291,7 @@ body（application/json） parameter：
     "appkey": "f543ertg",
     "business_phone": "185xxxx8399",
     "messaging_product": "whatsapp",
-    "recipient_type": "
-
-individual",
+    "recipient_type": "individual",
     "to": "86136xxxx9759",
     "type": "location",
     "location": {
