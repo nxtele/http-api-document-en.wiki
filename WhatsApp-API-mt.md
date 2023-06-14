@@ -1,5 +1,5 @@
 # Send whatsapp message
-Sending whatapp message via http api.
+Initiate WhatsApp number message sending service through API.
 - URL：`https://api2.nxcloud.com/api/wa/mt`
 - Method：`POST`
 - Content-Type：`applicatin/json`
