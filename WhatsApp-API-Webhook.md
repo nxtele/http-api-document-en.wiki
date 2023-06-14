@@ -74,21 +74,39 @@ direction | Integer | Direction: 1 (outgoing), 2 (incoming)
 #### message sent
 ```json
 {
-  "statuses": [
-    {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
-      "status": "sent",
-      "timestamp": "1660019986",
-      "recipient_id": "86176xxxx0819",
-      "conversation": {
-        "id": "72569257438b471cae074da84bed1b83",
-        "expiration_timestamp": "1660106400",
-        "origin": {
-          "type": "business_initiated"
+    "statuses":[
+        {
+            "id":"wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
+            "status":"sent",
+            "timestamp":"1660019986",
+            "recipient_id":"86176xxxx0819",
+            "conversation":{
+                "id":"72569257438b471cae074da84bed1b83",
+                "expiration_timestamp":"1660106400",
+                "origin":{
+                    "type":"authentication"
+                }
+            },
+            "costs":[
+                {
+                    "currency":"USD",
+                    "price":0,
+                    "foreign_price":0,
+                    "cdr_type":4,
+                    "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
+                    "direction":1
+                },
+                {
+                    "currency":"USD",
+                    "price":0.1381,
+                    "foreign_price":0.02,
+                    "cdr_type":4,
+                    "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
+                    "direction":1
+                }
+            ]
         }
-      }
-    }
-  ]
+    ]
 }
 ```
 
@@ -104,7 +122,7 @@ direction | Integer | Direction: 1 (outgoing), 2 (incoming)
       "conversation": {
         "id": "72569257438b471cae074da84bed1b83",
         "origin": {
-          "type": "business_initiated"
+          "type": "authentication"
         }
       }
     }
