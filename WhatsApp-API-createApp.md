@@ -82,8 +82,6 @@ Body (application/json) parameters:
 | -1 | Request failed | Please contact technical support to troubleshoot the issue. |
 | 1000~100X | Authentication issue | Refer to the API authentication section for details. |
 | 9000 | Parameter exception | Missing parameters, please check the required parameters. |
-| 9001 | System business error | Please contact technical support to troub
-
-leshoot the issue. |
+| 9001 | System business error | Please contact technical support to troubleshoot the issue. |
 | 9007 | Non-integrator request | Please confirm if it is an integrator request. |
 | 9009 | Maximum of 1000 customer applications reached | Maximum of 1000 customer applications can be created. |
