@@ -1,35 +1,34 @@
-# Getting media files
-Get files already uploaded
+# Get Media File
+Get information about files uploaded to WhatsApp through the API.
+- URL: `https://api2.nxcloud.com/api/wa/getMedia`
+- Method: `POST`
+- Content-Type: `application/json`
+- Requires authentication: Yes
 
-- URL：`https://api2.nxcloud.com/api/wa/getMedia`
-- Method：`POST`
-- Content-Type：`applicatin/json`
-- Basic Auth：`Yes`
-
-## API Auth
-please refer to：[API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+## Authentication Mechanism
+Please refer to the authentication rules at [API Interface Calling Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A).
 
 ## Request Parameters
-### header
+### Header parameters:
 
-| **name** | **type** | **required** | **example**               | **memo**                                                 |
-| ------------ | ------------ | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey    | String       | Yes           | fme2na3kdi3ki                    | Nxcloud WA app id                                                |
-| ts           | String       | Yes           | 1655710885431                    | Current Timestamp, must within 60 seconds of standard time |
-| bizType      | String       | Yes           | 2                                | Please set to `2`                      |
-| action       | String       | Yes           | getMedia                               | Please set to `getMedia`                     |
-| sign         | String       | Yes           | 6e9506557d1f289501d333ee2c365826 | [API signatures](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+| Parameter Name | Type   | Required | Example            | Description                                                 |
+| -------------- | ------ | -------- | ------------------ | ----------------------------------------------------------- |
+| accessKey      | String | Yes      | fme2na3kdi3ki      | User identity identifier                                   |
+| ts             | String | Yes      | 1655710885431      | The timestamp (in milliseconds) of the current request. The server allows a maximum time difference of 60 seconds between the client and the server. |
+| bizType        | String | Yes      | 2                  | WhatsApp business type, fixed value "2"                     |
+| action         | String | Yes      | getMedia        | WhatsApp business operation, fixed value "getMedia"      |
+| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A) |
 
-### body
+### Body parameters:
 
-name | type | required | example | memo
--- | -- | -- | -- | --
-business_phone | String | Yes | 86158xxxx1795 | Merchant mobile phone number with country code. Such as 86158xxxx1795
-messaging_product | String | Yes | whatsapp | The channel for sending messages, when applied to the sending of WhatsApp messages, the value must be "whatsapp"
-Media-ID | String | Yes | fd81acff-eea8-4d9d-acc9-6c62904d6615 | Media file ID
+Parameter Name  | Type   | Required | Example          | Description                                              |
+---------------- | ------ | -------- | ---------------- | -------------------------------------------------------- |
+business_phone   | String | Yes      | 86158xxxx1795   | Merchant phone number with country code. e.g., 86158xxxx1795 |
+messaging_product| String | Yes      | whatsapp         | Channel used for sending messages. When sending WhatsApp messages, the value must be "whatsapp". |
+Media-ID             | String   | Yes      | fd81acff-eea8-4d9d-acc9-6c62904d6615                | Media file ID
 
-## Request example
-body（application/json） parameters：
+## Request Example
+Body (application/json) parameters:
 ```json
 {
     "business_phone": "86158xxxx1795",
@@ -38,55 +37,56 @@ body（application/json） parameters：
 }
 ```
 
-## response parameter
+## Response Parameters
 
-parameter | type | illustrate
--- | -- | --
-code | Integer | result code
-data | JsonObject | result encoding
-message | String | Description of request result
+Parameter Name | Type    | Description
+-------------- | ------- | -----------
+code           | Integer | Result code
+data           | JsonObject | Request result
+message        | String  | Description of the request result
 
-- data object parameter：
+- data object parameters:
 
-parameter  | type  | illustrate
--- | -- | --
-mime_type | String | file type
-file_name | String | file name
-url | String | File download address
+Parameter Name | Type    | Description
+-------------- | ------- | -----------
+mime_type      | String  | File type
+file_name      | String  | File name
+url            | String  | File download URL
 
 
-## Response example
-### Successful example
+## Response Example
+### Successful Example
 ```json
 {
     "code": 0,
     "data": {
         "mime_type": "image/webp",
         "file_name": "c5e744fab2a3b69941ed3c64",
-        "url": "https://goss.oss-cn-hongkong.aliyuncs.com/1b0a4c77-c5e7-44fa-b2a3-b69941ed3c64?Expires=1663747602&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=EW1KaByzd3rybo2swNSEKkpF5Lk%3D"
+        "url": "https://goss.oss-cn-hongkong.aliyuncs.com/1b0a4c77-c5e7-44fa-b
+
+2a3-b69941ed3c64?Expires=1663747602&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=EW1KaByzd3rybo2swNSEKkpF5Lk%3D"
     },
-    "message": "Success"
+    "message": "Request successful"
 }
 ```
 
-### Example of failure
+### Failed Example
 ```json
 {
     "code": -1,
-    "message": "Failed",
+    "message": "Request failed",
     "data": null
 }
 ```
 
-## Response code description
+## Response Code Description
 
 code | message | Solution
--- | -- | --
-0 | request succeeded | 
--1 | Request failed | Please contact a technician to troubleshoot the problem
-1000~100X | Authentication problem | For details, see the API Authentication section
-9000 | 	parameter exception | Missing parameters, please check the required parameters
-9001 |  System business error | Please contact a technician to troubleshoot the problem
-9002 |  Merchant phone number is wrong | Please confirm if the merchant number is a whatsapp number
-9006 | The whatsapp number is not bound to the app | Please contact the sales staff to handle the application and mobile phone number binding operation
-
+---- | ------- | --------
+0 | Request successful | 
+-1 | Request failed | Please contact technical personnel to troubleshoot the issue
+1000~100X | Authentication issues | Refer to the API authentication section for details
+9000 | Parameter exception | Missing parameters, please check the required parameters
+9001 | System business error | Please contact technical personnel to troubleshoot the issue
+9002 | Merchant phone number error | Confirm if the merchant number belongs to a WhatsApp number
+9006 | The WhatsApp number is not bound to any application | Contact the business personnel to handle the application and phone number binding.
