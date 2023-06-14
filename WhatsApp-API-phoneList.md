@@ -48,7 +48,7 @@ Body (application/json) parameters:
 | display_phone_number | string | Registered WhatsApp phone number |
 | quality_rating | string | Quality rating of the number. Enum values: GREEN: High quality; YELLOW: Medium quality; RED: Low quality; UNKNOW: Quality unknown |
 | verified_name | string | Display name of the number |
-| name_status | string | Name approval status. Enum values: APPROVED: Name not yet approved; NONE: No certificate available; AVAILABLE_WITHOUT_REVIEW: Certificate available for download without review; DECLINED: Name not yet approved, certificate cannot be downloaded; EXPIRED: Certificate expired, cannot be downloaded; PENDING_REVIEW: Name request is under review, certificate cannot be downloaded |
+| name_status | string | Name approval status.<br> Enum values:<br>  APPROVED: Name not yet approved; <br> NONE: No certificate available; <br> AVAILABLE_WITHOUT_REVIEW: Certificate available for download without review;<br>  DECLINED: Name not yet approved, certificate cannot be downloaded; <br> EXPIRED: Certificate expired, cannot be downloaded; <br> PENDING_REVIEW: Name request is under review, certificate cannot be downloaded |
 | register_status | integer | Connection status. 1: Creation failed (local client); 2: Registration of local client failed; 3: Creation in progress (local client); 4: Creation successful (local client); 5: Registration of local client successful |
 | status | string | Number status. Enum values: PENDING, DELETED, MIGRATED, BANNED, RESTRICTED, RATE_LIMITED, FLAGGED, CONNECTED, DISCONNECTED, UNKNOWN, UNVERIFIED |
 | current_limit | string | Merchant-initiated conversation 24-hour limit level
