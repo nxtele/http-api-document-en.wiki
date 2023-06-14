@@ -167,9 +167,7 @@ policy | String | Yes | - | Fixed value: deterministic.
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
 type | String | Yes | - | Component type, can be header, body, button.<br>1) When type=header, set variable information for the template header.<br>2) When type=body, set variable information for the template content.<br>3) When type=button, set variable information for the template buttons.
-sub_type | String | No | - | Button type created, only required when type=button, can be url, quick_reply. Not applicable for other types
-
-.
+sub_type | String | No | - | Button type created, only required when type=button, can be url, quick_reply. Not applicable for other types.
 index | String | No | - | Button position index, only required when type=button, button's index, value range is 0-2.
 parameters | array[parameter JsonObject] | No | - | Component parameter list.
 
