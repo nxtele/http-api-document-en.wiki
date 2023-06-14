@@ -66,9 +66,7 @@ Body (application/json) parameters:
 | ---------------- | ------ | ---------------------------------- |
 | id               | string | Template ID                        |
 | category         | string | Template type                      |
-| language         |
-
- string | Template language                  |
+| language         | string | Template language                  |
 | name             | string | Template name                      |
 | status           | string | Approval status enumeration        |
 | rejected_reason  | string | Rejection reason                   |
