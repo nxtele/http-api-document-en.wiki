@@ -216,6 +216,19 @@ from | String | Sender's WhatsApp ID
 id | String | Message ID, this ID can be used to mark the message as read
 timestamp | String | 	message receipt timestamp
 type | String | Supported message types<br>1. text <br>2. image  <br>3. video  <br>4. voice  <br>5. audio  <br>6. document  <br>7. location <br>8. sticker 
+cost | JsonObject | 	Cost information
+
+- Cost object parameters:
+
+Parameter Name | Type | Description
+-- | -- | --
+currency | String | Currency
+price | number | Customer price (in local currency CNY)
+foreign_price | number | Customer price (in foreign currency)
+cdr_type | Integer | CDR type. Starting from June 1, 2023, the following five types are used: 4 (marketing), 5 (notification), 6 (verification), 7 (service), 8 (free session). Types 1 (message), 2 (merchant session), and 3 (user session) will be deprecated.
+message_id | String | WhatsApp message ID
+direction | Integer | Direction: 1 (outgoing), 2 (incoming)
+
 
 - message type
 1. Text message parameters:
