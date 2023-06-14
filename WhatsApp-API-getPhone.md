@@ -6,7 +6,7 @@ Query WhatsApp number information through API
 - Authentication Required: Yes
 
 ## Authentication Mechanism
-Please refer to the following address for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+Please refer to the following address for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Request Parameters
 ### Header Parameters:
