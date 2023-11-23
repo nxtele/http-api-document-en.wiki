@@ -7,7 +7,7 @@ This interface can get call details (including text records)
 * Method: POST
 * Content-Type: application/json
 * Requires authentication: Yes
-  * See authentication instructions
+* authentication: refer to [CallBot Authentication](https://github.com/nxtele/http-api-document-en/wiki/callbot-authentication)
 
 ## Request Body
 |Name|Location|Type|Required|English Name|Description|

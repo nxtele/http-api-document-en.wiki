@@ -7,7 +7,7 @@ This interface can list call orders
 * Method: POST  
 * Content-Type: application/json
 * Requires authentication: Yes
-  * See authentication instructions
+* authentication: refer to [CallBot Authentication](https://github.com/nxtele/http-api-document-en/wiki/callbot-authentication)
 
 ## Request Body
 

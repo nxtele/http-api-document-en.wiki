@@ -40,11 +40,19 @@ Voice
 * [语音回执回调](https://github.com/nxtele/http-api-document-en/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document-en/wiki/语音记录查询)
 
-WebCall
-* [WebCall CDR List Page By Page](https://github.com/nxtele/http-api-document-en/wiki/WebCall-CDR-List-Page-By-Page)
-* [WebCall CDR List By OrderId](https://github.com/nxtele/http-api-document-en/wiki/WebCall-CDR-List-By-OrderId)
-* [WebCall CDR Webbook](https://github.com/nxtele/http-api-document-en/wiki/WebCall-CDR-Webbook)
-* [WebCall CDR Hangup Cause](https://github.com/nxtele/http-api-document-en/wiki/WebCall-CDR-Hangup-Cause)
+Call Center(Nxlink)
+* [callbot authentication] https://github.com/nxtele/http-api-document-en/wiki/callbot-authentication
+* [callbot add contact to task] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-add-contact
+* [callbot call cdr detail] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-cdr-detail
+* [callbot call cdr list] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-cdr-export
+* [callbot remove contact from task] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-del-contact
+* [callbot create task] https://github.com/nxtele/http-api-document-en/wiki/callbot-task-create
+* [callbot craete task and add contact] https://github.com/nxtele/http-api-document-en/wiki/callbot-task-createandimport
+* [agent level information query] https://github.com/nxtele/http-api-document-en/wiki/cc-agent-level-information-query
+* [agent query] https://github.com/nxtele/http-api-document-en/wiki/cc-agent-query
+* [queue members query] https://github.com/nxtele/http-api-document-en/wiki/cc-queue-members-query
+* [queue members update] https://github.com/nxtele/http-api-document-en/wiki/cc-queue-members-update
+
 
 Flash Call
 * [发送FlashCall验证请求](https://github.com/nxtele/http-api-document-en/wiki/发送FlashCall验证请求)
@@ -53,15 +61,6 @@ Flash Call
 * [上报FlashCall回填信息](https://github.com/nxtele/http-api-document-en/wiki/上报FlashCall回填信息)
 * [FlashCall回执回调](https://github.com/nxtele/http-api-document-en/wiki/FlashCall回执回调)
   
-<!--预测试外呼
-* [新增队列](https://github.com/nxtele/http-api-document-en/wiki/新增队列)
-* [修改队列](https://github.com/nxtele/http-api-document-en/wiki/修改队列)
-* [查询队列状态](https://github.com/nxtele/http-api-document-en/wiki/查询队列状态)
-* [修改队列状态](https://github.com/nxtele/http-api-document-en/wiki/修改队列状态)
-* [呼叫状态管理](https://github.com/nxtele/http-api-document-en/wiki/呼叫状态管理)
-* [呼叫话机接入队列](https://github.com/nxtele/http-api-document-en/wiki/呼叫话机接入队列)
-* [预测试外呼回执回调](https://github.com/nxtele/http-api-document-en/wiki/预测试外呼回执回调)  -->
-
 Short links
 * [生成短链](https://github.com/nxtele/http-api-document-en/wiki/生成短链)
 * [查询短链](https://github.com/nxtele/http-api-document-en/wiki/查询短链)
