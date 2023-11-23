@@ -41,17 +41,17 @@ Voice
 * [语音记录查询](https://github.com/nxtele/http-api-document-en/wiki/语音记录查询)
 
 Call Center(Nxlink)
-* [callbot authentication] https://github.com/nxtele/http-api-document-en/wiki/callbot-authentication
-* [callbot add contact to task] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-add-contact
-* [callbot call cdr detail] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-cdr-detail
-* [callbot call cdr list] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-cdr-export
-* [callbot remove contact from task] https://github.com/nxtele/http-api-document-en/wiki/callbot-call-del-contact
-* [callbot create task] https://github.com/nxtele/http-api-document-en/wiki/callbot-task-create
-* [callbot craete task and add contact] https://github.com/nxtele/http-api-document-en/wiki/callbot-task-createandimport
-* [agent level information query] https://github.com/nxtele/http-api-document-en/wiki/cc-agent-level-information-query
-* [agent query] https://github.com/nxtele/http-api-document-en/wiki/cc-agent-query
-* [queue members query] https://github.com/nxtele/http-api-document-en/wiki/cc-queue-members-query
-* [queue members update] https://github.com/nxtele/http-api-document-en/wiki/cc-queue-members-update
+* [callbot authentication](https://github.com/nxtele/http-api-document-en/wiki/callbot-authentication)
+* [callbot add contact to task](https://github.com/nxtele/http-api-document-en/wiki/callbot-call-add-contact)
+* [callbot call cdr detail](https://github.com/nxtele/http-api-document-en/wiki/callbot-call-cdr-detail)
+* [callbot call cdr list](https://github.com/nxtele/http-api-document-en/wiki/callbot-call-cdr-export)
+* [callbot remove contact from task](https://github.com/nxtele/http-api-document-en/wiki/callbot-call-del-contact)
+* [callbot create task](https://github.com/nxtele/http-api-document-en/wiki/callbot-task-create)
+* [callbot craete task and add contact](https://github.com/nxtele/http-api-document-en/wiki/callbot-task-createandimport)
+* [agent level information query](https://github.com/nxtele/http-api-document-en/wiki/cc-agent-level-information-query)
+* [agent query](https://github.com/nxtele/http-api-document-en/wiki/cc-agent-query)
+* [queue members query](https://github.com/nxtele/http-api-document-en/wiki/cc-queue-members-query)
+* [queue members update](https://github.com/nxtele/http-api-document-en/wiki/cc-queue-members-update)
 
 
 Flash Call
