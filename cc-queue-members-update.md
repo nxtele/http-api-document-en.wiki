@@ -36,8 +36,8 @@ body（application/json）：
 ```json
 {
     "tenantId": 144,
-  	"queueNo": "NXQueue0001",
-  	"members": "NXAgent0001,NXAgent002,NXAgent003"
+    "queueNo": "NXQueue0001",
+    "members": "NXAgent0001,NXAgent002,NXAgent003"
 }
 ```
 
