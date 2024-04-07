@@ -516,5 +516,5 @@ Estonian | et |   | Marathi | mr |   | Turkish | tr
 Filipino | fil |   | Norwegian | nb |   | Ukrainian | uk
 Finnish | fi |   | Persian | fa |   | Urdu | ur
 French | fr |   | Polish | pl |   | Uzbek | uz
-German | de |   |   |   |   | Vietnamese | vi
-Hausa | ha |   | Malayalam | ml |   | Zulu | zu
+German | de |   | Hausa  | ha  |   | Vietnamese | vi
+Malayalam | ml |   | Zulu | zu |   |  | 
