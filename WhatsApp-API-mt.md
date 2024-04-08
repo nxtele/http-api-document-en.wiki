@@ -30,7 +30,7 @@ business_phone | String | Yes | 86158xxxx1795 | WhatsApp number of the message s
 messaging_product | String | Yes | whatsapp | Channel for sending messages. When sending WhatsApp messages, the value must be "whatsapp".
 recipient_type | String | Yes | individual | Type of message recipient. When sending WhatsApp messages, the value must be "individual".
 to | String | Yes | 86158xxxx1795 | WhatsApp number of the message recipient, including the country code. For example, 86158xxxx1795
-type | String | Yes | text | Supports the following message types:<br> 1. text: Text<br> 2. image: Image<br> 3. video: Video<br> 4. audio: Audio<br> 5. document: Document<br> 6. location: Location<br> 7. sticker: Sticker<br> 8. template: Template<br>
+type | String | Yes | text | Supports the following message types:<br> 1. text: Text<br> 2. image: Image<br> 3. video: Video<br> 4. audio: Audio<br> 5. document: Document<br> 6. location: Location<br> 7. sticker: Sticker<br> 8. template: Template<br>  9. interactive: Interactive<br> 10. reacticon: Reacticon<br>
 
 #### Message Types
 
@@ -39,6 +39,7 @@ type | String | Yes | text | Supports the following message types:<br> 1. text: 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
 text | JsonObject| No | [Refer to the request example](#Text-Message-Request-Example) | Content of the text message. Required when type=text.
+context | JsonObject| No | [Refer to the request example](#Reference-Message-Request-Example) | This object contains the meta message ID of your previous response
 
 - Parameters for the text object:
 
@@ -46,6 +47,13 @@ Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
 body | String | Yes | - | Text message body, which can contain URLs or formatting tags. The formatting tags are explained as follows: Bold: *Text to be bolded*, such as Your total is *$10.50*. Italic: _Text to be italicized_, such as Your total is _$10.50_. Strikethrough: ~Text to be strik ethrough~, such as Your total is ~$10.50~.
 preview_url | boolean | No | - | Whether to enable URL preview. Set to true to enable preview, false to disable preview. The URL must start with "http://" or "https://". URL preview is a message rendering feature supported by the WhatsApp client.
+
+- Parameters for the context object:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+message_id | String | Yes | - | meta message id
+
 
 ***
 
@@ -181,6 +189,28 @@ payload | String | No | - | Only required when type=payload, set the payload con
 image | JsonObject | No | - | Only required when type=image, set the image content for the corresponding parameter. Refer to the image message for image object definition. Not applicable for other types.
 video | JsonObject | No | - | Only required when type=video, set the video content for the corresponding parameter. Refer to the video message for video object definition. Not applicable for other types.
 document | JsonObject | No | - | Only required when type=document, set the document content for the corresponding parameter. Refer to the document message for document object definition. Not applicable for other types.
+
+
+9. Interactive message parameters:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+interactive | JsonObject| No | [Refer to the request example](#Interactive-Message-Request)  | type=interactive required
+
+
+10. Reaction message parameters:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+reaction| JsonObject| No | [Refer to the request example](#Reaction-Message-Request) | type=reaction required
+
+- reaction object parameters:
+
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+message_id| String | Yes | wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= | meta message id
+emoji| String | Yes | ❤️ |
+
 
 ## Request Example
 
@@ -380,6 +410,291 @@ body（application/json） parameter：
     }
 }
 ```
+
+### Interactive-Message-Request
+
+- Interactive-Message(list)
+```json
+{
+  "appkey": "f54xxxtg",
+  "business_phone": "185xxxx8399",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "86136xxxx9759",
+  "type": "interactive",
+  "interactive": {
+    "type": "list",
+    "header": {
+      "type": "text",
+      "text": "What to eat today"
+    },
+    "body": {
+      "text": "Choose your favorite food"
+    },
+    "footer": {
+      "text": "nxcloud"
+    },
+    "action": {
+      "button": "Which instant noodles do you like the most",
+      "sections": [
+        {
+          "title": "Seafood",
+          "rows": [
+            {
+              "id": "1",
+              "title": "Seafood noodles",
+              "description": "Noodles with fresh shrimp and fish"
+            }
+          ]
+        },
+        {
+          "title": "Beef",
+          "rows": [
+            {
+              "id": "2",
+              "title": "Beef noodles",
+              "description": "Braised beef noodles"
+            }
+          ]
+        },
+        {
+          "title": "Mushroom",
+          "rows": [
+            {
+              "id": "3",
+              "title": "Chicken",
+              "description": "Chicken and mushroom noodles"
+            }
+          ]
+        },
+        {
+          "title": "Braised Pork",
+          "rows": [
+            {
+              "id": "4",
+              "title": "Sour cabbage noodles",
+              "description": "Noodles with preserved vegetable and braised pork"
+            }
+          ]
+        },
+        {
+          "title": "Red Soup",
+          "rows": [
+            {
+              "id": "5",
+              "title": "Tomato and egg",
+              "description": "Tomato and beef noodles"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+```
+
+-  Interactive-Message(reply) 
+
+```json
+{
+  "appkey": "f54xxxtg",
+  "business_phone": "185xxxx8399",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "86136xxxx9759",
+  "type": "interactive",
+  "interactive": {
+    "type": "button",
+    "body": {
+      "text": "If you could start your life over, would you be willing?"
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "1",
+            "title": "Willing"
+          }
+        },
+        {
+          "type": "reply",
+          "reply": {
+            "id": "2",
+            "title": "Unwilling"
+          }
+        }
+      ]
+    }
+  }
+}
+
+```
+
+- Interactive-Message(catalog) 
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "catalog_message",
+        "body": {
+            "text": "Thanks for your order! Tell us what address you’d like this order delivered to."
+        },
+        "action": {
+            "name": "catalog_message",
+            "parameters": {
+                "thumbnail_product_retailer_id": "3qfw7ouze4"
+            }
+        }
+    }
+}
+
+```
+
+- Interactive-Message(single product) 
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+     "interactive": {
+     "type": "product",
+     "body": {
+       "text": "optional body text"
+     },
+     "footer": {
+       "text": "optional footer text"
+     },
+     "action": {
+       "catalog_id": "129002493482066",
+       "product_retailer_id": "3qfw7ouze4"
+     }
+   }
+}
+
+```
+
+- Interactive-Message(Multiple product) 
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+    "type": "product_list",
+    "header": {
+      "type": "text",
+      "text": "header-content"
+    },
+    "body": {
+      "text": "optional body text"
+    },
+    "footer": {
+      "text": "optional footer text"
+    },
+    "action": {
+      "catalog_id": "129002493482066",
+      "product_retailer_id": "3qfw7ouze4",
+      "sections": [
+        {
+          "title": "section-title",
+          "product_items": [
+            {
+              "product_retailer_id": "3qfw7ouze4"
+            },
+            {
+              "product_retailer_id": "cm2i4b15t7"
+            }
+          ]
+        },
+        {
+          "title": "section-title",
+          "product_items": [
+            {
+              "product_retailer_id": "3qfw7ouze4"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+```
+
+
+- Interactive-Message（flow）
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+     "interactive": {
+     "type": "flow",
+     "body": {
+       "text": "optional body text"
+     },
+     "footer": {
+       "text": "optional footer text"
+     },
+     "action": {
+      "name": "flow",
+      "parameters": {
+        "flow_message_version": "3",
+        "flow_token": "AQAAAAACS5FpgQ_cAAAAAD0QI3s",
+        "flow_id": "7524375840909375",
+        "flow_cta": "提交!",
+        "flow_action": "navigate",
+        "flow_action_payload": {
+          "screen": "QUESTION_ONE",
+          "data": {
+            "demo": "5"
+          }
+        }
+      }
+    }
+   }
+}
+
+```
+ 
+### Reaction-Message-Request
+body（application/json）
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "reaction",
+     "reaction": {
+     "message_id": "<meta_message_id>",
+     "emoji": "❤️"
+   }
+}
+
+```
+
 
 ## Response Parameters
 
