@@ -46,23 +46,23 @@ List task information and task statistics.
 
 ### Request Parameters
 
-| Name              | Location | Type      | Required | Chinese Name                  | Description                                                  |
-|---|---|---|---|---|---|
-| requestID         | header   | string    | Yes      |                               | Unique ID for the request                                    |
-| uuid              | header   | string    | Yes      |                               | UUID provided by the callee                                  |
-| createTs          | header   | string    | Yes      |                               | Request timestamp (in seconds)                               |
-| sign              | header   | string    | Yes      |                               | Signature                                                    |
-| body              | body     | object    | No       |                               | None                                                         |
-| » productID       | body     | string    | Yes      | Product ID                    | Fixed value: "callbot"                                       |
-| » page            | body     | integer   | Yes      | Page number                   | None                                                         |
-| » size            | body     | integer   | Yes      | Page size                     | None                                                         |
-| » queryConditions | body     | object    | Yes      |                               | None                                                         |
-| »» taskStatus     | body     | [integer] | No       | Task status                   | None                                                         |
-| »» taskName       | body     | [string]  | No       | Task name                     | Fuzzy task name                                              |
-| »» sceneID        | body     | string    | No       | Script template ID            | Script template ID. Go to Backend -> Script Management -> Select the corresponding template name to view |
-| »» userTaskID     | body     | [string]  | No       | Caller task ID                | None                                                         |
-| »» startTs        | body     | integer   | No       | Task creation start timestamp | None                                                         |
-| »» endTs          | body     | integer   | No       | Task creation end timestamp   | None                                                         |
+| Name              | Location | Type      | Required | Description       |
+|---|---|---|---|---|
+| requestID         | header   | string    | Yes      | Unique ID for the request |
+| uuid              | header   | string    | Yes      | UUID provided by the callee |
+| createTs          | header   | string    | Yes      | Request timestamp (in seconds) |
+| sign              | header   | string    | Yes      | Signature |
+| body              | body     | object    | No       |                               |
+| » productID       | body     | string    | Yes      | Product ID, Fixed value: "callbot" |
+| » page            | body     | integer   | Yes      | Page number                   |
+| » size            | body     | integer   | Yes      | Page size                     |
+| » queryConditions | body     | object    | Yes      |                               |
+| »» taskStatus     | body     | [integer] | No       | Task status                   |
+| »» taskName       | body     | [string]  | No       | Task name                     |
+| »» sceneID        | body     | string    | No       | Script template ID. Go to Backend -> Script Management -> Select the corresponding template name to view |
+| »» userTaskID     | body     | [string]  | No       | Caller task ID                |
+| »» startTs        | body     | integer   | No       | Task creation start timestamp |
+| »» endTs          | body     | integer   | No       | Task creation end timestamp   |
 
 #### Enumerated Values
 
@@ -140,53 +140,53 @@ List task information and task statistics.
 
 Status Code **200**
 
-| Name                   | Type          | Required | Constraint | Chinese Name                        | Description                                                  |
-|---|---|---|---|---|---|
-| » retCode              | integer       | true     | none       | Response code                       | 0 for success, others for failure                            |
-| » retMsg               | string        | true     | none       | Response message                    | none                                                         |
-| » responseID           | string        | true     | none       | Response ID                         | Random unique ID used for request tracking, should be provided when troubleshooting the request |
-| » taskData             | [object]      | true     | none       |                                     | none                                                         |
-| »» userTaskID          | string        | true     | none       | Caller task ID                      | none                                                         |
-| »» taskID              | string        | true     | none       | Called task ID                      | none                                                         |
-| »» sceneID             | string        | true     | none       | Script template ID                  | none                                                         |
-| »» taskStatus          | integer       | true     | none       | Task status                         | none                                                         |
-| »» createTs            | integer       | true     | none       | Task creation timestamp             | none                                                         |
-| »» taskStat            | object        | true     | none       | Task statistical data               | none                                                         |
-| »»» answerOrderCount   | integer       | true     | none       | Answered order count                | none                                                         |
-| »»» finishOrderCount   | integer       | true     | none       | Completed order count               | none                                                         |
-| »»» totalOrderCount    | integer       | true     | none       | Total order count                   | none                                                         |
-| »»» finishRate         | number(float) | true     | none       | Task completion rate                | Rounded to two decimal places, calculated as finishOrderCount/totalOrderCount |
-| »»» totalAnswerCall    | integer       | true     | none       | Total answered calls                | none                                                         |
-| »»» totalCall          | integer       | true     | none       | Total called times                  | none                                                         |
-| »»» answerRate         | number(float) | true     | none       | Call answer rate                    | Rounded to two decimal places, calculated as totalAnswerCall/totalCall |
-| »» taskSetting         | object        | true     | none       | Task setting parameters             | none                                                         |
-| »»» taskCreateSetting  | object        | true     | none       | Task parameter setting              | none                                                         |
-| »»»» strategyName      | string        | true     | none       | Dialing strategy                    | Strategy name; Please log in to the aibot platform->Script management->Script (find the corresponding script, click the script name or click Edit)->Click Dialing strategy (upper right corner) to view the strategy name; This field can be used by default (default strategy); If you need to set other dialing strategies, please set a new strategy name in the aibot platform |
-| »»»» startupType       | integer       | true     | none       | Startup strategy                    | none                                                         |
-| »»»» startupAt         | integer       | true     | none       | Startup timestamp                   | When startupType=2, the timestamp when the task starts       |
-| »»»» zoneSecond        | integer       | true     | none       | Task time zone                      | Task working time zone, an offset value in seconds relative to UTC, for example, 8 * 3600 = 28800 for UTC+8, -8 * 3600 = -28800 for UTC-8 |
-| »»»» dialAtWeekDay     | string        | true     | none       | Dialing weekdays                    | For the task working time range, multiple values are separated by commas, range [1,7], 1: Monday,...6: Saturday, 7: Sunday |
-| »»»» dialAtUpHour      | string        | true     | none       | Dialing hours (first half-hour)     | Multiple values separated by commas, for the task working time range, range [0,23], 0: [00:00 ~ 00:30] can be dialed, 1: [01:00 ~ 01:30] can be dialed,...23: [23:00 ~ 23:30] can be dialed |
-|»»»» dialAtDownHour|string|true|none|Dialing hours (second half-hour)|Multiple values separated by commas, for the task working time range, range [0,23], 0: [00:30 ~ 01:00] can be dialed, 1: [01:30 ~ 02:00] can be dialed,...23: [23:30 ~ 24:00] can be dialed|
-| »»»» maxCall           | integer       | true     | none       | Robot quantity                      | Maximum concurrent calls                                     |
-| »»»» taskName          | string        | true     | none       | Task name                           | none                                                         |
-| »»»» taskCallbackUrl   | string        | true     | none       | Task status callback URL            | URL type, callback when task status changes                  |
-| »»»» manualCallSetting | object        | false    | none       | Manual call settings                | Only used for AICC templates                                 |
-| »»»»» agentGroup       | string        | true     | none       | Agent group ID                      | Agent group ID                                               |
-| »»»»» dispatchType     | integer       | true     | none       | Outbound type                       | Outbound type, 0: none, 1: ratio-based outbound, 3: pre-test outbound 2.0 |
-| »»»»» ratioCallRate    | number(float) | true     | none       | Agent call rate                     | Agent call rate (used for ratio-based outbound)              |
-| »»»»» predictCallRate  | number(float) | true     | none       | Pre-test call rate                  | Pre-test call rate (used for pre-test outbound)              |
-| »»» funcFlag           | object        | true     | none       | Task function flags                 | none                                                         |
-| »»»» taskKeep          | boolean       | true     | none       | Task keep (permanent task survival) | When enabled, even if there are no call orders in the task, the task will not automatically end |
-| »»»» roundRedial       | boolean       | true     | none       | Round-robin redial                  | When enabled, unanswered calls within a round will be automatically redialed once |
-| »»»» wholeTTS          | boolean       | true     | none       | Whole sentence TTS                  | When enabled, sentences with variables will be treated as a whole for TTS synthesis; when there are variables, this must be enabled |
-| »»»» smsEnable         | boolean       | true     | none       | SMS sending function switch         | true to enable; after the task call order ends, a message will be sent based on the set intention (SMS service needs to be activated in advance, and appKey needs to be set) |
-| »»»» smsFuncFlag       | [object]      | true     | none       | SMS sending function                | Used when smsEnable is true; fill in the relevant fields as conditions for sending SMS, please do not repeat intentID, otherwise it will be overwritten in array order |
-| »»»»» smsID            | string        | true     | none       | Sent SMS template ID                | The SMS template to be sent can be found through the SMS template (please contact customer service for SMS copy testing and delivery rate testing before sending the SMS template) |
-| »»»»» intentID         | [string]      | true     | none       | Intention ID                        | After the call order ends, an SMS will be sent based on the set intention ID |
-| »»»»» intentName       | [string]      | true     | none       | Intention name                      | After the call order ends, an SMS will be sent based on the set intention name (the effect is the same as setting intentID) |
-| »»»» phoneEncrypt      | boolean       | true     | none       | Number encryption function          | When enabled, the displayed number in the background will be shown as an encrypted number |
-| » totalCount           | integer       | true     | none       | Total number of tasks               | none                                                         |
+| Name                   | Type          | Required | Constraint | Description             |
+|---|---|---|---|---|
+| » retCode              | integer       | true     | none       | Response code, 0 for success, others for failure |
+| » retMsg               | string        | true     | none       | Response message                    |
+| » responseID           | string        | true     | none       | Random unique ID used for request tracking, should be provided when troubleshooting the request |
+| » taskData             | [object]      | true     | none       |                                     |
+| »» userTaskID          | string        | true     | none       | Caller task ID                      |
+| »» taskID              | string        | true     | none       | Called task ID                      |
+| »» sceneID             | string        | true     | none       | Script template ID                  |
+| »» taskStatus          | integer       | true     | none       | Task status                         |
+| »» createTs            | integer       | true     | none       | Task creation timestamp             |
+| »» taskStat            | object        | true     | none       | Task statistical data               |
+| »»» answerOrderCount   | integer       | true     | none       | Answered order count                |
+| »»» finishOrderCount   | integer       | true     | none       | Completed order count               |
+| »»» totalOrderCount    | integer       | true     | none       | Total order count                   |
+| »»» finishRate         | number(float) | true     | none       | Rounded to two decimal places, calculated as finishOrderCount/totalOrderCount |
+| »»» totalAnswerCall    | integer       | true     | none       | Total answered calls                |
+| »»» totalCall          | integer       | true     | none       | Total called times                  |
+| »»» answerRate         | number(float) | true     | none       | Call answer rate                    |
+| »» taskSetting         | object        | true     | none       | Task setting parameters             |
+| »»» taskCreateSetting  | object        | true     | none       | Task parameter setting              |
+| »»»» strategyName      | string        | true     | none       | Strategy name; Please log in to the aibot platform->Script management->Script (find the corresponding script, click the script name or click Edit)->Click Dialing strategy (upper right corner) to view the strategy name; This field can be used by default (default strategy); If you need to set other dialing strategies, please set a new strategy name in the aibot platform |
+| »»»» startupType       | integer       | true     | none       | Startup strategy                    |
+| »»»» startupAt         | integer       | true     | none       | When startupType=2, the timestamp when the task starts |
+| »»»» zoneSecond        | integer       | true     | none       | Task working time zone, an offset value in seconds relative to UTC, for example, 8 * 3600 = 28800 for UTC+8, -8 * 3600 = -28800 for UTC-8 |
+| »»»» dialAtWeekDay     | string        | true     | none       | For the task working time range, multiple values are separated by commas, range [1,7], 1: Monday,...6: Saturday, 7: Sunday |
+| »»»» dialAtUpHour      | string        | true     | none       | Multiple values separated by commas, for the task working time range, range [0,23], 0: [00:00 ~ 00:30] can be dialed, 1: [01:00 ~ 01:30] can be dialed,...23: [23:00 ~ 23:30] can be dialed |
+|»»»» dialAtDownHour|string|true|none|Multiple values separated by commas, for the task working time range, range [0,23], 0: [00:30 ~ 01:00] can be dialed, 1: [01:30 ~ 02:00] can be dialed,...23: [23:30 ~ 24:00] can be dialed|
+| »»»» maxCall           | integer       | true     | none       | Maximum concurrent calls |
+| »»»» taskName          | string        | true     | none       | Task name                           |
+| »»»» taskCallbackUrl   | string        | true     | none       | Task status callback URL            |
+| »»»» manualCallSetting | object        | false    | none       | Manual call settings, Only used for AICC templates |
+| »»»»» agentGroup       | string        | true     | none       | Agent group ID                      |
+| »»»»» dispatchType     | integer       | true     | none       | Outbound type, 0: none, 1: ratio-based outbound, 3: pre-test outbound 2.0 |
+| »»»»» ratioCallRate    | number(float) | true     | none       | Agent call rate (used for ratio-based outbound) |
+| »»»»» predictCallRate  | number(float) | true     | none       | Pre-test call rate (used for pre-test outbound) |
+| »»» funcFlag           | object        | true     | none       | Task function flags                 |
+| »»»» taskKeep          | boolean       | true     | none       | When enabled, even if there are no call orders in the task, the task will not automatically end |
+| »»»» roundRedial       | boolean       | true     | none       | When enabled, unanswered calls within a round will be automatically redialed once |
+| »»»» wholeTTS          | boolean       | true     | none       | When enabled, sentences with variables will be treated as a whole for TTS synthesis; when there are variables, this must be enabled |
+| »»»» smsEnable         | boolean       | true     | none       | true to enable; after the task call order ends, a message will be sent based on the set intention (SMS service needs to be activated in advance, and appKey needs to be set) |
+| »»»» smsFuncFlag       | [object]      | true     | none       | Used when smsEnable is true; fill in the relevant fields as conditions for sending SMS, please do not repeat intentID, otherwise it will be overwritten in array order |
+| »»»»» smsID            | string        | true     | none       | The SMS template to be sent can be found through the SMS template (please contact customer service for SMS copy testing and delivery rate testing before sending the SMS template) |
+| »»»»» intentID         | [string]      | true     | none       | After the call order ends, an SMS will be sent based on the set intention ID |
+| »»»»» intentName       | [string]      | true     | none       | After the call order ends, an SMS will be sent based on the set intention name (the effect is the same as setting intentID) |
+| »»»» phoneEncrypt      | boolean       | true     | none       | When enabled, the displayed number in the background will be shown as an encrypted number |
+| » totalCount           | integer       | true     | none       | Total number of tasks               |
 
 #### Enumerated Values
 

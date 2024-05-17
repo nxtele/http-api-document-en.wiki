@@ -33,21 +33,21 @@ Modify task status, such as starting, pausing, or completing a task.
 
 ### header:
 
-| Name      | Type   | Required | Chinese Name | Description                    |
-| --------- | ------ | -------- | ------------ | ------------------------------ |
-| requestID | string | Yes      |              | Unique request ID              |
-| uuid      | string | Yes      |              | UUID provided by the callee    |
-| createTs  | string | Yes      |              | Request timestamp (in seconds) |
-| sign      | string | Yes      |              | Signature                      |
+| Name      | Type   | Required | Description                    |
+| --------- | ------ | -------- | ------------------------------ |
+| requestID | string | Yes      | Unique request ID              |
+| uuid      | string | Yes      | UUID provided by the callee    |
+| createTs  | string | Yes      | Request timestamp (in seconds) |
+| sign      | string | Yes      | Signature                      |
 
 ### Request Body
 
-| Name        | Type    | Required | Chinese Name | Description                                                  |
-|---|---|---|---|---|
-| productID   | string  | Yes      | 产品id       | Constant value "callbot"                                     |
-| userTaskID  | string  | Yes      | 任务id       | Task ID of the requester (generated and guaranteed to be unique by the caller), it is recommended to use UUID |
-| taskOperate | integer | Yes      | 任务操作参数 | none                                                         |
-| delCall     | integer | No       |              | Whether to delete undialed data, 0: none, 1: delete (use with caution) |
+| Name        | Type    | Required | Description                                                  |
+|---|---|---|---|
+| productID   | string  | Yes      | Constant value "callbot"                                     |
+| userTaskID  | string  | Yes      | Task ID of the requester (generated and guaranteed to be unique by the caller), it is recommended to use UUID |
+| taskOperate | integer | Yes      |                                                          |
+| delCall     | integer | No       | Whether to delete undialed data, 0: none, 1: delete (use with caution) |
 
 #### Enumerated Values
 
@@ -81,13 +81,13 @@ Modify task status, such as starting, pausing, or completing a task.
 
 Status Code **200**
 
-| Name       | Type    | Required | Constraints | Chinese Name | Description                                                  |
-| :--------- | :------ | :------- | :---------- | :----------- | :----------------------------------------------------------- |
-| retCode    | integer | true     | none        | 响应码       | 0 indicates success, others indicate failure                 |
-| retMsg     | string  | true     | none        | 响应消息     | none                                                         |
-| responseID | string  | true     | none        | 响应id       | Random unique ID used for request tracking, it needs to be provided when locating problems related to the request |
-| taskID     | string  | true     | none        | 任务id       | Actual task ID returned by the callee                        |
-| taskStatus | integer | true     | none        | 任务状态     | none                                                         |
+| Name       | Type    | Required | Constraints | Description                                                  |
+| :--------- | :------ | :------- | :---------- | :----------------------------------------------------------- |
+| retCode    | integer | true     | none        | 0 indicates success, others indicate failure                 |
+| retMsg     | string  | true     | none        | Response message                                             |
+| responseID | string  | true     | none        | Random unique ID used for request tracking, it needs to be provided when locating problems related to the request |
+| taskID     | string  | true     | none        | Actual task ID returned by the callee                        |
+| taskStatus | integer | true     | none        | Task status                                                  |
 
 #### Enumerated Values
 

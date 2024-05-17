@@ -34,16 +34,16 @@ Lists the detailed information of each call under a specific order ID.
 
 ### Request Parameters
 
-| Name         | Location | Type     | Required | Chinese Name | Description                                                  |
-|---|---|---|---|---|---|
-| requestID    | header   | string   | Yes      |              | Unique ID for the request                                    |
-| uuid         | header   | string   | Yes      |              | UUID provided by the callee                                  |
-| createTs     | header   | string   | Yes      |              | Request timestamp (in seconds)                               |
-| sign         | header   | string   | Yes      |              | Signature                                                    |
-| body         | body     | object   | No       |              | None                                                         |
-| » productID  | body     | string   | Yes      | 产品id       | Fixed value "callbot"                                        |
-| » userTaskID | body     | string   | Yes      | 任务id       | Task ID generated and guaranteed to be unique by the caller. It is recommended to use UUID. |
-| » orderList  | body     | [string] | Yes      | 订单列表     | List of order IDs, limited to a maximum of 500               |
+| Name         | Location | Type     | Required | Description                                                  |
+|---|---|---|---|---|
+| requestID    | header   | string   | Yes      | Unique ID for the request                                    |
+| uuid         | header   | string   | Yes      | UUID provided by the callee                                  |
+| createTs     | header   | string   | Yes      | Request timestamp (in seconds)                               |
+| sign         | header   | string   | Yes      | Signature                                                    |
+| body         | body     | object   | No       | None                                                         |
+| » productID  | body     | string   | Yes      | Fixed value "callbot"                                        |
+| » userTaskID | body     | string   | Yes      | Task ID generated and guaranteed to be unique by the caller. It is recommended to use UUID. |
+| » orderList  | body     | [string] | Yes      | List of order IDs, limited to a maximum of 500               |
 
 > Response Example
 
@@ -115,60 +115,60 @@ Lists the detailed information of each call under a specific order ID.
 
 Status Code **200**
 
-| Name                   | Type     | Required | Constraint | Chinese Name          | Description                                                  |
-|---|---|---|---|---|---|
-| » retCode              | integer  | true     | none       | Response Code         | 0 indicates success, others indicate failure                 |
-| » retMsg               | string   | true     | none       | Response Message      | none                                                         |
-| » responseID           | string   | true     | none       | Response ID           | Random unique ID used for request tracking. It needs to be provided when troubleshooting the specific request |
-| » orderDetailList      | [object] | true     | none       |                       | none                                                         |
-| »» orderID             | string   | true     | none       | Order ID              | none                                                         |
-| »» userPhone           | string   | true     | none       | Phone Number          | none                                                         |
-| »» userName            | string   | true     | none       | User Name             | none                                                         |
-| »» sceneID             | string   | true     | none       | Script Template ID    | none                                                         |
-| »» userTaskID          | string   | true     | none       | User Task ID          | none                                                         |
-| »» taskID              | string   | true     | none       | Task ID               | none                                                         |
-| »» finish              | boolean  | true     | none       | Order Completion      | none                                                         |
-| »» other               | string   | true     | none       | Transmission Field    | none                                                         |
-| »» callInfoDetailList  | [object] | true     | none       |                       | none                                                         |
-| »»» Call Details       | object   | false    | none       | Call Details          | none                                                         |
-| »»»» callID            | string   | true     | none       | Call ID               | none                                                         |
-| »»»» callStatus        | integer  | true     | none       | Call Status           | none                                                         |
-| »»»» callStartTs       | integer  | true     | none       | Call Start Timestamp  | none                                                         |
-| »»»» callAnswerTs      | integer  | true     | none       | Call Answer Timestamp | The existence of a value for the answer timestamp does not indicate the call was answered. Please refer to the callStatus to determine the call status |
-| »»»» callEndTs         | integer  | true     | none       | Call End Timestamp    | none                                                         |
-| »»»» callDuration      | integer  | true     | none       | Call Duration         | none                                                         |
-| »»»» callAudioUrl      | string   | true     | none       | Call Recording URL    | Call recording URL (valid for 3 months) in the format of wav, e.g., [https://xxxx.wav](https://xxxx.wav/) |
-| »»»» hangupCause | string   | true     | none       | hangup cause                                                 | None                                                         |
-| »»»» termSipCode       | string   | true     | none       | sip code                                                     | None |
-| »»»» intents           | [object] | true     | none       | Intents               | Intents can be obtained by querying the intention labels of the corresponding script template |
-| »»»»» intentID         | string   | true     | none       | Intention Label ID    | none                                                         |
-| »»»»» intentTag        | string   | true     | none       | Intention Label Tag   | Intention labels can be obtained by querying the intention labels of the corresponding script template |
-| »»»»» intentName       | string   | true     | none       | Intention Label Name  | none                                                         |
-| »»»» sms               | [object] | false    | none       | SMS                   | none                                                         |
-| »»»»» smsSendTs        | integer  | true     | none       | SMS Send Timestamp    | none                                                         |
-| »»»»» sysMessageID     | string   | true     | none       | SMS Send ID           | none                                                         |
-| »»»»» smsContent       | string   | true     | none       | SMS Content           | none                                                         |
-| »»»» agent             | object   | false    | none       | Agent Information     | none                                                         |
-| »»»»» agentName        | string   | true     | none       | Agent Name            | none                                                         |
-| »»»»» agentGroup       | string   | true     | none       | Agent Group           | none                                                         |
-| »»»»» agentCallStatus  | integer  | true     | none       | Agent Call Status     | none                                                         |
-| »»»»» agentCallElapsed | integer  | true     | none       | Agent Call Duration   | none                                                         |
-| »»»»» agentLabel       | string   | true     | none       | Agent Label           | none                                                         |
-|»»»»» manualCallStart|integer|true|none|Manual Call Start|none|
-|»»»»» manualCallAnswer|integer|true|none|Manual Call Answer|none|
-|»»»»» manualHangupBy|integer|true|none|Abandoning who hung up 0: none, 1: Agent hung up, 2: User hung up|none|
-|»»»»» manualCallEnd|integer|true|none|Manual Call End|none|
-|»»»» params|[object]|false|none|Variables|none|
-|»»»»» name|string|true|none|Variable Name|none|
-|»»»»» value|string|true|none|Variable Value|none|
-|»»»» recordDetail|[object]|false|none|Call Record Details|none|
-|»»»»» recordWord|string|true|none|Record Text|none|
-|»»»»» recordIndex|integer|true|none|Record Order|none|
-|»»»»» recordRole|integer|true|none|Record Role|none|
-|»»»»» recordType|integer|true|none|Record Type|none|
-|»»»»» nodeID|string|true|none|Node ID|none|
-|»»»»» nodeDesc|string|true|none|Node Description|none|
-|»»»»» createTs|integer|true|none|Record Time|none|
+| Name                   | Type     | Required | Constraint | Description |
+|---|---|---|---|---|
+| » retCode              | integer  | true     | none       | Response Code, 0 indicates success, others indicate failure |
+| » retMsg               | string   | true     | none       | Response Message      |
+| » responseID           | string   | true     | none       | Random unique ID used for request tracking. It needs to be provided when troubleshooting the specific request |
+| » orderDetailList      | [object] | true     | none       |                       |
+| »» orderID             | string   | true     | none       | Order ID              |
+| »» userPhone           | string   | true     | none       | Phone Number          |
+| »» userName            | string   | true     | none       | User Name             |
+| »» sceneID             | string   | true     | none       | Script Template ID    |
+| »» userTaskID          | string   | true     | none       | User Task ID          |
+| »» taskID              | string   | true     | none       | Task ID               |
+| »» finish              | boolean  | true     | none       | Order Completion      |
+| »» other               | string   | true     | none       | Transmission Field    |
+| »» callInfoDetailList  | [object] | true     | none       |                       |
+| »»» Call Details       | object   | false    | none       | Call Details          |
+| »»»» callID            | string   | true     | none       | Call ID               |
+| »»»» callStatus        | integer  | true     | none       | Call Status           |
+| »»»» callStartTs       | integer  | true     | none       | Call Start Timestamp  |
+| »»»» callAnswerTs      | integer  | true     | none       | The existence of a value for the answer timestamp does not indicate the call was answered. Please refer to the callStatus to determine the call status |
+| »»»» callEndTs         | integer  | true     | none       | Call End Timestamp    |
+| »»»» callDuration      | integer  | true     | none       | Call Duration         |
+| »»»» callAudioUrl      | string   | true     | none       | Call recording URL (valid for 3 months) in the format of wav, e.g., [https://xxxx.wav](https://xxxx.wav/) |
+| »»»» hangupCause | string   | true     | none       | hangup cause                                                 |
+| »»»» termSipCode       | string   | true     | none       | sip code                                                     |
+| »»»» intents           | [object] | true     | none       | Intents can be obtained by querying the intention labels of the corresponding script template |
+| »»»»» intentID         | string   | true     | none       | Intention Label ID    |
+| »»»»» intentTag        | string   | true     | none       | Intention labels can be obtained by querying the intention labels of the corresponding script template |
+| »»»»» intentName       | string   | true     | none       | Intention Label Name  |
+| »»»» sms               | [object] | false    | none       | SMS                   |
+| »»»»» smsSendTs        | integer  | true     | none       | SMS Send Timestamp    |
+| »»»»» sysMessageID     | string   | true     | none       | SMS Send ID           |
+| »»»»» smsContent       | string   | true     | none       | SMS Content           |
+| »»»» agent             | object   | false    | none       | Agent Information     |
+| »»»»» agentName        | string   | true     | none       | Agent Name            |
+| »»»»» agentGroup       | string   | true     | none       | Agent Group           |
+| »»»»» agentCallStatus  | integer  | true     | none       | Agent Call Status     |
+| »»»»» agentCallElapsed | integer  | true     | none       | Agent Call Duration   |
+| »»»»» agentLabel       | string   | true     | none       | Agent Label           |
+|»»»»» manualCallStart|integer|true|none|Manual Call Start|
+|»»»»» manualCallAnswer|integer|true|none|Manual Call Answer|
+|»»»»» manualHangupBy|integer|true|none|Abandoning who hung up 0: none, 1: Agent hung up, 2: User hung up|
+|»»»»» manualCallEnd|integer|true|none|Manual Call End|
+|»»»» params|[object]|false|none|Variables|
+|»»»»» name|string|true|none|Variable Name|
+|»»»»» value|string|true|none|Variable Value|
+|»»»» recordDetail|[object]|false|none|Call Record Details|
+|»»»»» recordWord|string|true|none|Record Text|
+|»»»»» recordIndex|integer|true|none|Record Order|
+|»»»»» recordRole|integer|true|none|Record Role|
+|»»»»» recordType|integer|true|none|Record Type|
+|»»»»» nodeID|string|true|none|Node ID|
+|»»»»» nodeDesc|string|true|none|Node Description|
+|»»»»» createTs|integer|true|none|Record Time|
 
 #### Enumerated Values
 

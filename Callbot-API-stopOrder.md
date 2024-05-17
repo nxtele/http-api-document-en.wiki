@@ -37,17 +37,17 @@ Stop the order call.
 
 ### Request Parameters
 
-| Name         | Location | Type     | Required | Chinese Name  | Description                                                  |
-|---|---|---|---|---|---|
-| requestID    | header   | string   | Yes      |               | Unique request ID                                            |
-| uuid         | header   | string   | Yes      |               | UUID provided by the callee                                  |
-| createTs     | header   | string   | Yes      |               | Request timestamp (in seconds)                               |
-| sign         | header   | string   | Yes      |               | Signature                                                    |
-| body         | body     | object   | No       |               | None                                                         |
-| » productID  | body     | string   | Yes      | Product ID    | Constant value: "callbot"                                    |
-| » userTaskID | body     | string   | Yes      | Task ID       | Task ID of the requester (generated and ensured unique by the caller), recommended to use UUID |
-| » orderIDs   | body     | [string] | Yes      | Order ID list | None                                                         |
-| » delCall    | body     | integer  | No       |               | Whether to delete undialed data, 0: none, 1: delete (use with caution) |
+| Name         | Location | Type     | Required | Description                                                  |
+|---|---|---|---|---|
+| requestID    | header   | string   | Yes      | Unique request ID                                            |
+| uuid         | header   | string   | Yes      | UUID provided by the callee                                  |
+| createTs     | header   | string   | Yes      | Request timestamp (in seconds)                               |
+| sign         | header   | string   | Yes      | Signature                                                    |
+| body         | body     | object   | No       | None                                                         |
+| » productID  | body     | string   | Yes      | Constant value: "callbot"                                    |
+| » userTaskID | body     | string   | Yes      | Task ID of the requester (generated and ensured unique by the caller), recommended to use UUID |
+| » orderIDs   | body     | [string] | Yes      | Order ID list                                            |
+| » delCall    | body     | integer  | No       | Whether to delete undialed data, 0: none, 1: delete (use with caution) |
 
 > Response Example
 
@@ -79,14 +79,14 @@ Stop the order call.
 
 Status Code **200**
 
-| Name           | Type     | Required | Constraints | Chinese Name     | Description                                                  |
-|---|---|---|---|---|---|
-| » retCode      | integer  | true     | none        | Response Code    | 0 for success, others for failure                            |
-| » retMsg       | string   | true     | none        | Response Message | None                                                         |
-| » responseID   | string   | true     | none        | Response ID      | Random unique ID used for request tracking, should be provided for issue tracking |
-| » totalCount   | integer  | true     | none        | Total Count      | None                                                         |
-| » successCount | integer  | true     | none        | Success Count    | None                                                         |
-| » errList      | [object] | true     | none        | Error List       | None                                                         |
-| »» orderID     | string   | true     | none        | Failed Order ID  | None                                                         |
-| »» errMsg      | string   | true     | none        | Failure Reason   | None                                                         |
+| Name           | Type     | Required | Constraints | Description |
+|---|---|---|---|---|
+| » retCode      | integer  | true     | none        | Response Code, 0 for success, others for failure |
+| » retMsg       | string   | true     | none        | Response Message |
+| » responseID   | string   | true     | none        | Random unique ID used for request tracking, should be provided for issue tracking |
+| » totalCount   | integer  | true     | none        | Total Count      |
+| » successCount | integer  | true     | none        | Success Count    |
+| » errList      | [object] | true     | none        | Error List       |
+| »» orderID     | string   | true     | none        | Failed Order ID  |
+| »» errMsg      | string   | true     | none        | Failure Reason   |
 

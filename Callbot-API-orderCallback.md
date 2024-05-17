@@ -43,7 +43,8 @@ POST /api/v3/orderCallback
       {
         "intentID": "string",
         "intentTag": "string",
-        "intentName": "string"
+        "intentName": "string",
+        "intentLevel": 0
       }
     ],
     "sms": [
@@ -76,53 +77,53 @@ POST /api/v3/orderCallback
 
 ### Request Parameters
 
-| Name                 | Location | Type     | Required | Chinese Name                 | Description                                                  |
-|---|---|---|---|---|---|
-| requestID            | header   | string   | Yes      |                              | Unique request ID                                            |
-| uuid                 | header   | string   | Yes      |                              | UUID provided by the callee                                  |
-| createTs             | header   | string   | Yes      |                              | Request timestamp (in seconds)                               |
-| sign                 | header   | string   | Yes      |                              | Signature                                                    |
-| body                 | body     | object   | No       |                              | None                                                         |
-| » callbackType       | body     | string   | Yes      |                              | None                                                         |
-| » orderID            | body     | string   | Yes      | Order ID                     | None                                                         |
-| » userPhone          | body     | string   | Yes      | Phone number                 | None                                                         |
-| » userName           | body     | string   | Yes      | User name                    | None                                                         |
-| » sceneID            | body     | string   | Yes      | Script template ID           | None                                                         |
-| » userTaskID         | body     | string   | Yes      | User task ID                 | None                                                         |
-| » taskID             | body     | string   | Yes      | Task ID                      | None                                                         |
-| » finish             | body     | boolean  | Yes      | Order completion             | None                                                         |
-| » other              | body     | string   | Yes      | Transmitted field            | None                                                         |
-| » callInfoDetail     | body     | object   | Yes      | Call details                 | None                                                         |
-| »» callID            | body     | string   | Yes      | Call ID                      | None                                                         |
-| »» callStatus        | body     | integer  | Yes      | Call status                  | None                                                         |
-| »» callStartTs       | body     | integer  | Yes      | Call start timestamp         | None                                                         |
-| »» callAnswerTs      | body     | integer  | Yes      | Call answer timestamp        | The presence of an answer timestamp does not necessarily mean the call was answered. Please refer to callStatus to determine the call status. |
-| »» callEndTs         | body     | integer  | Yes      | Call end timestamp           | None                                                         |
-| »» callDuration      | body     | integer  | Yes      | Call duration (in seconds)   | None                                                         |
-| »» callAudioUrl      | body     | string   | Yes      | Call recording URL           | Call recording URL (valid for 3 months), in WAV format, e.g., [https://xxxx.wav](https://xxxx.wav/) |
-| »» hangupCause | body     | string   | Yes      | hangup cause                                                 | None                                                         |
-| »» termSipCode       | body     | string   | Yes      | sip code                                                     | None |
-| »» intents           | body     | [object] | Yes      | Intents                      | Intents can be obtained by querying the intent labels set in the script template to which the task belongs |
-| »»» intentID         | body     | string   | Yes      | Intent label ID              | None                                                         |
-| »»» intentTag        | body     | string   | Yes      | Intent label tag             | Intents can be obtained by querying the intent labels set in the script template to which the task belongs |
-| »»» intentName       | body     | string   | Yes      | Intent label name            | None                                                         |
-| »» sms               | body     | [object] | No       | SMS                          | None                                                         |
-| »»» smsSendTs        | body     | integer  | Yes      | SMS send timestamp           | None                                                         |
-| »»» sysMessageID     | body     | string   | Yes      | SMS send ID                  | None                                                         |
-| »»» smsContent       | body     | string   | Yes      | SMS content                  | None                                                         |
-| »» agent             | body     | object   | No       | Agent-related information    | None                                                         |
-| »»» agentName        | body     | string   | Yes      | Agent name                   | None                                                         |
-| »»» agentGroup       | body     | string   | Yes      | Agent group                  | None                                                         |
-| »»» agentCallStatus  | body     | integer  | Yes      | Agent call status            | None                                                         |
-| »»» agentCallElapsed | body     | integer  | Yes      | Agent call duration          | None                                                         |
-| »»» agentLabel       | body     | string   | Yes      | Agent label                  | None                                                         |
-| »»» manualCallStart  | body     | integer  | Yes      | Manual call start timestamp  | None                                                         |
-| »»» manualCallAnswer | body     | integer  | Yes      | Manual call answer timestamp | None                                                         |
-| »»» manualHangupBy | body | integer | Yes | Abandoning who hung up 0: none, 1: Agent hung up, 2: User hung up | None |
-| »»» manualCallEnd    | body     | integer  | Yes      | Manual call end timestamp    | None                                                         |
-| »» params            | body     | [object] | No       | Variables                    | none                                                         |
-| »»» name             | body     | string   | Yes      | Variable name                | none                                                         |
-| »»» value            | body     | string   | Yes      | Variable value               | none                                                         |
+| Name                 | Location | Type     | Required | Description      |
+|---|---|---|---|---|
+| requestID            | header   | string   | Yes      | Unique request ID |
+| uuid                 | header   | string   | Yes      | UUID provided by the callee |
+| createTs             | header   | string   | Yes      | Request timestamp (in seconds) |
+| sign                 | header   | string   | Yes      | Signature |
+| body                 | body     | object   | No       |                              |
+| » callbackType       | body     | string   | Yes      |                              |
+| » orderID            | body     | string   | Yes      | Order ID                     |
+| » userPhone          | body     | string   | Yes      | Phone number                 |
+| » userName           | body     | string   | Yes      | User name                    |
+| » sceneID            | body     | string   | Yes      | Script template ID           |
+| » userTaskID         | body     | string   | Yes      | User task ID                 |
+| » taskID             | body     | string   | Yes      | Task ID                      |
+| » finish             | body     | boolean  | Yes      | Order completion             |
+| » other              | body     | string   | Yes      | Transmitted field            |
+| » callInfoDetail     | body     | object   | Yes      | Call details                 |
+| »» callID            | body     | string   | Yes      | Call ID                      |
+| »» callStatus        | body     | integer  | Yes      | Call status                  |
+| »» callStartTs       | body     | integer  | Yes      | Call start timestamp         |
+| »» callAnswerTs      | body     | integer  | Yes      | The presence of an answer timestamp does not necessarily mean the call was answered. Please refer to callStatus to determine the call status. |
+| »» callEndTs         | body     | integer  | Yes      | Call end timestamp           |
+| »» callDuration      | body     | integer  | Yes      | Call duration (in seconds)   |
+| »» callAudioUrl      | body     | string   | Yes      | Call recording URL (valid for 3 months), in WAV format, e.g., [https://xxxx.wav](https://xxxx.wav/) |
+| »» hangupCause | body     | string   | Yes      | hangup cause                                                 |
+| »» termSipCode       | body     | string   | Yes      | sip code                                                     |
+| »» intents           | body     | [object] | Yes      | Intents can be obtained by querying the intent labels set in the script template to which the task belongs |
+| »»» intentID         | body     | string   | Yes      | Intent label ID              |
+| »»» intentTag        | body     | string   | Yes      | Intents can be obtained by querying the intent labels set in the script template to which the task belongs |
+| »»» intentName       | body     | string   | Yes      | Intent label name            |
+| »» sms               | body     | [object] | No       | SMS                          |
+| »»» smsSendTs        | body     | integer  | Yes      | SMS send timestamp           |
+| »»» sysMessageID     | body     | string   | Yes      | SMS send ID                  |
+| »»» smsContent       | body     | string   | Yes      | SMS content                  |
+| »» agent             | body     | object   | No       | Agent-related information    |
+| »»» agentName        | body     | string   | Yes      | Agent name                   |
+| »»» agentGroup       | body     | string   | Yes      | Agent group                  |
+| »»» agentCallStatus  | body     | integer  | Yes      | Agent call status            |
+| »»» agentCallElapsed | body     | integer  | Yes      | Agent call duration          |
+| »»» agentLabel       | body     | string   | Yes      | Agent label                  |
+| »»» manualCallStart  | body     | integer  | Yes      | Manual call start timestamp  |
+| »»» manualCallAnswer | body     | integer  | Yes      | Manual call answer timestamp |
+| »»» manualHangupBy | body | integer | Yes | Abandoning who hung up 0: none, 1: Agent hung up, 2: User hung up |
+| »»» manualCallEnd    | body     | integer  | Yes      | Manual call end timestamp    |
+| »» params            | body     | [object] | No       | Variables                    |
+| »»» name             | body     | string   | Yes      | Variable name                |
+| »»» value            | body     | string   | Yes      | Variable value               |
 
 #### Enumerated Values
 
@@ -186,9 +187,9 @@ POST /api/v3/orderCallback
 
 Status Code **200**
 
-| Name         | Type    | Required | Constraints | Description      | Notes                                                        |
-|---|---|---|---|---|---|
-| » retCode    | integer | true     | none        | Response code    | 0 for success, others for failure                            |
-| » retMsg     | string  | true     | none        | Response message | none                                                         |
-| » responseID | string  | true     | none        | Response ID      | Random unique ID used for request tracking. Provide the response ID for troubleshooting. |
+| Name         | Type    | Required | Constraints | Description      |
+|---|---|---|---|---|
+| » retCode    | integer | true     | none        | 0 for success, others for failure |
+| » retMsg     | string  | true     | none        | Response message |
+| » responseID | string  | true     | none        | Random unique ID used for request tracking. Provide the response ID for troubleshooting. |
 

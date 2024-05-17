@@ -42,27 +42,27 @@ POST /api/v3/taskCallback
 
 ### Request Parameters
 
-| Name                | Location | Type          | Required | Chinese Name              | Description                                                  |
-|---|---|---|---|---|---|
-| requestID           | header   | string        | Yes      |                           | Unique request ID                                            |
-| uuid                | header   | string        | Yes      |                           | UUID provided by the callee                                  |
-| createTs            | header   | string        | Yes      |                           | Request timestamp (in seconds)                               |
-| sign                | header   | string        | Yes      |                           | Signature                                                    |
-| body                | body     | object        | No       |                           | None                                                         |
-| » callbackType      | body     | integer       | Yes      | Callback type             | None                                                         |
-| » userTaskID        | body     | string        | Yes      | Caller's task ID          | None                                                         |
-| » taskID            | body     | string        | Yes      | Callee's task ID          | None                                                         |
-| » sceneID           | body     | string        | Yes      | Script template ID        | None                                                         |
-| » taskStatus        | body     | integer       | Yes      | Task status               | None                                                         |
-| » createTs          | body     | integer       | Yes      | Task creation timestamp   | None                                                         |
-| » taskStat          | body     | object        | Yes      |                           | None                                                         |
-| »» answerOrderCount | body     | integer       | Yes      | Answered order count      | None                                                         |
-| »» finishOrderCount | body     | integer       | Yes      | Completed order count     | None                                                         |
-| »» totalOrderCount  | body     | integer       | Yes      | Total order count         | None                                                         |
-| »» finishRate       | body     | number(float) | Yes      | Task completion rate      | Rounded to 2 decimal places, calculated as finishOrderCount/totalOrderCount |
-| »» totalAnswerCall  | body     | integer       | Yes      | Total answered call count | None                                                         |
-| »» totalCall        | body     | integer       | Yes      | Total call count          | None                                                         |
-| »» answerRate       | body     | number(float) | Yes      | Call answer rate          | Rounded to 2 decimal places, calculated as totalAnswerCall/totalCall |
+| Name                | Location | Type          | Required | Description   |
+|---|---|---|---|---|
+| requestID           | header   | string        | Yes      | Unique request ID |
+| uuid                | header   | string        | Yes      | UUID provided by the callee |
+| createTs            | header   | string        | Yes      | Request timestamp (in seconds) |
+| sign                | header   | string        | Yes      | Signature |
+| body                | body     | object        | No       |                           |
+| » callbackType      | body     | integer       | Yes      | Callback type             |
+| » userTaskID        | body     | string        | Yes      | Caller's task ID          |
+| » taskID            | body     | string        | Yes      | Callee's task ID          |
+| » sceneID           | body     | string        | Yes      | Script template ID        |
+| » taskStatus        | body     | integer       | Yes      | Task status               |
+| » createTs          | body     | integer       | Yes      | Task creation timestamp   |
+| » taskStat          | body     | object        | Yes      |                           |
+| »» answerOrderCount | body     | integer       | Yes      | Answered order count      |
+| »» finishOrderCount | body     | integer       | Yes      | Completed order count     |
+| »» totalOrderCount  | body     | integer       | Yes      | Total order count         |
+| »» finishRate       | body     | number(float) | Yes      | Task completion rate, Rounded to 2 decimal places, calculated as finishOrderCount/totalOrderCount |
+| »» totalAnswerCall  | body     | integer       | Yes      | Total answered call count |
+| »» totalCall        | body     | integer       | Yes      | Total call count          |
+| »» answerRate       | body     | number(float) | Yes      | Rounded to 2 decimal places, calculated as totalAnswerCall/totalCall |
 
 #### Enumerated Values
 
@@ -99,8 +99,8 @@ POST /api/v3/taskCallback
 
 Status Code **200**
 
-| Name         | Type    | Required | Constraints | Chinese Name     | Description                                                  |
-|---|---|---|---|---|---|
-| » retCode    | integer | true     | none        | Response code    | 0 for success, others for failure                            |
-| » retMsg     | string  | true     | none        | Response message | none                                                         |
-| » responseID | string  | true     | none        | Response ID      | Random unique ID used for request tracking, needed to provide the responseID for troubleshooting |
+| Name         | Type    | Required | Constraints | Description |
+|---|---|---|---|---|
+| » retCode    | integer | true     | none        | Response code, 0 for success, others for failure |
+| » retMsg     | string  | true     | none        | Response message |
+| » responseID | string  | true     | none        | Random unique ID used for request tracking, needed to provide the responseID for troubleshooting |
