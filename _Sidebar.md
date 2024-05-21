@@ -40,11 +40,10 @@ Voice
 * [语音回执回调](https://github.com/nxtele/http-api-document-en/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document-en/wiki/语音记录查询)
 
-Call Center（NXLink）
+Call Center(NXLink)
 * [Web Iframe](https://github.com/nxtele/http-api-document-en/wiki/NXCC-Iframe)
 * [Manual Dial Record](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQuery)
-* [Manual Dial Record By orderId](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQueryByOrder)
-* [Manual Dial Webhook](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
+* [Manual Dial Record Query By orderId](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQueryByOrder)
 * [List Agent Information](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-agentInfo)
 * [List Agent Status](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-agentStatus)
 * [List Queue](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-groupQuery)
@@ -54,11 +53,11 @@ Call Center（NXLink）
 * [Create AutoDial Task](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-createAutoCallTask)
 * [Webhook - Manual Dial](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
 
-Call Center（Callbot）
+Call Center(Callbot)
 * [Callbot API Summary](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-summary)
 * [Callbot API Authorization](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-authorization)
-* [Create AutoDial Task](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-createTask)
-* [Add Contact To Task](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-addBatchOrder)
+* [Create Auto Dial Task](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-createTask)
+* [Add Contact List To Task](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-addBatchOrder)
 * [Create Task And Add Contact](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-createTaskAndCall)
 * [Start Or Pause Task](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-mgrTaskStatus)
 * [Update Task Parameters](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-updateTask)
@@ -66,8 +65,6 @@ Call Center（Callbot）
 * [List Task Orders](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-orderList)
 * [Stop Order](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-stopOrder)
 * [Get Call Detail By Order](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-orderDetailList)
-* [Contact Export](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-batchExportCall)
-* [Contact Import](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-batchlmportCall)
 * [Webhook - By Call](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-callCallback)
 * [Webhook - By Order](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-orderCallback)
 * [Webhook - Task Status](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-taskCallback)
