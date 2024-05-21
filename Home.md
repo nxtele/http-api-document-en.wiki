@@ -44,16 +44,20 @@ Voice
 * [语音回执回调](https://github.com/nxtele/http-api-document-en/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document-en/wiki/语音记录查询)
 
-Call Center（NXCC）
-* [Web SDK](https://github.com/nxtele/nxcc)
-* [Agent Dial Record](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQuery)
-* [Agent Dial Record By orderId](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQueryByOrder)
-* [Agent Dial Webhook](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
+Call Center（NXLink）
+* [Web Iframe](https://github.com/nxtele/http-api-document-en/wiki/NXCC-Iframe)
+* [Manual Dial Record](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQuery)
+* [Manual Dial Record By orderId](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQueryByOrder)
+* [Manual Dial Webhook](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
 * [List Agent Information](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-agentInfo)
 * [List Agent Status](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-agentStatus)
-* [List Queue Agents](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-queueAgents)
+* [List Queue](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-groupQuery)
+* [List Agents In Queue](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-queueAgents)
 * [List Agent Efficiency](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-agentEfficiencyStatistics)
 * [Update Queue Agents](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-queueAgentsUpdate)
+* [Create AutoDial Task](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-createAutoCallTask)
+* [Webhook - Manual Dial](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
+
 
 Call Center（Callbot）
 * [Callbot API Summary](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-summary)

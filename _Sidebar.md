@@ -40,7 +40,7 @@ Voice
 * [语音回执回调](https://github.com/nxtele/http-api-document-en/wiki/语音回执回调)
 * [语音记录查询](https://github.com/nxtele/http-api-document-en/wiki/语音记录查询)
 
-Call Center（Manual Dial）
+Call Center（NXLink）
 * [Web Iframe](https://github.com/nxtele/http-api-document-en/wiki/NXCC-Iframe)
 * [Manual Dial Record](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQuery)
 * [Manual Dial Record By orderId](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-cdrQueryByOrder)
@@ -52,6 +52,7 @@ Call Center（Manual Dial）
 * [List Agent Efficiency](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-agentEfficiencyStatistics)
 * [Update Queue Agents](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-queueAgentsUpdate)
 * [Create AutoDial Task](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-createAutoCallTask)
+* [Webhook - Manual Dial](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
 
 Call Center（Callbot）
 * [Callbot API Summary](https://github.com/nxtele/http-api-document-en/wiki/Callbot-API-summary)
