@@ -1,6 +1,3 @@
-
-International SMS FAQs
-
 Q: What are the components of an international SMS?
 
 A: The components of an international SMS include:
