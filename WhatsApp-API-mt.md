@@ -532,6 +532,42 @@ body（application/json） parameter：
 
 ```
 
+- Interactive-Message(cta) 
+
+```json
+{
+    "appkey": "f54xxxtg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "interactive",
+    "interactive": {
+        "type": "cta_url",
+        "header": {
+            "type": "image",
+            "image": {
+                "link": "https://www.nxcloud.com/img/kv_visual_01.a1d1602e.png"
+            }
+        },
+        "body": {
+            "text": " Drive international success for your business through our trusted industry leading partners. "
+        },
+        "footer": {
+            "text": "nxcloud"
+        },
+        "action": {
+            "name": "cta_url",
+            "parameters": {
+                "display_text": "NXCloud",
+                "url": "https://www.nxcloud.com"
+            }
+        }
+    }
+}
+
+```
+
 - Interactive-Message(catalog) 
 
 ```json
