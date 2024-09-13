@@ -84,7 +84,7 @@ POST /api/v3/callCallback
 | requestID            | header   | string   | Yes      | Unique request ID |
 | uuid                 | header   | string   | Yes      | UUID provided by the callee |
 | createTs             | header   | string   | Yes      | Request timestamp (in seconds) |
-| sign                 | header   | string   | Yes      | Signature |
+| sign                 | header   | string   | Yes      | Signature(Signature algorithm can be found in the backend -> Developer section) |
 | body                 | body     | object   | No       |                              |
 | » callbackType       | body     | integer  | Yes      |                              |
 | » orderID            | body     | string   | Yes      | Order ID                     |

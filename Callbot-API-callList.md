@@ -18,8 +18,6 @@ Please refer to the documentation for authentication:https://github.com/nxtele/h
 
 POST /callcentre/api/v3/listCall
 
-
-
 > Request Body Parameters
 
 ```json
@@ -71,6 +69,7 @@ POST /callcentre/api/v3/listCall
 | uuid            | header   | string         | Yes      | UUID provided by the callee |
 | createTs        | header   | string         | Yes      | Request timestamp (in seconds) |
 | sign            | header   | string         | Yes      | Signature |
+| algorithm | header | string | No | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 |Accept-Encoding|header|string| No ||
 |body|body|object| No ||
 |» productID|body|string| Yes | Constant value: "callbot" |
@@ -90,36 +89,36 @@ POST /callcentre/api/v3/listCall
 | »»» lt          | body     | integer        | No       | Less than              |
 | »»» enable      | body     | boolean        | Yes      | Condition enabled      |
 | »» callStatus   | body     | [integer]¦null | No       | Call status of the call order. Please refer to the "Call Status Enumerated Values" document for the enumerated values |
-|»» startTs|body|integer| Yes | Call Start Time        |
-|»» endTs|body|integer| Yes | Call End Time |
+|»» startTs|body|integer| Yes | Call Start Time,Greater than or equal to |
+|»» endTs|body|integer| Yes | Call End Time,less than |
 | » page          | body     | integer        | Yes      | Page number            |
 | » size          | body     | integer        | Yes      | Page size              |
 
-#### 枚举值
+#### enum 
 
-| 属性          | 值   |                                                              |
-| ------------- | ---- | ------------------------------------------------------------ |
-| »» finish     | 1    | Incomplete order                                             |
-| »» finish     | 2    | Completed order                                              |
-| »» callStatus | 1    | Ready for call                                               |
-| »» callStatus | 2    | Dispatching                                                  |
-| »» callStatus | 3    | Dialing                                                      |
-| »» callStatus | 4    | Ringing                                                      |
-| »» callStatus | 5    | In call                                                      |
-| »» callStatus | 6    | Call finished - Completed call                               |
-| »» callStatus | 8    | Call finished - Invalid number                               |
-| »» callStatus | 9    | Call finished - Temporarily unreachable                      |
-| »» callStatus | 10   | Call finished - User line busy                               |
-| »» callStatus | 11   | Call finished - User line busy and rejected                  |
-| »» callStatus | 12   | Call finished - User rejected                                |
-| »» callStatus | 13   | Call finished - User rejected                                |
-| »» callStatus | 15   | Call finished - TTS synthesis failure                        |
-| »» callStatus | 16   | Call finished - Unknown reason                               |
-| »» callStatus | 17   | Call finished - Blacklisted number                           |
-| »» callStatus | 18   | Call finished - User stopped                                 |
-| »» callStatus | 21   | Call finished - Invalid number (Number detection is illegal, does not meet local number range) |
-| »» callStatus | 22   | Call ended - Ring missed                                     |
-| »» callStatus | 23   | Call ended - No response to call                             |
+| attribute     | value |                                                              |
+| ------------- | ----- | ------------------------------------------------------------ |
+| »» finish     | 1     | Incomplete order                                             |
+| »» finish     | 2     | Completed order                                              |
+| »» callStatus | 1     | Ready for call                                               |
+| »» callStatus | 2     | Dispatching                                                  |
+| »» callStatus | 3     | Dialing                                                      |
+| »» callStatus | 4     | Ringing                                                      |
+| »» callStatus | 5     | In call                                                      |
+| »» callStatus | 6     | Call finished - Completed call                               |
+| »» callStatus | 8     | Call finished - Invalid number                               |
+| »» callStatus | 9     | Call finished - Temporarily unreachable                      |
+| »» callStatus | 10    | Call finished - User line busy                               |
+| »» callStatus | 11    | Call finished - User line busy and rejected                  |
+| »» callStatus | 12    | Call finished - User rejected                                |
+| »» callStatus | 13    | Call finished - User rejected                                |
+| »» callStatus | 15    | Call finished - TTS synthesis failure                        |
+| »» callStatus | 16    | Call finished - Unknown reason                               |
+| »» callStatus | 17    | Call finished - Blacklisted number                           |
+| »» callStatus | 18    | Call finished - User stopped                                 |
+| »» callStatus | 21    | Call finished - Invalid number (Number detection is illegal, does not meet local number range) |
+| »» callStatus | 22    | Call ended - Ring missed                                     |
+| »» callStatus | 23    | Call ended - No response to call                             |
 
 > Response Example
 

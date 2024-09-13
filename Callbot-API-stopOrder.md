@@ -43,6 +43,7 @@ Stop the order call.
 | uuid         | header   | string   | Yes      | UUID provided by the callee                                  |
 | createTs     | header   | string   | Yes      | Request timestamp (in seconds)                               |
 | sign         | header   | string   | Yes      | Signature                                                    |
+| algorithm | header | string | No | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 | body         | body     | object   | No       | None                                                         |
 | » productID  | body     | string   | Yes      | Constant value: "callbot"                                    |
 | » userTaskID | body     | string   | Yes      | Task ID of the requester (generated and ensured unique by the caller), recommended to use UUID |

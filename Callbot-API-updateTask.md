@@ -80,6 +80,7 @@ POST /callcentre/api/v3/updateTask
 | uuid                 | header   | string   | UUID provided by the callee                                  |
 | createTs             | header   | string   | Request timestamp (in seconds)                               |
 | sign                 | header   | string   | Signature                                                    |
+| algorithm | header | string | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 | body                 | body     | object   | None                                                         |
 | » productID          | body     | string   | Fixed value "callbot"                                        |
 | » userTaskID         | body     | string   | Task ID generated and guaranteed to be unique by the requester (recommended to use UUID) |
@@ -95,6 +96,8 @@ POST /callcentre/api/v3/updateTask
 | »» maxCall           | body     | integer  | Robot Quantity, Maximum number of concurrent robot calls     |
 | »» taskName          | body     | string   | Task Name                                                |
 | »» taskCallbackUrl   | body     | string   | URL type, callback when the task status changes              |
+| »» maxRingTime | body | integer | Maximum ringing duration |
+| »» routeID | body | string | route ID |
 | »» manualCallSetting | body     | object   | Settings for Transfer to Human Agent, Only used for AICC templates |
 | »»» agentGroup       | body     | string   | Agent Group ID                                               |
 | »»» dispatchType     | body     | integer  | Dialing type, 0: none, 1: ratio-based dialing, 3: pre-test dialing 2.0 |

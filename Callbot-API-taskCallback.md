@@ -47,7 +47,7 @@ POST /api/v3/taskCallback
 | requestID           | header   | string        | Yes      | Unique request ID |
 | uuid                | header   | string        | Yes      | UUID provided by the callee |
 | createTs            | header   | string        | Yes      | Request timestamp (in seconds) |
-| sign                | header   | string        | Yes      | Signature |
+| sign                | header   | string        | Yes      | Signature(Signature algorithm can be found in the backend -> Developer section) |
 | body                | body     | object        | No       |                           |
 | » callbackType      | body     | integer       | Yes      | Callback type             |
 | » userTaskID        | body     | string        | Yes      | Caller's task ID          |

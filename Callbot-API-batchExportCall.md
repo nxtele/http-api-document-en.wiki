@@ -56,6 +56,7 @@ Export the numbers from the previous batch.
 | uuid            | header   | string | Yes      | UUID, please log in to the platform, click on Developer Authorization |
 | createTs        | header   | string | Yes      | Request timestamp (in seconds)                               |
 | sign            | header   | string | Yes      | Signature                                                    |
+| algorithm | header | string | No | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 |Accept-Encoding|header|string| No |If "gzip" is specified, the response body will be compressed and returned.|
 |body|body|object| No |none|
 | productID       | body     | string | Yes      | Fixed value: "callbot"                                       |

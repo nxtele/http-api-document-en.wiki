@@ -67,6 +67,7 @@ List order information and the last call status of the order.
 | uuid            | header   | string         | Yes      | UUID provided by the callee |
 | createTs        | header   | string         | Yes      | Request timestamp (in seconds) |
 | sign            | header   | string         | Yes      | Signature |
+| algorithm | header | string | No | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 | body            | body     | object         | No       |                        |
 | » productID     | body     | string         | Yes      | Constant value: "callbot" |
 | » userTaskID    | body     | string         | Yes      | Task ID generated and ensured to be unique by the requester, recommended to use UUID |

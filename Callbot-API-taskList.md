@@ -52,6 +52,7 @@ List task information and task statistics.
 | uuid              | header   | string    | Yes      | UUID provided by the callee |
 | createTs          | header   | string    | Yes      | Request timestamp (in seconds) |
 | sign              | header   | string    | Yes      | Signature |
+| algorithm | header | string | No | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 | body              | body     | object    | No       |                               |
 | » productID       | body     | string    | Yes      | Product ID, Fixed value: "callbot" |
 | » page            | body     | integer   | Yes      | Page number                   |

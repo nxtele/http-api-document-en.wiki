@@ -33,12 +33,13 @@ Modify task status, such as starting, pausing, or completing a task.
 
 ### header:
 
-| Name      | Type   | Required | Description                    |
-| --------- | ------ | -------- | ------------------------------ |
-| requestID | string | Yes      | Unique request ID              |
-| uuid      | string | Yes      | UUID provided by the callee    |
-| createTs  | string | Yes      | Request timestamp (in seconds) |
-| sign      | string | Yes      | Signature                      |
+| Name      | Type   | Required | Description                                                  |
+| --------- | ------ | -------- | ------------------------------------------------------------ |
+| requestID | string | Yes      | Unique request ID                                            |
+| uuid      | string | Yes      | UUID provided by the callee                                  |
+| createTs  | string | Yes      | Request timestamp (in seconds)                               |
+| sign      | string | Yes      | Signature                                                    |
+| algorithm | string | No       | Signature algorithm: MD5 or SHA256, default to MD5 if left blank |
 
 ### Request Body
 
