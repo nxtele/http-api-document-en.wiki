@@ -112,6 +112,16 @@ Lists the detailed information of each call under a specific order ID.
 |---|---|---|---|
 | 200         | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | Success     | Inline     |
 
+### Response header
+
+| Name      | Type   | Required | Description                                                  |
+| --------- | ------ | -------- | ------------------------------------------------------------ |
+| requestID | string | Yes      | Consistent with the request header                           |
+| uuid      | string | Yes      | Consistent with the request header                           |
+| createTs  | string | Yes      | Second level timestamp at response time                      |
+| sign      | string | Yes      | The generation method is the same as the sign generation algorithm in the request header |
+| algorithm | string | No       | Consistent with the request header, signature algorithm: MD5 or SHA256, default to MD5 if not filled in |
+
 ### Response Data Structure
 
 Status Code **200**
