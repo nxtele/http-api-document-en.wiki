@@ -41,7 +41,6 @@ public static final int REJECTD = 6;
 public static final int EXPIRED = 7; 
 public static final int DELETED = 8; 
 public static final int DND = 9; 
-public static final int ESME_RINVDSTADR = 10;  // invalid phone
 public static final int ESME_RINVSRCADR = 11;  // invalid sender
 public static final int UNKNOWN = 12; 
 ```
