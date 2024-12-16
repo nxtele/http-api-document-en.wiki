@@ -139,6 +139,8 @@ List order information and the last call status of the order.
       "other": "string",
       "callInfoDetail": {
         "callID": "string",
+        "callingNumber": "string",
+        "lineAddress": "string",
         "callStatus": 1,
         "callStartTs": 0,
         "callAnswerTs": 0,
@@ -222,6 +224,8 @@ Status Code **200**
 | »» other              | string   | true     | none        | Additional field          |
 | »» callInfoDetail     | object   | true     | none        | Call details              |
 | »»» callID            | string   | true     | none        | Call ID                   |
+| »»» callingNumber | string | true | none | Calling number |
+| »»» lineAddress | string | true | none | Line IP |
 | »»» callStatus        | integer  | true     | none        | Call status               |
 | »»» callStartTs       | integer  | true     | none        | Call start timestamp      |
 | »»» callAnswerTs      | integer  | true     | none        | Having a value for the answer timestamp does not necessarily mean the call was answered. Please refer to callStatus to determine the call status |
