@@ -33,6 +33,8 @@ POST /api/v3/callCallback
   "other": "string",
   "callInfoDetail": {
     "callID": "string",
+    "callingNumber": "string",
+    "lineAddress": "string",
     "callStatus": 1,
     "callStartTs": 0,
     "callAnswerTs": 0,
@@ -97,6 +99,8 @@ POST /api/v3/callCallback
 | » other              | body     | string   | Yes      | Transmitted field            |
 | » callInfoDetail     | body     | object   | Yes      | Call details                 |
 | »» callID            | body     | string   | Yes      | Call ID                      |
+| »» callingNumber | body | string | 是 | Calling number |
+| »» lineAddress | body | string | 是 | Line IP |
 | »» callStatus        | body     | integer  | Yes      | Call status                  |
 | »» callStartTs       | body     | integer  | Yes      | Call dialing timestamp       |
 | »» callAnswerTs      | body     | integer  | Yes      | The presence of a value does not indicate that the call was answered. Please refer to callStatus to determine the call status. |
