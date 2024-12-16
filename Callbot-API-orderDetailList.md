@@ -68,6 +68,8 @@ Lists the detailed information of each call under a specific order ID.
       "callInfoDetailList": [
         {
           "callID": "string",
+          "callingNumber": "string",
+    	  "lineAddress": "string",
           "callStatus": 1,
           "callStartTs": 0,
           "callAnswerTs": 0,
@@ -143,6 +145,8 @@ Status Code **200**
 | »» callInfoDetailList  | [object] | true     | none       |                       |
 | »»» Call Details       | object   | false    | none       | Call Details          |
 | »»»» callID            | string   | true     | none       | Call ID               |
+| »»»» callingNumber | string | true | none | Calling number |
+| »»»» lineAddress | string | true | none | Line IP |
 | »»»» callStatus        | integer  | true     | none       | Call Status           |
 | »»»» callStartTs       | integer  | true     | none       | Call Start Timestamp  |
 | »»»» callAnswerTs      | integer  | true     | none       | The existence of a value for the answer timestamp does not indicate the call was answered. Please refer to the callStatus to determine the call status |
