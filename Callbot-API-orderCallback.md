@@ -95,6 +95,8 @@ POST /api/v3/orderCallback
 | » other              | body     | string   | Yes      | Transmitted field            |
 | » callInfoDetail     | body     | object   | Yes      | Call details                 |
 | »» callID            | body     | string   | Yes      | Call ID                      |
+| »» callingNumber | body | string | Yes | Calling number |
+| »» lineAddress | body | string | Yes | Line IP |
 | »» callStatus        | body     | integer  | Yes      | Call status                  |
 | »» callStartTs       | body     | integer  | Yes      | Call start timestamp         |
 | »» callAnswerTs      | body     | integer  | Yes      | The presence of an answer timestamp does not necessarily mean the call was answered. Please refer to callStatus to determine the call status. |
