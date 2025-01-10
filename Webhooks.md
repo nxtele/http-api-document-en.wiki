@@ -7,8 +7,8 @@ We provide webhook callback to update the sending sms status.
 - E.g. `http://106.15.34.94:8989/sms/testDr`
   
 **Http Method：**
-- POST
-- All parameters will be put into query string.
+- POST x-www-form-urlencoded
+- For customers registered before May 4, 2023, the parameters are in the URL; for customers registered after that, the parameters are in the post body.
 
 **Parameters：** 
 
@@ -28,8 +28,17 @@ We provide webhook callback to update the sending sms status.
 
  **Example**
 
+For customers registered before May 24, 2023, parameters are passed in the URL
 ``` 
 http://106.15.34.94:8080/sms/testDr?result=DELIVRD&size=1&phone=6282167624806&rate=6.4845&price=0.045&messageid=b308d94a73f94e6d84ae975c41f4b2a6&drtime=2021-02-26 10:01:15&currency=USD&sendtime=2021-02-26 10:01:15&status=2
+```
+
+For customers registered after May 24, 2023, parameters are passed in the post body
+``` 
+POST http://106.15.34.94:8080/sms/testDr
+Content-Type: x-www-form-urlencoded
+
+result=DELIVRD&size=1&phone=6282167624806&rate=6.4845&price=0.045&messageid=b308d94a73f94e6d84ae975c41f4b2a6&drtime=2021-02-26 10:01:15&currency=USD&sendtime=2021-02-26 10:01:15&status=2
 ```
 
 **DR status**
