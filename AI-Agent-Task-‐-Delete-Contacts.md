@@ -16,8 +16,8 @@ NXLink is deployed across multiple global regions. Choose the endpoint that matc
 | Code       | Region     | NXLink Website                    | API Gateway                    |
 |------------|------------|-----------------------------------|--------------------------------|
 | APAC       | Hong Kong  | `https://app.nxlink.ai`           | `https://api-hk.nxlink.ai`     |
-| AMER       | Americas   | `https://chl-nxlink.nxcloud.com`  | `https://api-westus.nxlink.ai` |
-| APAC (IDN) | Indonesia  | `https://idn.nxlink.ai`           | `https://api-hk.nxlink.ai`     |
+| AMER       | Americas   | `https://chl-nxlink.nxcloud.com`  | `https://chl-api.nxlink.ai` |
+| APAC (IDN) | Indonesia  | `https://idn.nxlink.ai`           | `https://api-idn.nxlink.ai`    |
 
 ---
 
