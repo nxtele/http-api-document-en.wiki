@@ -34,7 +34,7 @@ For authentication rules, please refer to: [API Interface Call Agreement](https:
 | ts             | String   | Y            | 1655710885431                    | Timestamp of the current request (in milliseconds). The NX server allows a maximum time error of 60 seconds for client requests. |
 | bizType        | String   | Y            | 8                                | Business type, fixed value “8”                               |
 | action         | String   | Y            | cc                               | Business operation, fixed value “cc”                         |
-| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document/wiki/API) |
+| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body ：
 
