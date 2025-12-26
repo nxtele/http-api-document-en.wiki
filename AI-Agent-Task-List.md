@@ -25,7 +25,7 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | **ts** | String | Yes | 1655710885431 | Current request timestamp (in milliseconds). The server allows a maximum time difference of 60 seconds. |
 | **bizType** | String | Yes | 100 | Business type. Fixed value: "100". |
 | **action** | String | Yes | nxai | Business operation. Fixed value: "nxai". |
-| **sign** | String | Yes | 6e9506557d1f289501d333ee2c365826 | API parameter signature. Please refer to the Common Conventions. |
+| **sign** | String | Yes | 6e9506557d1f289501d333ee2c365826 | API parameter signature. Please refer to the Common Conventions., [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)  |
 
 ### Body Parameters
 
