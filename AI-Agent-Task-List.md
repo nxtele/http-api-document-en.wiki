@@ -1,6 +1,6 @@
 # Query Outbound Task List
 
-- **URL:** `https://api-westus.nxlink.ai/openapi/aiagent/task/list`
+- **URL:** `https://api-hk.nxlink.ai/openapi/aiagent/task/list`
 - **Method:** `POST`
 - **Content-Type:** `application/json`
 - **Authentication Required:** `Yes`
