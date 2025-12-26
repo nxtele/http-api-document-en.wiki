@@ -35,7 +35,7 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 | ts | String | Yes | `1655710885431` | Request timestamp in milliseconds. Maximum allowed time drift is 60 seconds |
 | bizType | String | Yes | `100` | Business type, fixed value: `100` |
 | action | String | Yes | `nxai` | Business action, fixed value: `nxai` |
-| sign | String | Yes | `6e9506557d1f289501d333ee2c365826` | API request signature (see common authentication rules) |
+| sign | String | Yes | `6e9506557d1f289501d333ee2c365826` | API request signature (see common authentication rules) , [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ---
 
