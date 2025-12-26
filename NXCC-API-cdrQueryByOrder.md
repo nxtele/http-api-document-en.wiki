@@ -17,7 +17,7 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 
 ## Authentication Mechanism
 
-For authentication rules, please refer to: [API Interface Call Agreement](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+For authentication rules, please refer to: [API Interface Call Agreement](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basic)
 
 ## Request Parameters
 
