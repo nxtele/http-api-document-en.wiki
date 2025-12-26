@@ -2,16 +2,24 @@
 
 Querying the Binding Relationship between Agent Groups and Agents
 
--   URL：`https://api2.nxcloud.com/saas/cc/openapi/agentGroup/member/list`
+-   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agentGroup/member/list`
 -   Method：`POST`
 -   Content-Type：`application/json`
 -   Required：`yes`
 
+## 🌐 Service Access Points
 
+NXLink has deployed multiple service regions globally. Please select the corresponding service access point based on your business location. Different regions use different website domains and API gateway domains.
+
+| Code | Region | NXLink Website | API Gateway |
+| :--- | :--- | :--- | :--- |
+| APAC | Hong Kong | `https://app.nxlink.ai` | `https://api-hk.nxlink.ai` |
+| AMER | Americas | `https://chl-nxlink.nxcloud.com` |  `https://chl-api.nxlink.ai` |
+| APAC(IDN) | Indonesia | `https://idn.nxlink.ai` | `https://api-idn.nxlink.ai` |
 
 ## Authentication Mechanism
 
-For authentication rules, please refer to: [API Interface Call Agreement](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
+For authentication rules, please refer to: [API Interface Call Agreement](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
 ## Request Parameters
 
