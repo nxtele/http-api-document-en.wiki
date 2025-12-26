@@ -1,9 +1,19 @@
 Query CDR records through orderid
 
--   URL：`https://api2.nxcloud.com/saas/cc/openapi/cdr/queryByOrderId`
+-   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/cdr/queryByOrderId`
 -   Method：`POST`
 -   Content-Type：`application/json`
 -   Required：`yes`
+
+## 🌐 Service Access Points
+
+NXLink has deployed multiple service regions globally. Please select the corresponding service access point based on your business location. Different regions use different website domains and API gateway domains.
+
+| Code | Region | NXLink Website | API Gateway |
+| :--- | :--- | :--- | :--- |
+| APAC | Hong Kong | `https://app.nxlink.ai` | `https://api-hk.nxlink.ai` |
+| AMER | Americas | `https://chl-nxlink.nxcloud.com` |  `https://chl-api.nxlink.ai` |
+| APAC(IDN) | Indonesia | `https://idn.nxlink.ai` | `https://api-idn.nxlink.ai` |
 
 ## Authentication Mechanism
 
@@ -19,7 +29,7 @@ For authentication rules, please refer to: [API Interface Call Agreement](https:
 | ts             | String   | Y            | 1655710885431                    | Timestamp of the current request (in milliseconds). The NX server allows a maximum time error of 60 seconds for client requests. |
 | bizType        | String   | Y            | 8                                | Business type, fixed value “8”                               |
 | action         | String   | Y            | cc                               | Business operation, fixed value “cc”                         |
-| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document/wiki/API) |
+| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
 
 ### body ：
 
