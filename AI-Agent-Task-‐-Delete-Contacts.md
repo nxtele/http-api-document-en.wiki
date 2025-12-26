@@ -2,7 +2,7 @@
 
 Remove existing contacts (orders) from an outbound task.
 
-- **URL**: `https://api-westus.nxlink.ai/openapi/aiagent/order/delete`
+- **URL**: `https://api-hk.nxlink.ai/openapi/aiagent/order/delete`
 - **Method**: `POST`
 - **Content-Type**: `application/json`
 - **Authentication Required**: Yes
