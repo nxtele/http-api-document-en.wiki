@@ -6,7 +6,7 @@ Append additional contact phone numbers to an existing outbound task.
 
 ## API Information
 
-- **URL**: `https://api-westus.nxlink.ai/openapi/aiagent/call/append`
+- **URL**: `https://api-hk.nxlink.ai/openapi/aiagent/call/append`
 - **Method**: `POST`
 - **Content-Type**: `application/json`
 - **Authentication Required**: Yes
