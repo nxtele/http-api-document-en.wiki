@@ -58,10 +58,14 @@ Call Center(NXLink)
 * [Webhook - Manual Dial](https://github.com/nxtele/http-api-document-en/wiki/NXCC-API-webhook)
 
 AI Agent（NXLink）
+* [List AI Agents](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-List-Flow)
+* [List Routes](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-List-Route)
+* [Create Outbound Task](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-Task-Create)
 * [AI Agent Task List](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-Task-List)
 * [Query Call Records](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-Task-%E2%80%90-Query-Call-Records)
 * [Append Contacts to an Existing Task](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-%E2%80%90-Append-Contacts-to-an-Existing-Task)
 * [Delete Contacts](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-Task-%E2%80%90-Delete-Contacts)
+* [Task Status Callback](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-Task-Callback)
 * [Call Record Callback](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-Task-%E2%80%90-Call-Record-Callback)
 
 Call Center(Callbot)

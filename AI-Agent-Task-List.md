@@ -79,6 +79,7 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | id | Long | Internal ID |
 | taskId | String | Task ID |
 | userTaskId | String | User-defined task ID |
+| other | String | Task passthrough field provided when the task is created |
 | autoFlowId | Long | Bot ID |
 | autoFlowName | String | Bot name |
 | taskStatus | Integer | Task status |
@@ -150,6 +151,7 @@ NXLink has deployed multiple service regions globally. Please select the corresp
       "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
       "saasUserId": 203,
       "userTaskId": "",
+      "other": "task-batch-20260325",
       "autoFlowId": 158,
       "taskStatus": 5,
       "pauseReason": null,
@@ -207,5 +209,3 @@ Code | Description
 1004 | Authentication failed (timestamp expired)
 1005 | Authentication failed (insufficient authority)
 20000| Business Error
-
-

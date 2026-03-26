@@ -6,7 +6,7 @@ This callback is used to receive call record notifications from NXLink AI Agent 
 
 ## API Information
 
-- **Callback URL**: The AI Agent call record callback URL configured in the NXLink management console
+- **Callback URL**: The callback is sent to the `callCallbackUrl` specified when creating the task or appending contacts via API. If that field is not provided, the callback is sent to the AI Agent call record callback URL configured in the NXLink management console. If neither is configured, no callback is sent
 - **Description**: Receives call record callback notifications
 - **Method**: `POST`
 - **Content-Type**: `application/json`
@@ -32,8 +32,10 @@ This callback is used to receive call record notifications from NXLink AI Agent 
 
 | Parameter | Type | Description |
 |---------|------|-------------|
-| taskId | String | Task ID |
+| taskId | String | Task ID, which is the internal system task ID |
+| userTaskId | String | Caller-defined task ID |
 | contactId | String | Contact ID |
+| other | String | Contact passthrough field provided when the task is created or contacts are appended |
 | autoFlowId | Long | AI Agent ID |
 | orderHead | Integer | First-call indicator: 0-No, 1-Yes |
 | orderTail | Integer | Last-call indicator: 0-No, 1-Yes |
@@ -70,6 +72,12 @@ This callback is used to receive call record notifications from NXLink AI Agent 
 | hangupReason | String | Hangup reason |
 | attributes | Array | Custom variables |
 | autoFlowName | String | AI Agent name |
+
+---
+
+### Notes
+
+1. `taskId` is the internal system task ID, and `userTaskId` is the caller-defined task ID.
 
 ---
 
@@ -138,7 +146,9 @@ This callback is used to receive call record notifications from NXLink AI Agent 
 ```json
 {
   "taskId": "972e65ad-bfa5-4f35-845f-1867009b2c34",
+  "userTaskId": "EXT-TASK-202603250001",
   "contactId": "fde45ccd-9902-43a4-8e2e-ca4dba5a93e0",
+  "other": "contact-ext-001",
   "autoFlowId": 207,
   "orderHead": 1,
   "orderTail": 1,

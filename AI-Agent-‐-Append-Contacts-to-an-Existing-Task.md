@@ -43,8 +43,10 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 
 | Parameter | Type | Required | Example | Description |
 |---------|------|----------|---------|-------------|
-| taskId | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID |
+| taskId | String | No | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID, which is the internal system task ID. At least one of `taskId` or `userTaskId` is required. If both are provided, `userTaskId` takes priority |
+| userTaskId | String | No | `"EXT-TASK-202603250001"` | Caller-defined task ID. Recommended as the preferred identifier. At least one of `taskId` or `userTaskId` is required |
 | countryCode | String | No | `"86"` | Country calling code |
+| callCallbackUrl | String | No | `"https://example.com/webhook/call"` | Callback URL when a call ends |
 | list | Array | Yes |  | List of contacts to append |
 
 ---
@@ -54,6 +56,7 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | Parameter | Type | Required | Example | Description |
 |---------|------|----------|---------|-------------|
 | contactId | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh"` | Contact ID (globally unique) |
+| other | String | No | `"contact-ext-001"` | Contact passthrough field. The same value is returned in the call record callback |
 | name | String | Yes | `"Jones"` | Contact name |
 | phoneNumber | String | Yes | `"86130XXXX"` | Phone number |
 | params | Array | No |  | Custom variables |
@@ -69,15 +72,25 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 
 ---
 
+### Notes
+
+1. `callCallbackUrl` uses the value provided in the current API request first. If omitted, the system uses the value configured on the page. If neither is configured, no callback will be sent.
+2. `taskId` is the internal system task ID, and `userTaskId` is the caller-defined task ID. If both are provided, `userTaskId` is used first to locate the task.
+3. At least one of `taskId` or `userTaskId` must be provided.
+
+---
+
 ### Request Example
 
 ```json
 {
-  "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
+  "userTaskId": "EXT-TASK-202603250001",
   "countryCode": "86",
+  "callCallbackUrl": "https://example.com/webhook/call",
   "list": [
     {
       "contactId": "52145b00-abc9-4a87-94c2-ed1e1e42xki093",
+      "other": "contact-ext-001",
       "name": "name1",
       "phoneNumber": "86130XXXXX",
       "params": [
@@ -116,8 +129,10 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 
 | Parameter | Type | Description |
 |----------|------|-------------|
+| contactId | String | Contact ID of the failed record. This is the primary identifier for the error item |
+| name | String | Contact name |
 | phoneNumber | String | Phone number that failed to be imported |
-| reason | String | Failure reason |
+| errMsg | String | Failure reason |
 
 ---
 
@@ -133,8 +148,9 @@ NXLink is deployed across multiple global regions. Please select the appropriate
   "data": {
     "errList": [
       {
-        "userName": "lucy",
-        "userPhone": "1312895-xxx",
+        "contactId": "52145b00-abc9-4a87-94c2-ed1e1e42xki093",
+        "name": "lucy",
+        "phoneNumber": "1312895-xxx",
         "errMsg": "Illegal phone number format:1312895-xxx"
       }
     ],

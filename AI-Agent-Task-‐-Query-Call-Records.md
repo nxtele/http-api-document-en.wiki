@@ -43,7 +43,8 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 
 | Parameter | Type | Required | Example | Description |
 |---------|------|----------|---------|-------------|
-| taskId | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID (returned by AI Agent outbound task APIs) |
+| taskId | String | No | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID, which is the internal system task ID. At least one of `taskId` or `userTaskId` is required. If both are provided, `userTaskId` takes priority |
+| userTaskId | String | No | `"EXT-TASK-202603250001"` | Caller-defined task ID. Recommended as the preferred identifier. At least one of `taskId` or `userTaskId` is required |
 | startTs | Integer | No | `1736215928` | Start timestamp (seconds) |
 | endTs | Integer | No | `1746583929` | End timestamp (seconds) |
 | callId | String | No | `"call_2023112501234"` | Call ID |
@@ -61,7 +62,7 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 
 ```json
 {
-  "taskId": "8bdf2a84-fc89-483e-ba1e-35a54285c7d0",
+  "userTaskId": "EXT-TASK-202603250001",
   "startTs": 1736238951,
   "endTs": 1746606952,
   "callId": "",
@@ -102,6 +103,7 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 |------|------|-------------|
 | id | Long | Record ID |
 | taskId | String | Task ID |
+| userTaskId | String | Caller-defined task ID |
 | contactId | String | Contact list ID |
 | autoFlowId | Long | AI agent / bot ID |
 | orderHead | Integer | First-call flag: 0 = no, 1 = yes |
@@ -135,7 +137,6 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 | agentGroupName | String | Agent group name |
 | agentGroupId | String | Agent group ID |
 | callCallbackUrl | String | Callback URL after call ends |
-| orderCallbackUrl | String | Callback URL after order ends |
 | sipAddr | String | SIP address |
 | sipCode | String | SIP code |
 | hangupReason | String | Hang-up reason |
@@ -151,6 +152,13 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 | name | String | Parameter display name |
 | key | String | Parameter key |
 | value | String | Parameter value |
+
+---
+
+### Notes
+
+1. `taskId` is the internal system task ID, and `userTaskId` is the caller-defined task ID. If both are provided, `userTaskId` is used first to locate the task.
+2. At least one of `taskId` or `userTaskId` must be provided.
 
 ---
 
@@ -231,6 +239,7 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
       {
         "id": 125279,
         "taskId": "972e65ad-bfa5-4f35-845f-1867009b2c34",
+        "userTaskId": "EXT-TASK-202603250001",
         "contactId": "fde45ccd-9902-43a4-8e2e-ca4dba5a93e0",
         "autoFlowId": 207,
         "orderHead": 1,
@@ -264,7 +273,6 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
         "agentGroupName": "",
         "agentGroupId": "",
         "callCallbackUrl": "",
-        "orderCallbackUrl": "",
         "sipAddr": "xxxxx",
         "sipCode": "200",
         "hangupReason": "NORMAL_CLEARING",

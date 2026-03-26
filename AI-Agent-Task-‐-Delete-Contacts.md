@@ -39,10 +39,13 @@ NXLink is deployed across multiple global regions. Choose the endpoint that matc
 
 | Parameter | Type | Required | Example | Description |
 |----------|------|----------|---------|-------------|
-| taskId | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID |
+| taskId | String | No | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID, which is the internal system task ID. At least one of `taskId` or `userTaskId` is required. If both are provided, `userTaskId` takes priority |
+| userTaskId | String | No | `"EXT-TASK-202603250001"` | Caller-defined task ID. Recommended as the preferred identifier. At least one of `taskId` or `userTaskId` is required |
 | contactId | String | Yes | `"52145b00-abc9-4a87-94c2-56hu4rfo"` | Contact ID |
 
 > **Note**: Only contacts in the **Pending / Not Started** state can be deleted.
+>
+> If both `taskId` and `userTaskId` are provided, `userTaskId` is used first to locate the task.
 
 ---
 
@@ -50,7 +53,7 @@ NXLink is deployed across multiple global regions. Choose the endpoint that matc
 
 ```json
 {
-  "taskId": "fe90a9af-e14c-4330-8faa-2631e761124a",
+  "userTaskId": "EXT-TASK-202603250001",
   "contactId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c"
 }
 ```
