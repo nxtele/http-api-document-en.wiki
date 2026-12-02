@@ -1,58 +1,111 @@
-    
-**简要描述：** 
+# Send SMS to DID number v2
 
-- 通过DID号码进行短信下行
+**Brief Description:**
 
-**请求URL：** 
-- ` http://did.nxcloud.com/didsms/mtsend `
-  
-**请求方式：**
-- POST ，以HTTP FORM 表单格式提交
-- Content-Type：application/x-www-form-urlencoded
-- 客户的短信上行推送地址同时会作为本接口的回执推送地址
+- Sending SMS via DID Number (V2 version)
 
+**Request Method:**
 
-**参数：** 
+- URL: `https://api2.nxcloud.com/didsms/mtsend`
+- Method: `POST`
+- Content-Type: `application/json`
+- Requires authentication: Yes
 
-|参数名|必选|类型|说明|
-|:----    |:---|:----- |-----   |
-|userName   |是|string |客户登录用户名  |
-|passWord   |是|string |客户登录密码  |
-|sender   |是|string |DID号码(国码+手机号，比如：8615088888888)  |
-|phone   |是|string |短信被叫号码(国码+手机号，比如：8615088888888)目前仅支持单个手机号码下行  |
-|content   |是|string |发送的短信内容  |
+**Additional Information:**
 
+- The customer's SMS upstream push address will also serve as the callback push address for this interface.
 
- **返回示例**
+## Authentication Mechanism
 
-``` 
-{"result":"请求成功","messageid":"20d6c660bd664c65bef20026564b0b79","code":"0"}
+Please refer to the following link for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+
+## Request Parameter Description
+
+### Header Parameters:
+
+| Parameter Name | Type   | Required | Example                          | Description                                                                                                                         |
+| -------------- | ------ | -------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey      | String | Yes      | fme2na3kdi3ki                    | User identity identifier                                                                                                            |
+| ts             | String | Yes      | 1655710885431                    | Timestamp of the current request in milliseconds. The maximum time difference allowed between the user and the server is 60 seconds |
+| bizType        | String | Yes      | 4                                | DID business type, fixed value "4"                                                                                                  |
+| action         | String | Yes      | mtsend                           | DID business operation, fixed value "mtsend"                                                                                        |
+| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)                 |
+
+### Body Parameters:
+
+| Parameter Name | Required | Type   | Description                                                                                                                                   |
+| -------------- | -------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| sender         | Yes      | string | DID number (country code + phone number, e.g., 8615088888888)                                                                                 |
+| phone          | Yes      | string | Receiving phone number (country code + phone number, e.g., 8615088888888). Currently, only single phone numbers are supported for downstream. |
+| content        | Yes      | string | SMS content to be sent                                                                                                                        |
+
+### Request Example
+
+```
+curl --location --request POST 'https://api2.nxcloud.com/didsms/mtsend' \
+--header 'accesskey: kGp5uFHN' \
+--header 'action: mtsend' \
+--header 'biztype: 4' \
+--header 'ts: 1655710885431' \
+--header 'sign: 6e9506557d1f289501d333ee2c365826' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "sender": "8615088888888",
+    "phone": "8618637616887",
+    "content": "This is a test SMS"
+}'
 ```
 
- **返回参数说明** 
+## Response Parameter Description
 
-|参数名|类型|说明|
-|:-----  |:-----|-----|
-|result |string   |请求结果说明 |
-|messageid |string   |系统返回的短信ID |
-|code |string   |结果编码 |
+| Parameter Name | Type   | Description    |
+| -------------- | ------ | -------------- |
+| message        | string | Request prompt |
+| data           | string | System data    |
+| code           | string | Error code     |
+| messageId      | string | Message ID     |
 
- **备注** 
+### Successful Response Example
 
--HTTP 错误代码
+```json
+{
+  "code": 0,
+  "message": "Success",
+  "data": {
+    "messageId": "fdgrthtyjujukiulkil646kli6465ilul"
+  }
+}
+```
 
-|code|说明|
-|:----- |-----|
-|0 |请求成功  | 
-|1 |用户名或者密码不可用   |
-|2 |参数错误或为空   |
-|3 |余额不足   |
-|4 |内容为空或包含非法关键词   |
-|5 |内容过长   |
-|6 |号码有误   |
-|7 |DID号码不属于您的账号   |
-|18 |DID号码为不为可用状态   |
-|88 |请求失败   |
-|99 |系统错误   |
+### Failed Response Example
 
+```json
+{
+  "code": -1,
+  "message": "Failure"
+}
+```
 
+**Note:**
+
+Business error codes
+
+| Code  | Description                                                             |
+| ----- | ----------------------------------------------------------------------- |
+| 0     | Success                                                                 |
+| -1    | Failure                                                                 |
+| 1001  | Authentication failed (missing public parameters)                       |
+| 1002  | Authentication failed (parameter error)                                 |
+| 1003  | Authentication failed (invalid signature)                               |
+| 1004  | Authentication failed (timestamp expired)                               |
+| 1005  | Authentication failed (insufficient authority)                          |
+| 9006  | Phone number parsing error                                              |
+| 9007  | Unable to find country configuration                                    |
+| 1100  | Customer does not exist / Status is unavailable                         |
+| 1102  | Insufficient balance                                                    |
+| 12001 | Message content length beyond the limit 1000                            |
+| 12002 | The number does not belong to you                                       |
+| 12004 | Could not find the quote for the DID down SMS with the number not found |
+| 12005 | Could not find the quote for the DID down SMS with the vendor not found |
+| 12007 | Not find the phone number in the customer number                        |
+| 12008 | Did customer number status exception                                    |

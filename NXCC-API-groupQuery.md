@@ -1,22 +1,19 @@
+# List Queue
 
-
-Querying the Binding Relationship between Agent Groups and Agents
-
--   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agentGroup/page`
--   Method：`POST`
--   Content-Type：`application/json`
--   Required：`yes`
+- URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agentGroup/member/list`
+- Method：`POST`
+- Content-Type：`application/json`
+- Required：`yes`
 
 ## 🌐 Service Access Points
 
 NXLink has deployed multiple service regions globally. Please select the corresponding service access point based on your business location. Different regions use different website domains and API gateway domains.
 
-| Code | Region | NXLink Website | API Gateway |
-| :--- | :--- | :--- | :--- |
-| APAC | Hong Kong | `https://app.nxlink.ai` | `https://api-hk.nxlink.ai` |
-| AMER | Americas | `https://chl-nxlink.nxcloud.com` |  `https://chl-api.nxlink.ai` |
-| APAC(IDN) | Indonesia | `https://idn.nxlink.ai` | `https://api-idn.nxlink.ai` |
-
+| Code      | Region    | NXLink Website                   | API Gateway                 |
+| :-------- | :-------- | :------------------------------- | :-------------------------- |
+| APAC      | Hong Kong | `https://app.nxlink.ai`          | `https://api-hk.nxlink.ai`  |
+| AMER      | Americas  | `https://chl-nxlink.nxcloud.com` | `https://chl-api.nxlink.ai` |
+| APAC(IDN) | Indonesia | `https://idn.nxlink.ai`          | `https://api-idn.nxlink.ai` |
 
 ## Authentication Mechanism
 
@@ -26,34 +23,29 @@ For authentication rules, please refer to: [API Interface Call Agreement](https:
 
 ### header Parameters：
 
-| Parameter Name | **Type** | **Required** | **Example Value**                | **Description**                                              |
-| -------------- | -------- | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey      | String   | Y            | fme2na3kdi3ki                    | User identity identifier                                     |
+| Parameter Name | **Type** | **Required** | **Example Value**                | **Description**                                                                                                                  |
+| -------------- | -------- | ------------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey      | String   | Y            | fme2na3kdi3ki                    | User identity identifier                                                                                                         |
 | ts             | String   | Y            | 1655710885431                    | Timestamp of the current request (in milliseconds). The NX server allows a maximum time error of 60 seconds for client requests. |
-| bizType        | String   | Y            | 8                                | Business type, fixed value “8”                               |
-| action         | String   | Y            | cc                               | Business operation, fixed value “cc”                         |
-| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document/wiki/API) |
+| bizType        | String   | Y            | 8                                | Business type, fixed value “8”                                                                                                   |
+| action         | String   | Y            | cc                               | Business operation, fixed value “cc”                                                                                             |
+| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)              |
 
 ### body ：
 
 | Parameter Name | **Type** | **Required** | **Example Value** | **Description**                                       |
 | -------------- | -------- | ------------ | ----------------- | ----------------------------------------------------- |
 | tenantId       | Integer  | Y            | 144               | Team ID, obtained and configured from the Niuxin page |
-| queueName      | string   | Y            | NX10000001        | Agent group number (unique value)                     |
-| size           | Integer  | Y            | 200               | Page Size (maximum 200)                               |
-| page           | Integer  | Y            | 1                 | Page Number (starting from 1)                         |
+| queueNo        | string   | Y            | NX10000001        | Agent group number (unique value)                     |
 
-## 
+## Request Example
 
 body（application/json）：
 
 ```json
 {
-    "tenantId": 144,
-    "queueName": "NXQueue0001",
-    "size": 100,
-  	"page": 1
-    
+  "tenantId": 144,
+  "queueNo": "NXQueue0001"
 }
 ```
 
@@ -65,21 +57,15 @@ body（application/json）：
 | data               | Object   | Response data   |
 | msg                | String   | Result message  |
 
-
-
 ### Successful Response
 
 - data ：
 
-| **Parameter Name** | **Type** | **Required** | **Description**                                  |
-| ------------------ | -------- | ------------ | ------------------------------------------------ |
-| groupName          | String   | Yes          | Agent group name                                 |
-| groupNo            | String   | Yes          | Agent group number                               |
-| remark             | String   | No           | Remark                                           |
-| familiarizeFirst   | Boolean  | No           | Whether to enable familiarize first              |
-| ringPolicy         | Integer  | Yes          | Ringing policy: 1: same ring, 2: sequential ring |
-
-
+| **Parameter Name** | **Type** | **Required** | **Description**                                         |
+| ------------------ | -------- | ------------ | ------------------------------------------------------- |
+| nickName           | String   | No           | Agent nickname                                          |
+| userName           | String   | Yes          | Agent username                                          |
+| sipNumber          | String   | Yes          | SIP extension number (unique value, cannot be modified) |
 
 ## Response Example
 
@@ -87,25 +73,21 @@ body（application/json）：
 
 ```json
 {
-    "reqId": "a23738fb613d889026fa2c8f4e4378f1",
-    "code": 0,
-    "msg": "Success",
-    "data": [
-        {
-            "groupName": "xxx",
-      	    "groupNo": "NX60029101086000001",
-     	    "remark": "xxx",
-            "familiarizeFirst": false,
-     	    "ringPolicy": 2
-        },
-        {
-            "groupName": "xxxxx",
-      	    "groupNo": "NX60029101086000002",
-     	    "remark": "",
-            "familiarizeFirst": false,
-     	    "ringPolicy": 2,
-        }
-    ]
+  "reqId": "a23738fb613d889026fa2c8f4e4378f1",
+  "code": 0,
+  "msg": "Success",
+  "data": [
+    {
+      "sipNumber": "NXAgent000011",
+      "nickName": "example1",
+      "userName": "example@nxcloud.com"
+    },
+    {
+      "sipNumber": "NXAgent1000013",
+      "nickName": "example2",
+      "userName": "NXAgent1000013"
+    }
+  ]
 }
 ```
 

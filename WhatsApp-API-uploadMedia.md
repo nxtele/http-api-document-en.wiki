@@ -1,96 +1,106 @@
-# Upload Media File
-Upload local media files to WhatsApp through the API.
+# Upload media files
+
+Upload local media files to WhatsApp via API
+All audio and video content files sent through this endpoint are encrypted and retained for 30 days unless the files are deleted earlier.
+
 - URL: `https://api2.nxcloud.com/api/wa/uploadMedia`
 - Method: `POST`
 - Content-Type: `multipart/form-data`
-- Requires authentication: Yes (Note: The signature algorithm for this interface is `hex(md5(headersStr + accessSecretStr))`. When calculating the signature, there is no need to concatenate the body parameters.)
+- Authentication required: `Yes` (Note: The signature algorithm of this interface is `hex(md5(headersStr + accessSecretStr))`, there is no need to splice the body parameter when calculating the signature)
 
-## Authentication Mechanism
-Please refer to the authentication rules at [API Interface Calling Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics).
+## Authentication mechanism
 
-## Request Parameters
-### Header parameters:
+For authentication rules, please refer to the address: [API interface calling convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
-| Parameter Name | Type   | Required | Example            | Description                                                 |
-| -------------- | ------ | -------- | ------------------ | ----------------------------------------------------------- |
-| accessKey      | String | Yes      | fme2na3kdi3ki      | User identity identifier                                   |
-| ts             | String | Yes      | 1655710885431      | The timestamp (in milliseconds) of the current request. The server allows a maximum time difference of 60 seconds between the client and the server. |
-| bizType        | String | Yes      | 2                  | WhatsApp business type, fixed value "2"                     |
-| action         | String | Yes      | uploadMedia        | WhatsApp business operation, fixed value "uploadMedia"      |
-| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+## Request parameters
 
-### Body parameters:
+### header parameters:
 
-Parameter Name  | Type   | Required | Example          | Description                                              |
----------------- | ------ | -------- | ---------------- | -------------------------------------------------------- |
-business_phone   | String | Yes      | 86158xxxx1795   | Merchant phone number with country code. e.g., 86158xxxx1795 |
-messaging_product| String | Yes      | whatsapp         | Channel used for sending messages. When sending WhatsApp messages, the value must be "whatsapp". |
-file             | file   | Yes      | -                | Media file                                              |
-type             | String | Yes      | [Refer to Media File Format Description](#media-file-format-description) | Upload type of media file
+| **Parameter name** | **Type** | **Required** | **Example value**                | **Description**                                                                                                                             |
+| ------------------ | -------- | ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey          | String   | Yes          | fme2na3kdi3ki                    | User ID                                                                                                                                     |
+| ts                 | String   | Yes          | 1655710885431                    | The timestamp of the current request (in milliseconds). The maximum time error allowed by the Niuxin server for user requests is 60 seconds |
+| bizType            | String   | Yes          | 2                                | WhatsApp business type, fixed value "2"                                                                                                     |
+| action             | String   | Yes          | uploadMedia                      | WhatsApp business operation, taking the fixed value "uploadMedia"                                                                           |
+| sign               | String   | Yes          | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)                   |
 
-## Request Example
-Body (multipart/form-data) parameters:
+### body parameters:
+
+| Parameter name    | Type   | Required | Sample value                                                                 | Description                                                                                                                                                     |
+| ----------------- | ------ | -------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| business_phone    | String | Yes      | 86158xxxx1795                                                                | Merchant mobile phone number, country code is required. Such as 86158xxxx1795                                                                                   |
+| messaging_product | String | Yes      | whatsapp                                                                     | The channel for sending messages. When applied to sending WhatsApp messages, the value must be "whatsapp"                                                       |
+| file              | file   | is       | -                                                                            | media file                                                                                                                                                      |
+| type              | String | Yes      | [Refer to the media file format description](#media file format description) | The format for uploading media files, supported: image/jpeg, image/png, audio/aac, audio/mp4... For details, see "Format Support" in the media file description |
+
+## Request example
+
+body (multipart/form-data) parameters:
+
 ```
 messaging_product = whatsapp
 business_phone = 18506008399
 type = image/jpeg
-file = 
+file =
+
 ```
 
-## Response Parameters
+## Response parameters
 
-Parameter Name | Type    | Description
--------------- | ------- | -----------
-code           | Integer | Result code
-data           | JsonObject | Request result
-message        | String  | Description of the request result
+| Parameter name | Type       | Description                |
+| -------------- | ---------- | -------------------------- |
+| code           | Integer    | result encoding            |
+| data           | JsonObject | request result             |
+| message        | String     | request result description |
 
 - data object parameters:
 
-Parameter Name | Type    | Description
--------------- | ------- | -----------
-id             | String  | Unique file ID generated by the system
+| Parameter name | Type   | Description                            |
+| -------------- | ------ | -------------------------------------- |
+| id             | String | Unique file ID generated by the system |
 
-## Response Example
-### Successful Example
+## Response example
+
+### Success Example
+
 ```json
 {
-    "code": 0,
-    "data": {
-        "id": "a75c6d9b-a7c8-4f41-8f61-94548e92cbee"
-    },
-    "message": "Request succeeded"
+  "code": 0,
+  "data": {
+    "id": "a75c6d9b-a7c8-4f41-8f61-94548e92cbee"
+  },
+  "message": "Request successful"
 }
 ```
 
-### Failed Example
+### Failure example
+
 ```json
 {
-    "code": -1,
-    "message": "Request failed",
-    "data": null
-
-
+  "code": -1,
+  "message": "Request failed",
+  "data": null
 }
 ```
 
-## Response Code Description
+## Response code description
 
-code | message | Solution
----- | ------- | --------
-0 | Request succeeded | 
--1 | Request failed | Please contact technical personnel to troubleshoot the issue
-1000~100X | Authentication issues | Refer to the API authentication section for details
-9000 | Parameter exception | Missing parameters, please check the required parameters
-9001 | System business error | Please contact technical personnel to troubleshoot the issue
-9002 | Merchant phone number error | Confirm if the merchant number belongs to a WhatsApp number
-9006 | The WhatsApp number is not bound to any application | Contact the business personnel to handle the application and phone number binding
+| code      | message                                              | solution                                                                                                  |
+| --------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 0         | Request successful                                   |
+| -1        | Request failed                                       | Please contact technical personnel to troubleshoot the problem                                            |
+| 1000~100X | Authentication problem                               | See the API authentication section for details                                                            |
+| 9000      | Parameter exception                                  | Parameter missing, please check required parameters                                                       |
+| 9001      | System business error                                | Please contact technical personnel to troubleshoot the problem                                            |
+| 9002      | Wrong merchant mobile number                         | Please confirm whether the merchant number belongs to whatsapp number                                     |
+| 9006      | This WhatsApp number is not bound to the application | Please contact the sales staff to handle the binding operation of the application and mobile phone number |
 
-## Media File Format Description
-Media Type | Supported Formats | Maximum File Size Limit
----------- | ---------------- | ---------------------
-image | image/jpeg, image/png<br> * Images must be 8-bit, RGB or RGBA | 5MB
-audio | audio/aac, audio/mp4, audio/mpeg, audio/amr, audio/ogg (only opus codecs, base audio/ogg is not supported) | 16MB
-video | video/mp4, video/3gp<br> *only H.264 video codec and AAC audio codec is supported.<br> *support videos with a single audio stream or no audio stream. | 16MB
-document | text/plain, application/pdf, application/vnd.ms-powerpoint, application/msword, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 100MB
-sticker | image/webp | 100KB
+## Media file format description
+
+| Media Types | Supported Formats                                                                                                                                                                                                                                                                                                               | Maximum File Size Limit |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| image       | image/jpeg, image/png<br> \* Images must be 8-bit, RGB or RGBA                                                                                                                                                                                                                                                                  | 5MB                     |
+| audio       | audio/aac, audio/mp4, audio/mpeg, audio/amr, audio/ogg (only opus codecs, base audio/ogg is not supported)                                                                                                                                                                                                                      | 16MB                    |
+| video       | video/mp4, video/3gpp<br> *only H.264 video codec and AAC audio codec is supported.<br> *support videos with a single audio stream or no audio stream.                                                                                                                                                                          | 16MB                    |
+| document    | text/plain, application/pdf, application/vnd.ms-powerpoint, application/msword, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet | 100MB                   |
+| sticker     | image/webp                                                                                                                                                                                                                                                                                                                      | 100KB                   |

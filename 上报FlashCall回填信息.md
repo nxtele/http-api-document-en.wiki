@@ -1,22 +1,29 @@
-**简要描述：**
-- 上报 flash call 回填信息
-- 强烈建议向牛信云，上报您的客户已经输入验证码、验证成功的事件。这可以提升我们的服务质量，帮助我们更好的监控服务异常。
+# Flash Call Verification Result Reporting API
 
-**请求URL：**
+## Overview
+
+- Report whether the Flash Call verification code was entered.
+- We strongly recommend reporting when your customer has entered the verification code and passed verification. This improves service quality and helps us monitor service issues.
+
+## Request URL
+
 - `http://api2.nxcloud.com/opt/call/convertion`
 
-**请求方式：**
+## Request Method
+
 - GET
+
 ```
 GET http://api2.nxcloud.com/otp/call/convertion?requestId=xxxxx&action=1
 ```
-**请求参数：**
 
-  |参数名|类型|说明|
-  |:-----  |:-----|-----|
-  |requestId |string   |发送flash call验证请求接口返回的 requestId |
-  |action |int   |0 未回填； 1 已回填 |
+## Request Parameters
 
-**返回参数说明**  
+| Parameter | Type   | Description                                                          |
+| :-------- | :----- | :------------------------------------------------------------------- |
+| requestId | string | The `requestId` returned by the Flash Call verification request API. |
+| action    | int    | `0`: code not entered; `1`: code entered.                            |
 
-`ok`，类型为 string
+## Response
+
+`ok`, a string.

@@ -1,19 +1,19 @@
-Bulk Adding and Removing Agents in an Agent Group
+# List Agents In Queue
 
--   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agentGroup/updateMembers`
--   Method：`POST`
--   Content-Type：`application/json`
--   Required：`yes`
+- URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agentGroup/updateMembers`
+- Method：`POST`
+- Content-Type：`application/json`
+- Required：`yes`
 
 ## 🌐 Service Access Points
 
 NXLink has deployed multiple service regions globally. Please select the corresponding service access point based on your business location. Different regions use different website domains and API gateway domains.
 
-| Code | Region | NXLink Website | API Gateway |
-| :--- | :--- | :--- | :--- |
-| APAC | Hong Kong | `https://app.nxlink.ai` | `https://api-hk.nxlink.ai` |
-| AMER | Americas | `https://chl-nxlink.nxcloud.com` |  `https://chl-api.nxlink.ai` |
-| APAC(IDN) | Indonesia | `https://idn.nxlink.ai` | `https://api-idn.nxlink.ai` |
+| Code      | Region    | NXLink Website                   | API Gateway                 |
+| :-------- | :-------- | :------------------------------- | :-------------------------- |
+| APAC      | Hong Kong | `https://app.nxlink.ai`          | `https://api-hk.nxlink.ai`  |
+| AMER      | Americas  | `https://chl-nxlink.nxcloud.com` | `https://chl-api.nxlink.ai` |
+| APAC(IDN) | Indonesia | `https://idn.nxlink.ai`          | `https://api-idn.nxlink.ai` |
 
 ## Authentication Mechanism
 
@@ -23,13 +23,13 @@ For authentication rules, please refer to: [API Interface Call Agreement](https:
 
 ### header Parameters：
 
-| Parameter Name | **Type** | **Required** | **Example Value**                | **Description**                                              |
-| -------------- | -------- | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey      | String   | Y            | fme2na3kdi3ki                    | User identity identifier                                     |
+| Parameter Name | **Type** | **Required** | **Example Value**                | **Description**                                                                                                                  |
+| -------------- | -------- | ------------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey      | String   | Y            | fme2na3kdi3ki                    | User identity identifier                                                                                                         |
 | ts             | String   | Y            | 1655710885431                    | Timestamp of the current request (in milliseconds). The NX server allows a maximum time error of 60 seconds for client requests. |
-| bizType        | String   | Y            | 8                                | Business type, fixed value “8”                               |
-| action         | String   | Y            | cc                               | Business operation, fixed value “cc”                         |
-| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+| bizType        | String   | Y            | 8                                | Business type, fixed value “8”                                                                                                   |
+| action         | String   | Y            | cc                               | Business operation, fixed value “cc”                                                                                             |
+| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)              |
 
 ### body ：
 
@@ -45,9 +45,9 @@ body（application/json）：
 
 ```json
 {
-    "tenantId": 144,
-  	"queueNo": "NXQueue0001",
-  	"members": ["NXAgent0001","NXAgent002","NXAgent003"]
+  "tenantId": 144,
+  "queueNo": "NXQueue0001",
+  "members": ["NXAgent0001", "NXAgent002", "NXAgent003"]
 }
 ```
 
@@ -65,10 +65,10 @@ body（application/json）：
 
 ```json
 {
-    "reqId": "a23738fb613d889026fa2c8f4e4378f1",
-    "code": 0,
-    "msg": "Success",
-    "data": null
+  "reqId": "a23738fb613d889026fa2c8f4e4378f1",
+  "code": 0,
+  "msg": "Success",
+  "data": null
 }
 ```
 

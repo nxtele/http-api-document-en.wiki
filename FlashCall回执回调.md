@@ -1,4 +1,6 @@
-**简要描述：**
-- 回调会以POST接口方式提供。需要客户先行开发接收回调数据的 HTTP 接口，配置到牛信云的 Flash Call 应用上。当呼叫完成后，会自动对该地址上报此次呼叫的信息。
+# Flash Call Receipt Callback API
 
-- 我们暂时尚未开放回调，可以在牛信云查看请求记录。
+## Overview
+
+- The callback uses an HTTP POST request. First, develop an HTTP endpoint that receives callback data and configure it in your NXCLOUD Flash Call application. When a call ends, the call details will be reported to that endpoint.
+- Callbacks are not available yet. You can view request records in NXCLOUD.

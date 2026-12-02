@@ -1,3 +1,5 @@
+# Callbot API Authorization
+
 This authentication document is for the new v3 API suffix
 
 uuid can be found in the backend -> Developer section
@@ -26,8 +28,8 @@ import json
 
 url = 'https://devnxbot.nxcloud.com/callcentre/v2/callinfo'
 
-secretkey = "u7Mf3zUNOkg4lMV9a0E6cHSgIkK22GSr"
-uid = "Vh71ym3yQwWSYZFpqkFwTskGXUbSxDtR"
+secretkey = "xxx"
+uid = "xxx"
 requestId = str(uuid.uuid4().hex)
 ts = str((round(time.time())))
 

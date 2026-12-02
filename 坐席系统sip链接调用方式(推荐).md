@@ -1,29 +1,26 @@
+# NXPhone SIP Call
 
-**简要描述：** 
- 通过为系统的电话号码创建链接的方式唤醒NXPHONE自动拨打电话。
+**Brief Description:**
 
-**调用方式：** 
+Wake up NXPHONE to make automatic phone calls by creating links for customer's own system phone numbers.
 
-`  <a href="sip:phone,orderid">phone number</a> `
+**Invocation Method:**
 
-**调用示例**
+`<a href="sip:phone,orderid">phone number</a>`
 
-``` 
-  <a href="sip:8888888,xxx123">8888888</a>
+**Invocation Example:**
+
+```
+<a href="sip:8888888,xxx123">8888888</a>
 ```
 
-**参数：** 
+**Parameters:**
 
-|参数|参数名|必选|类型|说明|
-|:----    |:----    |:---|:----- |-----   |
-|phone|被叫号码 |是  |string |系统要拨打的真实号码   |
-|orderid|订单ID |是  |string | 系统分配的订单ID，每次调用需要保证唯一，长度大于4位，小于32位，只能数字和字母   |
-|phone number|电话号码     |否  |string | 创建连接的锚点    |
+| Parameter    | Parameter Name | Required | Type   | Description                                                                                                                    |
+| :----------- | :------------- | :------- | :----- | :----------------------------------------------------------------------------------------------------------------------------- |
+| phone        | Called number  | Yes      | string | Real phone number to be dialed by the system                                                                                   |
+| orderid      | Order ID       | Yes      | string | Unique order ID assigned by the system. Length should be greater than 4 and less than 32, a combination of numbers and letters |
+| phone number | Phone number   | No       | string | Anchor point for creating the link                                                                                             |
 
-
- **备注**   
-  开发人员通过创建链接后，使用人员直接点击链接调用NXPHONE自动拨打电话。可以通过CDR回调接口，或者CDR查询接口来根据orderid进行通话记录的关联
-  
-- 更多返回错误代码请看首页的错误代码描述
-
-
+**Note:**
+Developers create links in their own systems, and users can directly click the link to invoke NXPHONE for automatic phone calls. The order ID can be used for call record association through CDR callback interface or CDR query interface.

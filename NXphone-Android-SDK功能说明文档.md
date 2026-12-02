@@ -1,20 +1,28 @@
-**前言**  
-本文为您介绍了NXphone Android SDK的功能说明以及参数和返回值描述。  
+# NXPhone Android SDK
 
-**SDK使用**  
-NXphone-SDK的项目已开源至Sonatype中央仓库，您可在配置文件中添加jar包依赖如下所示。  
-Username和Password是您调用NXphone-SDK的账密，可以在牛信云平台生成和管理；  
+**Introduction**  
+This document provides an overview of the NXphone Android SDK, including its functionality, parameters, and return value descriptions.
 
-引入工程配置  
-- 主工程gradle 配置  
+**SDK Usage**  
+The NXphone-SDK project has been open-sourced to the Sonatype Central Repository. You can add the JAR package dependency to your configuration file as shown below.  
+The Username and Password are the credentials used to call the NXphone-SDK, which can be generated and managed on the NXCloud platform.
+
+Project Configuration
+
+- Main project Gradle configuration
+
 ```
 maven { url 'https://repo1.maven.org/maven2/' }
 ```
-- app工程gradle配置  
+
+- App project Gradle configuration
+
 ```
 implementation 'com.nxcloud.nxphone:sips:0.0.21'
 ```
-- Module模块enable dataBinding
+
+- Enable dataBinding in the module
+
 ```
 android {
     ...
@@ -25,104 +33,103 @@ android {
 }
 ```
 
-**软功能使用(NxcallSdkUtil)**   
- 
-1）获取NxcallUtil实例。`NxcallSdkUtil.getInstance(Context context)   ` <br/>
+**Soft Function Usage (NxcallSdkUtil)**
 
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|context    |是  |Context |   界面activity的引用。<br/>**注意不要误用到 application context，要使用当前 activity 的context!!!**   |  
-<br>
+1. Get an instance of NxcallUtil. `NxcallSdkUtil.getInstance(Context context)`
 
+| Parameter | Required | Type    | Description                                                                                                                                       |
+| :-------- | :------- | :------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| context   | Yes      | Context | Reference to the activity context. <br/>**Note: Do not mistakenly use the application context; use the context of the current activity instead!** |
 
-2）设置nxcall电话监听（非必须）。`NxcallSdkUtil.setNxcallListener(NxcallListener nxcallListener)   ` <br/>
+2. Set the Nxcall phone listener (optional). `NxcallSdkUtil.setNxcallListener(NxcallListener nxcallListener)`
 
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|nxcallListener    |是  |NxcallListener |   无   |  
-<br>
+| Parameter      | Required | Type           | Description |
+| :------------- | :------- | :------------- | ----------- |
+| nxcallListener | Yes      | NxcallListener | None        |
 
-3）初始化（必须初始化，只能初始化一次）。`NxcallSdkUtil.init(Activity activity, View view, Chronometer mChronometer) ` <br/>
+3. Initialize (must be initialized only once). `NxcallSdkUtil.init(Activity activity, View view, Chronometer mChronometer)`
 
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|activity   |是  |Activity  |   无   |
-|view |否  |View |   悬浮窗口view，可null   |
-|mChronometer |否  |Chronometer|   悬浮窗口时间显示控件，可null   |  
-<br>
+| Parameter    | Required | Type        | Description                                                         |
+| :----------- | :------- | :---------- | ------------------------------------------------------------------- |
+| activity     | Yes      | Activity    | None                                                                |
+| view         | No       | View        | Floating window view, can be null                                   |
+| mChronometer | No       | Chronometer | Chronometer for displaying time in the floating window, can be null |
 
-4）登录账户。`boolean nxLogin(String username, String password) ` <br/>
-普通登录，速度快，但是选择的牛信话机接入点不一定是最优的，如果有通话问题，需要我们 noc 介入去调节通话质量
+4. Log in to the account. `boolean nxLogin(String username, String password)`
 
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|username |是  |String  |   账户  |
-|password |是  |String |   密码   |  
-<br>
+Regular login, which is faster, but the selected NXPhone access point may not be the optimal one. If there are call issues, our network operations center (NOC) needs to intervene to adjust the call quality.
 
-5）测速登录。`boolean nxPreLogin(String username, String password) ` <br/>
-**> 注意，登录、测速登录，只需要选择一种方式即可，不要两种登录一起使用！** <br/>
-牛信全球有很多接入点，测速登录，会花数十秒去自动侦测到每个接入点的网络连接质量，登录上后，是最优通话质量。注意此登录比较耗时。 
+| Parameter | Required | Type   | Description |
+| :-------- | :------- | :----- | ----------- |
+| username  | Yes      | String | Account     |
+| password  | Yes      | String | Password    |
 
+5. Speed test login. `boolean nxPreLogin(String username, String password)`
 
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|username |是  |String  |   账户  |
-|password |是  |String |   密码   |  
-<br>
+**> Note: Choose either regular login or speed test login, do not use both together!**  
+NXPhone has multiple access points worldwide. Speed test login takes several seconds to automatically detect the network connection quality of each access point. After logging in, the call quality will be optimized. Note that this login method takes more time.
 
-6）拨打号码。`int nxcall(String number, String orderid) ` <br/> 
+| Parameter | Required | Type   | Description |
+| :-------- | :------- | :----- | ----------- |
+| username  | Yes      | String | Account     |
+| password  | Yes      | String | Password    |
 
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|number |是  |String  |   拨打号码，如果为空，自动跳转输入号码界面；如果不为空直接拨号  |
-|orderid |否  |String |   订单ID，客户自定义，用以识别队列；若为空则会自动生成   |  
-<br/>
+6. Dial a number. `int nxcall(String number, String orderid)`
 
-返回值 `NxcallStateCode` 拨号状态对应返回值  
+| Parameter | Required | Type   | Description                                                                                                                            |
+| :-------- | :------- | :----- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| number    | Yes      | String | Number to dial. If empty, it will automatically navigate to the number input interface; if not empty, it will directly dial the number |
+| orderid   | No       | String | Order ID, custom-defined by the customer to identify the queue. If empty, it will be automatically generated                           |
 
-|返回值|说明|
-|:----- |-----|
-|1 |成功  |
-|-1000 |未登录 |
-|-1001 |SIP未连接  |
-|-1002 |正在通话中  |
-|-1003 |拨号码异常   |  
-<br>
+Return value `NxcallStateCode` corresponds to the dialing status.
 
-<br>
+| Return Value | Description             |
+| :----------- | ----------------------- |
+| 1            | Success                 |
+| -1000        | Not logged in           |
+| -1001        | SIP not connected       |
+| -1002        | Call in progress        |
+| -1003        | Abnormal dialing number |
 
-7）销毁。`void onDestroy()` <br/>  
-|参数名|必选|类型|说明|
-|:----     |:---|:----- |-----              |
-|无 |  |  |     |  
-<br>  
+7. Destroy. `void onDestroy()`
 
-- 具体代码步骤示例  
+| Parameter | Required | Type | Description |
+| :-------- | :------- | :--- | ----------- |
+| None      |          |      |             |
 
-　　1）初始化  
+- Example code steps
+
+1. Initialization
+
 ```
 NxcallSdkUtil.getInstance(getApplicationContext())
-            .setNxcallListener(this) 
+            .setNxcallListener(this)
 .init(this, null, null);
-```  
-　　2）登录
+```
+
+2. Login
+
 ```
 NxcallSdkUtil.getInstance(getApplicationContext())
             .nxLogin("username", "password");
-```  
-　　3）拨打号码
+```
+
+3. Dial a number
+
 ```
 NxcallSdkUtil.getInstance(getApplicationContext())
             .nxcall("number", "orderid");
-```  
-　　4）销毁  
+```
+
+4. Destroy
+
 ```
 NxcallSdkUtil.getInstance(getApplicationContext())
             .onDestroy();
 ```
 
-**问题排查**
-1. 是否正确使用了 NxcallSdkUtil.getInstance(mContext).nxLogin()
-2. 是否项目里有多个 nxcall sdk 版本依赖
-3. 全局搜索下 nxPreLogin   nxLogin ，看是否有多个
+**Troubleshooting**
+
+1. Ensure that you are using NxcallSdkUtil.getInstance(mContext).nxLogin() correctly.
+2. Check if there are multiple versions of the nxcall SDK dependencies in your project.
+3. Perform a global search for nxPreLogin and nxLogin to see if there are multiple occurrences.

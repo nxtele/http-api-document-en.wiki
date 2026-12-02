@@ -1,81 +1,90 @@
-# Mark InComming Messages as Read
-Mark InComming messages of a WhatsApp merchant number as read using the API.
+# Mark inbound messages as read
+
+Mark inbound messages of WhatsApp merchant number as read via API
+
 - URL: `https://api2.nxcloud.com/api/wa/markMessageAsRead`
 - Method: `POST`
 - Content-Type: `application/json`
-- Requires authentication: Yes
+- Authentication required: `Yes`
 
-## Authentication Mechanism
-Please refer to the authentication rules at [API Interface Calling Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics).
+## Authentication mechanism
 
-## Request Parameters
-### Header parameters:
+For authentication rules, please refer to the address: [API interface calling convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
-| Parameter Name | Type   | Required | Example            | Description                                                 |
-| -------------- | ------ | -------- | ------------------ | ----------------------------------------------------------- |
-| accessKey      | String | Yes      | fme2na3kdi3ki      | User identity identifier                                   |
-| ts             | String | Yes      | 1655710885431      | The timestamp (in milliseconds) of the current request. The server allows a maximum time difference of 60 seconds between the client and the server. |
-| bizType        | String | Yes      | 2                  | WhatsApp business type, fixed value "2"                     |
-| action         | String | Yes      | read               | WhatsApp business operation, fixed value "read"             |
-| sign           | String | Yes      | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+## Request parameters
 
-### Body parameters:
+### header parameters:
 
-Parameter Name  | Type   | Required | Example          | Description                                              |
----------------- | ------ | -------- | ---------------- | -------------------------------------------------------- |
-business_phone   | String | Yes      | 86158xxxx1795   | Merchant phone number with country code. e.g., 86158xxxx1795 |
-messaging_product| String | Yes      | whatsapp         | Channel used for sending messages. When sending WhatsApp messages, the value must be "whatsapp". |
-message_id       | String | Yes      | gBGHhhdgYFCBnwIJRtOSxJNsbq7p | Inbound message ID |
-status           | String | Yes      | read             | Fixed value "read"                                       |
+| **Parameter name** | **Type** | **Required** | **Example value**                | **Description**                                                                                                                             |
+| ------------------ | -------- | ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey          | String   | Yes          | fme2na3kdi3ki                    | User ID                                                                                                                                     |
+| ts                 | String   | Yes          | 1655710885431                    | The timestamp of the current request (in milliseconds). The maximum time error allowed by the Niuxin server for user requests is 60 seconds |
+| bizType            | String   | Yes          | 2                                | WhatsApp business type, fixed value "2"                                                                                                     |
+| action             | String   | Yes          | read                             | WhatsApp business operation, taking the fixed value "read"                                                                                  |
+| sign               | String   | Yes          | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)                   |
 
-## Request Example
-Body (application/json) parameters:
+### body parameters:
+
+| Parameter name    | Type   | Required | Sample value                 | Description                                                                                               |
+| ----------------- | ------ | -------- | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| business_phone    | String | Yes      | 86158xxxx1795                | Merchant mobile phone number, country code is required. Such as 86158xxxx1795                             |
+| messaging_product | String | Yes      | whatsapp                     | The channel for sending messages. When applied to sending WhatsApp messages, the value must be "whatsapp" |
+| message_id        | String | Yes      | gBGHhhdgYFCBnwIJRtOSxJNsbq7p | Inbound message ID                                                                                        |
+| status            | String | Yes      | read                         | The fixed value is read                                                                                   |
+
+## Request example
+
+body(application/json) parameters:
+
 ```json
 {
-    "business_phone": "185xxxx8399",
-    "messaging_product": "whatsapp",
-    "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
-    "status": "read"
+  "business_phone": "185xxxx8399",
+  "messaging_product": "whatsapp",
+  "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
+  "status": "read"
 }
 ```
 
-## Response Parameters
+## Response parameters
 
-Parameter Name | Type    | Description
--------------- | ------- | -----------
-code           | Integer | Result code
-data           | JsonObject | Request result
-message        | String  | Description of the request result
+| Parameter name | Type       | Description                |
+| -------------- | ---------- | -------------------------- |
+| code           | Integer    | result encoding            |
+| data           | JsonObject | request result             |
+| message        | String     | request result description |
 
-- data object parameters: null
+- data object parameter: null
 
-## Response Example
-### Successful Example
+## Response example
+
+### Success Example
+
 ```json
 {
-    "code": 0,
-    "data": null,
-    "message": "Request succeeded"
+  "code": 0,
+  "data": null,
+  "message": "Request successful"
 }
 ```
 
-### Failed Example
+### Failure example
+
 ```json
 {
-    "code": -1,
-    "message": "Request failed",
-    "data": null
+  "code": -1,
+  "message": "Request failed",
+  "data": null
 }
 ```
 
-## Explanation of Response Codes
+## Response code description
 
-code | message | Solution
----- | ------- | --------
-0    | Request succeeded | 
--1   | Request failed | Contact technical personnel to troubleshoot the issue
-1000~100X | Authentication issues | Refer to the API authentication section for details
-9000 | Parameter exception | Missing parameters, please check the required parameters
-9001 | System business error | Contact technical personnel to troubleshoot the issue
-9002 | Merchant phone number error | Confirm if the merchant number belongs to a WhatsApp number
-9006 | The WhatsApp number is not bound to any application | Contact the business personnel to handle the application and phone number binding
+| code      | message                                              | solution                                                                                                  |
+| --------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 0         | Request successful                                   |
+| -1        | Request failed                                       | Please contact technical personnel to troubleshoot the problem                                            |
+| 1000~100X | Authentication problem                               | See the API authentication section for details                                                            |
+| 9000      | Parameter exception                                  | Parameter missing, please check required parameters                                                       |
+| 9001      | System business error                                | Please contact technical personnel to troubleshoot the problem                                            |
+| 9002      | Wrong merchant mobile number                         | Please confirm whether the merchant number belongs to whatsapp number                                     |
+| 9006      | This WhatsApp number is not bound to the application | Please contact the sales staff to handle the binding operation of the application and mobile phone number |

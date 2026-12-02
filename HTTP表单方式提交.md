@@ -1,20 +1,26 @@
-大部分 [NXcloud](https://www.nxcloud.com) 的接口都是以这种方式提交的。
+# HTTP Form Request Example
 
-* 需要设置 HTTP METHOD 为 `POST`
-``` 
+Most [NXcloud](https://www.nxcloud.com) APIs accept requests in this format.
+
+- Set the HTTP method to `POST`:
+
+```
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     connection.setRequestMethod("POST");
 ```
 
-* 需要添加 `Content-Type: application/x-www-form-urlencoded`
+- Add `Content-Type: application/x-www-form-urlencoded`:
+
 ```
     connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
 ```
-* 请注意对提交的字段做正确的 urlencode
+
+- URL-encode the submitted fields correctly:
+
 ```
-    String body = "phone=8411111111&content=" + URLEncoder.encode("您的 短信内容 ，您的 短链内容", "UTF-8") + "&.....";
+    String body = "phone=8411111111&content=" + URLEncoder.encode("Your SMS content, your short-link content", "UTF-8") + "&.....";
 ```
 
-一个使用 postman 提交的示例截图
+Example of a request submitted using Postman:
 
-![使用postman截图](https://raw.githubusercontent.com/nxtele/http-api-document/main/600e301a94912.png)
+![Postman request example](/images/http-form.png)

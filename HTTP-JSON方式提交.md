@@ -1,12 +1,16 @@
-一部分 [NXcloud](https://www.nxcloud.com) 的接口是以这种方式提交的。
+# HTTP JSON Request Example
 
-* 需要设置 HTTP METHOD 为 `POST`
-``` 
+Some [NXcloud](https://www.nxcloud.com) APIs accept requests in this format.
+
+- Set the HTTP method to `POST`:
+
+```
     HttpURLConnection connection = (HttpURLConnection) url.openConnection();
     connection.setRequestMethod("POST");
 ```
 
-* 需要添加 `Content-Type: application/json`
+- Add the `Content-Type: application/json` header:
+
 ```
     connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
 ```

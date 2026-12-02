@@ -1,87 +1,97 @@
-# Integrator Create Customer Application
-Initiate the service to create a customer application through the API (for integrators only)
+#Create client application
+
+Initiate customer application creation service through API (for integrators only)
+
 - URL: `https://api2.nxcloud.com/api/wa/integrator/embedded/register/createApp`
 - Method: `POST`
 - Content-Type: `application/json`
-- Requires authentication: Yes
+- Authentication required: `Yes`
 
-## Authentication Mechanism
-Refer to the following address for authentication rules: [API Interface Call Convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
+## Authentication mechanism
 
-## Request Parameters
-### Header parameters:
+For authentication rules, please refer to the address: [API interface calling convention](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
-| Parameter Name | Type | Required | Example Value | Description |
-| -------------- | ---- | -------- | ------------- | ----------- |
-| accessKey | String | Yes | fme2na3kdi3ki | User identity identifier |
-| ts | String | Yes | 1655710885431 | Current timestamp of the request in milliseconds. The maximum allowable time difference between the server and the user is 60 seconds. |
-| bizType | String | Yes | 2 | WhatsApp business type, fixed value "2" |
-| action | String | Yes | createApp | WhatsApp business operation, fixed value "createApp" |
-| sign | String | Yes | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics) |
+## Request parameters
 
-### Body parameters:
+### header parameters:
 
-| Parameter Name | Type | Required | Example Value | Description |
-| -------------- | ---- | -------- | ------------- | ----------- |
-| app_name | String | Yes | Whatsapp | Application name |
-| webhook | String | Yes | https://***/api/webhook/whatsApp | Webhook address |
+| **Parameter name** | **Type** | **Required** | **Example value**                | **Description**                                                                                                                             |
+| ------------------ | -------- | ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey          | String   | Yes          | fme2na3kdi3ki                    | User ID                                                                                                                                     |
+| ts                 | String   | Yes          | 1655710885431                    | The timestamp of the current request (in milliseconds). The maximum time error allowed by the Niuxin server for user requests is 60 seconds |
+| bizType            | String   | Yes          | 2                                | WhatsApp business type, fixed value "2"                                                                                                     |
+| action             | String   | Yes          | createApp                        | WhatsApp business operation, taking the fixed value "createApp"                                                                             |
+| sign               | String   | Yes          | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, [signature algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)                   |
 
-## Request Example
-Body (application/json) parameters:
+### body parameters:
+
+| Parameter name | Type   | Required | Sample value                        | Description                             |
+| -------------- | ------ | -------- | ----------------------------------- | --------------------------------------- |
+| app_name       | String | Yes      | Whatsapp                            | App name                                |
+| webhook        | String | Yes      | https://\*\*\*/api/webhook/whatsApp | webhook address                         |
+| dr_sign_algo   | String | No       | sha256                              | Receipt signing algorithm (md5, sha256) |
+
+## Request example
+
+body(application/json) parameters:
+
 ```json
 {
-    "app_name": "Whatsapp",
-    "webhook ": "https://***/api/webhook/whatsApp"
+  "app_name": "Whatsapp",
+  "webhook": "https://***/api/webhook/whatsApp"
 }
 ```
 
-## Response Parameters
+## Response parameters
 
-| Parameter Name | Type | Description |
-| -------------- | ---- | ----------- |
-| code | Integer | Result code |
-| data | JsonObject | Request result |
-| message | String | Description of the request result |
+| Parameter name | Type       | Description                |
+| -------------- | ---------- | -------------------------- |
+| code           | Integer    | result encoding            |
+| data           | JsonObject | request result             |
+| message        | String     | request result description |
 
 - data object parameters:
 
-| Parameter Name | Type | Description |
-| -------------- | ---- | ----------- |
-| app_id | Integer | App ID |
-| app_name | String | Application name |
-| app_key | String | App key |
+| Parameter name | Type    | Description |
+| -------------- | ------- | ----------- |
+| app_id         | Integer | appid       |
+| app_name       | String  | App name    |
+| appkey         | String  | appkey      |
 
-## Response Example
-### Successful Example
+## Response example
+
+### Success Example
+
 ```json
 {
-    "code": 0,
-    "data": {
-        "app_id": 1000,
-        "app_name": "Whatsapp",
-        "app_key": "KI92cew9"
-    },
-    "message": "Request successful"
+  "code": 0,
+  "data": {
+    "app_id": 1000,
+    "app_name": "Whatsapp",
+    "app_key": "KI92cew9"
+  },
+  "message": "Request successful"
 }
 ```
 
-### Failed Example
+### Failure example
+
 ```json
 {
-    "code": -1,
-    "message": "Request failed",
-    "data": null
+  "code": -1,
+  "message": "Request failed",
+  "data": null
 }
 ```
 
-## Response Code Explanation
+## Response code description
 
-| code | message | Solution |
-| ---- | ------- | -------- |
-| 0 | Request successful | |
-| -1 | Request failed | Please contact technical support to troubleshoot the issue. |
-| 1000~100X | Authentication issue | Refer to the API authentication section for details. |
-| 9000 | Parameter exception | Missing parameters, please check the required parameters. |
-| 9001 | System business error | Please contact technical support to troubleshoot the issue. |
-| 9007 | Non-integrator request | Please confirm if it is an integrator request. |
-| 9009 | Maximum of 1000 customer applications reached | Maximum of 1000 customer applications can be created. |
+| code      | message                                                     | solution                                                       |
+| --------- | ----------------------------------------------------------- | -------------------------------------------------------------- |
+| 0         | Request successful                                          |
+| -1        | Request failed                                              | Please contact technical personnel to troubleshoot the problem |
+| 1000~100X | Authentication problem                                      | See the API authentication section for details                 |
+| 9000      | Parameter exception                                         | Parameter missing, please check required parameters            |
+| 9001      | System business error                                       | Please contact technical personnel to troubleshoot the problem |
+| 9007      | Non-integrator request                                      | Please confirm if it is an integrator                          |
+| 9009      | Only a maximum of 1000 customer applications can be created | A maximum of 1000 customer applications can be created         |

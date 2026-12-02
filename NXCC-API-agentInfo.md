@@ -1,39 +1,35 @@
+# List Agent Information
 
-
-Query seat list
-
--   URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agent/page`
--   Method：`POST`
--   Content-Type：`application/json`
--   Required：`yes`
+- URL：`https://api-hk.nxlink.ai/saas/cc/openapi/agent/page`
+- Method：`POST`
+- Content-Type：`application/json`
+- Required：`yes`
 
 ## 🌐 Service Access Points
 
 NXLink has deployed multiple service regions globally. Please select the corresponding service access point based on your business location. Different regions use different website domains and API gateway domains.
 
-| Code | Region | NXLink Website | API Gateway |
-| :--- | :--- | :--- | :--- |
-| APAC | Hong Kong | `https://app.nxlink.ai` | `https://api-hk.nxlink.ai` |
-| AMER | Americas | `https://chl-nxlink.nxcloud.com` |  `https://chl-api.nxlink.ai` |
-| APAC(IDN) | Indonesia | `https://idn.nxlink.ai` | `https://api-idn.nxlink.ai` |
+| Code      | Region    | NXLink Website                   | API Gateway                 |
+| :-------- | :-------- | :------------------------------- | :-------------------------- |
+| APAC      | Hong Kong | `https://app.nxlink.ai`          | `https://api-hk.nxlink.ai`  |
+| AMER      | Americas  | `https://chl-nxlink.nxcloud.com` | `https://chl-api.nxlink.ai` |
+| APAC(IDN) | Indonesia | `https://idn.nxlink.ai`          | `https://api-idn.nxlink.ai` |
 
 ## Authentication Mechanism
 
 For authentication rules, please refer to: [API Interface Call Agreement](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)
 
-
-
 ## Request Parameters
 
 ### header：
 
-| Parameter Name | **Type** | **Required** | **Example Value**                | **Description**                                              |
-| -------------- | -------- | ------------ | -------------------------------- | ------------------------------------------------------------ |
-| accessKey      | String   | Y            | fme2na3kdi3ki                    | User identity identifier                                     |
+| Parameter Name | **Type** | **Required** | **Example Value**                | **Description**                                                                                                                  |
+| -------------- | -------- | ------------ | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| accessKey      | String   | Y            | fme2na3kdi3ki                    | User identity identifier                                                                                                         |
 | ts             | String   | Y            | 1655710885431                    | Timestamp of the current request (in milliseconds). The NX server allows a maximum time error of 60 seconds for client requests. |
-| bizType        | String   | Y            | 8                                | Business type, fixed value “8”                               |
-| action         | String   | Y            | cc                               | Business operation, fixed value “cc”                         |
-| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)  |
+| bizType        | String   | Y            | 8                                | Business type, fixed value “8”                                                                                                   |
+| action         | String   | Y            | cc                               | Business operation, fixed value “cc”                                                                                             |
+| sign           | String   | Y            | 6e9506557d1f289501d333ee2c365826 | API parameter signature, [Signature Algorithm](https://github.com/nxtele/http-api-document-en/wiki/API-auth-basics)              |
 
 ### body ：
 
@@ -66,8 +62,6 @@ body（application/json）：
 | msg            | String  | Request description |
 | total          | Integer | Total               |
 
-
-
 ### Successful Request
 
 - data parameters:
@@ -92,40 +86,40 @@ body（application/json）：
 
 ```json
 {
-    "reqId": "a23738fb613d889026fa2c8f4e4378f1",
-    "code": 0,
-    "msg": "Success",
-    "data": [
-        {
-        	"allowCountry": ["US, SG"],
-            "endPointName": "HONGKONG",
-        	"enableStatusLog": false,
-        	"gmtCreate": "2019-08-24 14:15:22",
-        	"gmtModified": "2019-08-24 14:15:22",
-        	"queueName": ["groupName"],
-        	"nickName": "string",
-        	"recording": false,
-       	 	"recordingStorageDays": 0,
-        	"sipNumber": "NX00001",
-        	"status": 0,
-        	"userName": "Email@nxcloud.com"
-        },
-        {
-            "allowCountry": ["US, SG"],
-            "endPointName": "HONGKONG",
-        	"enableStatusLog": false,
-        	"gmtCreate": "2019-08-24 14:15:22",
-        	"gmtModified": "2019-08-24 14:15:22",
-        	"queueName": ["groupName1", "groupName2"],
-        	"nickName": "string",
-        	"recording": false,
-       	 	"recordingStorageDays": 0,
-        	"sipNumber": "NX00002",
-        	"status": 0,
-        	"userName": "Email@nxcloud.com"
-        }
-    ],
-    "total": 2
+  "reqId": "a23738fb613d889026fa2c8f4e4378f1",
+  "code": 0,
+  "msg": "Success",
+  "data": [
+    {
+      "allowCountry": ["US, SG"],
+      "endPointName": "HONGKONG",
+      "enableStatusLog": false,
+      "gmtCreate": "2019-08-24 14:15:22",
+      "gmtModified": "2019-08-24 14:15:22",
+      "queueName": ["groupName"],
+      "nickName": "string",
+      "recording": false,
+      "recordingStorageDays": 0,
+      "sipNumber": "NX00001",
+      "status": 0,
+      "userName": "Email@nxcloud.com"
+    },
+    {
+      "allowCountry": ["US, SG"],
+      "endPointName": "HONGKONG",
+      "enableStatusLog": false,
+      "gmtCreate": "2019-08-24 14:15:22",
+      "gmtModified": "2019-08-24 14:15:22",
+      "queueName": ["groupName1", "groupName2"],
+      "nickName": "string",
+      "recording": false,
+      "recordingStorageDays": 0,
+      "sipNumber": "NX00002",
+      "status": 0,
+      "userName": "Email@nxcloud.com"
+    }
+  ],
+  "total": 2
 }
 ```
 
@@ -137,7 +131,7 @@ body（application/json）：
   "code": 1001,
   "msg": "Authorization Failed",
   "data": {},
-  "total": 0   
+  "total": 0
 }
 ```
 
