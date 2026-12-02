@@ -101,36 +101,88 @@ Unless stated otherwise, these APIs accept HTTP form submissions. The available 
 
 ## WhatsApp Messages
 
-| Title                                                                                                               | Description                                                                       |
-| :------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| [Sending the message](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)                          | Initiate WhatsApp number messaging service via API                                |
-| [Mark inbound messages as read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead) | Mark inbound messages from WhatsApp Business numbers as read via API              |
-| [Upload Media File ](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)                  | Upload local media files to WhatsApp via API                                      |
-| [Get Media Files](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)                        | Get information about files uploaded to WhatsApp via API                          |
-| [Delete Media File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)                   | Delete information about files uploaded to WhatsApp via the API                   |
-| [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-Webhook)                                 | Send WhatsApp business-related push notifications to the provided webhook address |
+| Documentation                                                                                                                                                                 |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Query callback records (callback)](https://github.com/nxtele/http-api-document-en/wiki/whats-app--callback)                                                                  |
+| [Delete media files](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteMedia)                                                                            |
+| [Get media files](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getMedia)                                                                                  |
+| [Mark inbound messages as read](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-markMessageAsRead)                                                           |
+| [message_submit Webhook Integration Guide](https://github.com/nxtele/http-api-document-en/wiki/whats-app--message_submit-webhook)                                             |
+| [Payments API - Brazil](https://github.com/nxtele/http-api-document-en/wiki/whats-app--Send-order-payments-API)                                                               |
+| [sip-region](https://github.com/nxtele/http-api-document-en/wiki/whats-app--sip-region)                                                                                       |
+| [Access the "typing" prompt (Typing Indicator)](https://github.com/nxtele/http-api-document-en/wiki/whats-app--Typing-Indicator)                                              |
+| [Upload media files](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadMedia)                                                                            |
+| [Disable calling capability](https://github.com/nxtele/http-api-document-en/wiki/whats-app--wa-calling-disable)                                                               |
+| [Enable calling capability](https://github.com/nxtele/http-api-document-en/wiki/whats-app--wa-calling-enable)                                                                 |
+| [Query calling capabilities](https://github.com/nxtele/http-api-document-en/wiki/whats-app--wa-calling-get)                                                                   |
+| [Obtain user call permissions](https://github.com/nxtele/http-api-document-en/wiki/whats-app--wa-calling-permission)                                                          |
+| [Query the transaction records of calling](https://github.com/nxtele/http-api-document-en/wiki/whats-app--wa-calling-query)                                                   |
+| [webhook](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-Webhook)                                                                                           |
+| [WhatsApp message sending interface](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-mt)                                                                     |
+| [whatsapp signature verification instructions (including complete code and testing)](https://github.com/nxtele/http-api-document-en/wiki/whats-app--whatsapp-callback-verify) |
+| [Query cdr records](https://github.com/nxtele/http-api-document-en/wiki/whats-app--WhatsApp-Cdr-query)                                                                        |
 
 ## WhatsApp Management
 
-| Title                                                                                                              | Description                                                                                |
-| :----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [Check Number Information](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getPhone)              | Query WhatsApp number information via API                                                  |
-| [Search Message Templates](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getTemplate)           | Query the message template linked to a single number under the WhatsApp app via API        |
-| [Create Message Template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createTemplate)         | Create a new message template for a specific single number under the WhatsApp app          |
-| [Edit message template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-updateTemplate)           | Edit the specified message template for the specified single number under the WhatsApp app |
-| [Delete Message Template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteTemplate)         | Delete the template information for the specified name under the WhatsApp number via API   |
-| [Upload Sample Template File](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadTemplateFile) | Upload media files for configuration template examples                                     |
+| Documentation                                                                                                                                         |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Statistical analysis](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--analytics)                                                          |
+| [Block-Users](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--Block-Users)                                                                 |
+| [Business-Profiles](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--Business-Profiles)                                                     |
+| [Address book entry](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--contactBook)                                                          |
+| [Dialogue components (opening remarks and shortcut commands)](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--conversationalAutomation)    |
+| [create-template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createTemplate)                                                    |
+| [CTWA-dataset](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--CTWA-dataset)                                                               |
+| [Delete message template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-deleteTemplate)                                            |
+| [Query number information](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getPhone)                                                 |
+| [Query message template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getTemplate)                                                |
+| [Query a single template based on template ID](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--getTemplateById)                            |
+| [QR code management](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--QRCode)                                                               |
+| [Estimated number of people covered and cost (reachestimate)](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--reachestimate)               |
+| [SMB](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--SMB)                                                                                 |
+| [Template library](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--template-library)                                                       |
+| [update-template](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-updateTemplate)                                                    |
+| [Upload template sample file](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-uploadTemplateFile)                                    |
+| [Business account (Username) management](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--username)                                         |
+| [WhatsApp Group Management API Interconnection Document](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--wa-group)                         |
+| [Create stream](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-createFlow)                                                   |
+| [Create message template asynchronously](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-createTemplateAsync)                 |
+| [Delete flow draft](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-deleteFlowDraft)                                          |
+| [Discard the published stream](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-deprecateFlow)                                 |
+| [WhatsApp Flows Endpoint Development Guide](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-endpointFlow)                     |
+| [Custom endpoint WhatsApp Flow complete access example](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-exampleFlow)          |
+| [WhatsApp-API-getFlowJson](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-getFlowJson)                                       |
+| [Query the stream preview address based on the stream ID](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-getPreviewByFlowId) |
+| [publish stream](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-publishFlow)                                                 |
+| [Query flow information based on flow ID](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-queryFlowsById)                     |
+| [Query the stream list based on whatsapp number](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-queryFlowsByPhone)           |
+| [Update stream](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-updateFlow)                                                   |
+| [Update stream JSON](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-updateFlowJson)                                          |
+| [Upload business public key](https://github.com/nxtele/http-api-document-en/wiki/wa-gl--WhatsApp-API-uploadPublicKey)                                 |
 
 ## WhatsApp Integrators
 
-| Title                                                                                                           | Description                                                                    |
-| :-------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [Embedded Page Login](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-login)                   | Initiate login service via API (for integrators only)                          |
-| [Create Customer Application](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createApp)       | Initiate customer application creation service via API (for integrators only)  |
-| [List of numbers used by customers](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-phoneList) | Query the list of numbers for the customer's application via API               |
-| [Get Verification code](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getCode)               | Initiate the verification code service via API (for integrators only)          |
-| [Verify Code](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-checkCode)                       | Verify a code via API (for integrators only)                                   |
-| [Create Local Client](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createClient)            | Initiate the creation of a local client service via API (for integrators only) |
+| Documentation                                                                                                                     |
+| :-------------------------------------------------------------------------------------------------------------------------------- |
+| [WhatsApp integrator verification code interface](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-checkCode)     |
+| [WhatsApp-API-createApp](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createApp)                              |
+| [WhatsApp integrator creates client interface](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-createClient)     |
+| [WhatsApp integrator gets verification code interface](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-getCode)  |
+| [WhatsApp Integrator Integration Guide](https://github.com/nxtele/http-api-document-en/wiki/wa-jcs--WhatsApp-API-integratorGuide) |
+| [Integrator login](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-login)                                        |
+| [Number list for client application](https://github.com/nxtele/http-api-document-en/wiki/WhatsApp-API-phoneList)                  |
+
+## WhatsApp Business Management
+
+| Documentation                                                                                                        |
+| :------------------------------------------------------------------------------------------------------------------- |
+| [01 Overview](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--01-overview)                               |
+| [02 Access](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--02-onboarding)                               |
+| [03 Knowledge Configuration](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--03-knowledge-configuration) |
+| [04-connectors-and-tools](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--04-connectors-and-tools)       |
+| [05 Operation](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--05-operations)                            |
+| [06 Webhook Receipt](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--06-webhook)                         |
+| [07 User Case](https://github.com/nxtele/http-api-document-en/wiki/wa-mba--07-usecase)                               |
 
 ## Private Numbers
 
