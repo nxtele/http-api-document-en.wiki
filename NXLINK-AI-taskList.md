@@ -39,8 +39,8 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | **maxCallsAnsweredRate** | double | No | 100.0 | Maximum Answer Rate range (0.0 - 100.0). |
 | **minTaskTotalQuantity** | integer | No | 100 | Minimum total customers in task. |
 | **maxTaskTotalQuantity** | integer | No | 1000 | Maximum total customers in task. |
-| **pageNumber** | integer | Yes | 1 | Page number. Default is 1. |
-| **pageSize** | integer | Yes | 10 | Page size. Default is 10, maximum is 1000. |
+| **pageNumber** | integer | No | 1 | Page number, starting at 1. Defaults to 1 if omitted. |
+| **pageSize** | integer | No | 10 | Page size from 1 to 1000. Defaults to 10 if omitted. |
 
 ### Request Example
 
@@ -50,10 +50,6 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 {
   "createStartTs": 1746583929,
   "createEndTs": 1746583929,
-  "minCallsAnsweredRate": "",
-  "maxCallsAnsweredRate": "",
-  "minTaskTotalQuantity": "",
-  "maxTaskTotalQuantity": "",
   "pageNumber": 1,
   "pageSize": 10
 }
@@ -65,6 +61,15 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | code | Integer | Result code |
 | message | String | Result message |
 | traceId | String | Trace ID for request tracking |
+| data | Object | Paginated payload. |
+
+### Pagination Object (`data`)
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| code | Integer | Result field within the pagination object. May be null. Use the top-level `code`. |
+| message | String | Result message within the pagination object. May be null. |
+| traceId | String | Trace ID within the pagination object. May be null. |
 | total | Integer | Total number of records |
 | pageNumber | Integer | Current page number |
 | pageSize | Integer | Page size |
@@ -92,6 +97,8 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | shutdownAt | Long | Scheduled pause timestamp (when `startupType = 2`) |
 | startupBy | String | Operator who started the task (when `startupType = 1`) |
 | routeId | String | Selected route ID |
+| zoneSecond | Integer | Task time zone offset in seconds. |
+| weekDay | String | Allowed dialing weekdays as a decimal string containing a bitmask. The lowest bit is Monday. For example, `"31"` allows Monday through Friday. |
 | maxCall | Integer | Maximum concurrent calls |
 | importType | Integer | User import type |
 | funcFlag | Integer | Function flag |
@@ -100,8 +107,8 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | agentGroupId | String | Agent group ID |
 | taskCallbackUrl | String | Callback URL |
 | createTs | Long | Creation timestamp (seconds) |
-| orderMaxCall | Long | Maximum dial attempts per order |
-| replayInterval | Long | Replay interval |
+| orderMaxCall | Long | Maximum dial attempts per contact, including the first call. |
+| replayInterval | Long | Redial interval in seconds. |
 | statInfo | Object | Statistics information |
 
 ---
@@ -125,7 +132,7 @@ NXLink has deployed multiple service regions globally. Please select the corresp
 | manualFailCount | Integer | Manual transfer failed call count |
 | createTs | Long | Creation timestamp (seconds) |
 | answerRate | String | Answer rate (answered calls / total calls) |
-| dialProgress | String | Dialing progress (dialed orders / total orders) |
+| dialProgress | String | Outbound progress, calculated as finished orders divided by total orders. |
 | finishRate | String | Completion rate (finished orders / total orders) |
 | manualAnswerRate | String | Manual transfer success rate (manual answered / (manual answered + manual failed)) |
 | avgCallDuration | Integer | Average call duration in seconds (total call duration / answered calls) |
@@ -142,61 +149,65 @@ NXLink has deployed multiple service regions globally. Please select the corresp
   "code": 0,
   "message": "success",
   "traceId": "3287f5aa-b8db-4dd7-97b0-03fabac2f4c7",
-  "total": 20,
-  "pageNumber": 1,
-  "pageSize": 10,
-  "list": [
-    {
-      "id": 74,
-      "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
-      "saasUserId": 203,
-      "userTaskId": "",
-      "other": "task-batch-20260325",
-      "autoFlowId": 158,
-      "taskStatus": 5,
-      "pauseReason": null,
-      "taskName": "update_task_name_xxx1",
-      "taskDesc": "update_task_desc_xxx2",
-      "taskKeep": 0,
-      "startupType": 2,
-      "startupAt": 1731581880,
-      "shutdownAt": null,
-      "startupBy": "",
-      "routeId": "CJq6rtX2lg",
-      "maxCall": 0,
-      "importType": 0,
-      "funcFlag": 0,
-      "maxRingTime": 0,
-      "strategyId": "",
-      "agentGroupId": "",
-      "taskCallbackUrl": "",
-      "createTs": 1731663717,
-      "statInfo": {
-        "id": 72,
+  "data": {
+    "code": null,
+    "message": null,
+    "traceId": null,
+    "total": 20,
+    "pageNumber": 1,
+    "pageSize": 10,
+    "list": [
+      {
+        "id": 74,
         "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
+        "userTaskId": "",
+        "other": "task-batch-20260325",
         "autoFlowId": 158,
-        "answerOrderCount": 0,
-        "finishOrderCount": 0,
-        "totalOrderCount": 0,
-        "dialedOrderCount": 0,
-        "totalCallElapsed": 0,
-        "answerCallCount": 0,
-        "totalCallCount": 0,
-        "manualElapsed": 0,
-        "manualAnswerCount": 0,
-        "manualFailCount": 0,
+        "taskStatus": 5,
+        "pauseReason": null,
+        "taskName": "update_task_name_xxx1",
+        "taskDesc": "update_task_desc_xxx2",
+        "taskKeep": 0,
+        "startupType": 2,
+        "startupAt": 1731581880,
+        "shutdownAt": null,
+        "startupBy": "",
+        "routeId": "CJq6rtX2lg",
+        "maxCall": 0,
+        "importType": 0,
+        "funcFlag": 0,
+        "maxRingTime": 0,
+        "strategyId": "",
+        "agentGroupId": "",
+        "taskCallbackUrl": "",
         "createTs": 1731663717,
-        "answerRate": null,
-        "dialProgress": null,
-        "finishRate": null,
-        "manualAnswerRate": null,
-        "avgCallDuration": null,
-        "avgManualDuration": null
-      },
-      "orderMaxCall": null,
-      "replayInterval": null
-    }
-  ]
+        "statInfo": {
+          "id": 72,
+          "taskId": "52145b00-abc9-4a87-94c2-ed1e1e42ec1c",
+          "autoFlowId": 158,
+          "answerOrderCount": 0,
+          "finishOrderCount": 0,
+          "totalOrderCount": 0,
+          "dialedOrderCount": 0,
+          "totalCallElapsed": 0,
+          "answerCallCount": 0,
+          "totalCallCount": 0,
+          "manualElapsed": 0,
+          "manualAnswerCount": 0,
+          "manualFailCount": 0,
+          "createTs": 1731663717,
+          "answerRate": null,
+          "dialProgress": null,
+          "finishRate": null,
+          "manualAnswerRate": null,
+          "avgCallDuration": null,
+          "avgManualDuration": null
+        },
+        "orderMaxCall": null,
+        "replayInterval": null
+      }
+    ]
+  }
 }
 ```
 ## Error Codes 

@@ -44,8 +44,8 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | Parameter | Type | Required | Example Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **name** | String | No | `"Parcel Notification"` | AI Agent name, supports fuzzy matching |
-| **pageNumber** | Integer | Yes | `1` | Page number. Default is `1` |
-| **pageSize** | Integer | Yes | `10` | Page size. Default is `10`, maximum is `1000` |
+| **pageNumber** | Integer | No | `1` | Page number, starting at 1. Defaults to 1 if omitted. |
+| **pageSize** | Integer | No | `10` | Page size from 1 to 1000. Defaults to 10 if omitted. |
 
 ---
 
@@ -98,11 +98,11 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | engineModel | Integer | Engine mode. `0` = Normal engine, `1` = AI engine (see `EngineTypeEnum`) |
 | engineVersion | String | AI engine version tier. Supported values: `basic`, `standard`, `pro` |
 | language | String | Language |
-| voiceId | Integer | Voice ID |
+| voiceId | Long | Voice ID |
 | voiceName | String | Voice name |
 | version | Integer | Version number |
-| userId | Long | Creator ID |
-| userName | String | Creator account |
+| userId | Long | Creator ID. Currently unset. |
+| userName | String | Creator account. Currently unset. |
 | createTime | String | Creation time |
 | updateTime | String | Update time |
 
@@ -145,8 +145,8 @@ Note: The actual response field names are `engineModel` and `engineVersion`, whi
         "voiceId": 9,
         "voiceName": "Chinese - Male - Deep Tone",
         "version": 134,
-        "userId": 10001,
-        "userName": "demo_user_001",
+        "userId": null,
+        "userName": null,
         "createTime": "2025-06-05 14:26:41",
         "updateTime": "2026-03-25 11:29:05"
       },
@@ -161,8 +161,8 @@ Note: The actual response field names are `engineModel` and `engineVersion`, whi
         "voiceId": 9,
         "voiceName": "Chinese - Female - Warm Tone",
         "version": 132,
-        "userId": 10002,
-        "userName": "demo_user_002",
+        "userId": null,
+        "userName": null,
         "createTime": "2025-03-01 10:00:00",
         "updateTime": "2026-03-25 09:00:00"
       }

@@ -6,7 +6,7 @@ This callback is used to receive task status change notifications from NXLink AI
 
 ## API Information
 
-- **Callback URL**: The callback is sent to the `taskCallbackUrl` specified when creating the task via API. If that field is not provided, the callback is sent to the AI Agent task status callback URL configured in the NXLink management console. If neither is configured, no callback is sent
+- **Callback URL**: Uses the `taskCallbackUrl` provided at task creation. Events from task creation and platform management operations can use the task status callback configured in the console when that field is omitted. Scheduler events such as scheduled starts and automatic completion use the task’s own `taskCallbackUrl`.
 - **Description**: Receives task status callback notifications
 - **Method**: `POST`
 - **Content-Type**: `application/json`
@@ -39,7 +39,10 @@ This callback is used to receive task status change notifications from NXLink AI
 | autoFlowName | String | AI Agent name |
 | taskName | String | Task name |
 | taskDesc | String | Task description |
+| previousTaskStatus | Integer | Task status before the change. May be null for the initial event. |
 | taskStatus | Integer | Task status. See the reference table below |
+| statusEventKey | String | Task status event identifier for deduplication. May be empty for older events. |
+| statusEventTs | Long | Status event time in Unix milliseconds. May be null for older events. |
 | pauseReason | Integer | Pause reason. It may be empty when the task is not paused |
 | taskKeep | Integer | Keep-alive flag: `0` = disabled, `1` = enabled |
 | startupType | Integer | Startup type: `1` = manual, `2` = scheduled, `3` = immediate |
@@ -47,7 +50,7 @@ This callback is used to receive task status change notifications from NXLink AI
 | shutdownAt | Long | Scheduled stop timestamp in seconds. Present when `startupType = 2` |
 | routeId | String | Selected route ID |
 | createTs | Long | Task creation timestamp in seconds |
-| statInfo | Object | Snapshot of task statistics at the time the callback is triggered |
+| statInfo | Object | Task statistics read before the callback is sent. |
 
 ---
 
@@ -67,7 +70,7 @@ This callback is used to receive task status change notifications from NXLink AI
 | manualFailCount | Integer | Manual transfer failed call count |
 | createTs | Long | Statistics creation timestamp in seconds |
 | answerRate | String | Answer rate |
-| dialProgress | String | Dialing progress |
+| dialProgress | String | Dialing progress, calculated as dialed orders divided by total orders. |
 | finishRate | String | Completion rate |
 | manualAnswerRate | String | Manual transfer success rate |
 | avgCallDuration | Integer | Average call duration in seconds |
@@ -91,7 +94,7 @@ This callback is used to receive task status change notifications from NXLink AI
 ### Notes
 
 1. The `taskStatus` values are aligned with the AI Agent task list API.
-2. `statInfo` is the current task statistics snapshot at the moment the callback is sent.
+2. Status fields come from the event. Statistics are read before delivery and may be newer than the event.
 3. If signature verification is enabled by the customer, the callback headers can be validated using the standard AI Agent OpenAPI header rules.
 
 ---
@@ -107,7 +110,10 @@ This callback is used to receive task status change notifications from NXLink AI
   "autoFlowName": "Quick Notification",
   "taskName": "Customer Follow-up Task 0325",
   "taskDesc": "Customer satisfaction follow-up after purchase",
+  "previousTaskStatus": 1,
   "taskStatus": 2,
+  "statusEventKey": "task-status-event-example",
+  "statusEventTs": 1746583929000,
   "pauseReason": null,
   "taskKeep": 0,
   "startupType": 2,
@@ -137,33 +143,6 @@ This callback is used to receive task status change notifications from NXLink AI
 }
 ```
 
-### Response Body Parameters
+## Acknowledging Delivery
 
-| Parameter | Type | Required | Example Value | Description |
-|----------|------|----------|---------------|-------------|
-| code | Integer | Yes | `0` | Business response code. `0` indicates success |
-| data | Object | No | `""` | Business data payload |
-
----
-
-## Response Example
-
-### Body Example
-
-```json
-{
-  "code": 0,
-  "data": ""
-}
-```
-
-## Error Codes
-
-Code | Description
--- | --
-1001 | Authentication failed (missing public parameters)
-1002 | Authentication failed (parameter error)
-1003 | Authentication failed (invalid signature)
-1004 | Authentication failed (timestamp expired)
-1005 | Authentication failed (insufficient authority)
-20000 | Business Error
+Return HTTP `200 OK` after accepting the callback. The response body may be empty. The sender ignores the body and treats other HTTP status codes as failures that may trigger a retry. When available, use `statusEventKey` to deduplicate deliveries.

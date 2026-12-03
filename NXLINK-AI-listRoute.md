@@ -44,8 +44,8 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | Parameter | Type | Required | Example Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **routeName** | String | No | `"MX-Router"` | Route name, supports fuzzy matching |
-| **pageNumber** | Integer | Yes | `1` | Page number. Default is `1` |
-| **pageSize** | Integer | Yes | `100` | Page size. Default is `100`, maximum is `1000` |
+| **pageNumber** | Integer | No | `1` | Page number, starting at 1. Defaults to 1 if omitted. |
+| **pageSize** | Integer | No | `100` | Page size from 1 to 1000. Defaults to 100 if omitted. |
 
 ---
 

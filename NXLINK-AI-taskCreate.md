@@ -43,12 +43,13 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 
 | Parameter | Type | Required | Example Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **userTaskId** | String | No | `"EXT-TASK-202603250001"` | User-defined task ID. A globally unique value is recommended for reconciliation and querying |
+| **userTaskId** | String | No | `"EXT-TASK-202603250001"` | Caller-defined task ID. If supplied, it must be unique within the tenant. A duplicate returns business code `20000`. |
 | **other** | String | No | `"task-batch-20260325"` | Task passthrough field. The same value is returned in the task status callback and task list API |
 | **taskName** | String | Yes | `"Customer Follow-up Task 0325"` | Task name |
 | **taskDesc** | String | No | `"Customer satisfaction follow-up after purchase"` | Task description |
-| **autoFlowId** | Long | Yes | `197` | AI Agent ID. You can obtain it from [List AI Agents](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-List-Flow) |
-| **routeId** | String | Yes | `"y29ND1X4kkCG_nC576sALEkvg3HjEqde"` | Route ID. You can obtain it from [List Routes](https://github.com/nxtele/http-api-document-en/wiki/AI-Agent-List-Route) |
+| **autoFlowId** | Long | Yes | `197` | AI Agent ID. You can obtain it from [List AI Agents](https://github.com/nxtele/http-api-document-en/wiki/NXLINK-AI-listFlow) |
+| **agentGroupId** | String | Conditional | `"12345"` | Required when the published AI Agent workflow takes the human-transfer group from the task. Use the skill group ID for Omni tenants or the agent group number for legacy CC tenants. Omit this field for other workflows. |
+| **routeId** | String | Yes | `"y29ND1X4kkCG_nC576sALEkvg3HjEqde"` | Route ID. You can obtain it from [List Routes](https://github.com/nxtele/http-api-document-en/wiki/NXLINK-AI-listRoute) |
 | **taskKeep** | Integer | Yes | `0` | Keep-alive flag: `0` = disabled, `1` = enabled |
 | **startupType** | Integer | Yes | `1` | Startup type: `1` = manual, `2` = scheduled, `3` = immediate |
 | **startupAt** | Long | No | `1746583929` | Required when `startupType = 2`; scheduled start timestamp in seconds |
@@ -59,12 +60,12 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | **secondFifteen** | String | Yes | `"9,10,11,14,15,16,17"` | Allowed hours for the second 15-minute slot of each hour, corresponding to `HH:15~HH:30` |
 | **thirdFifteen** | String | Yes | `"9,10,11,14,15,16,17"` | Allowed hours for the third 15-minute slot of each hour, corresponding to `HH:30~HH:45` |
 | **fourthFifteen** | String | Yes | `"9,10,11,14,15,16,17"` | Allowed hours for the fourth 15-minute slot of each hour, corresponding to `HH:45~HH+1:00` |
-| **orderMaxCall** | Integer | Yes | `1` | Maximum redial attempts per contact |
-| **replayInterval** | Integer | Yes | `600` | Redial interval in seconds. For example, 10 minutes = `600` |
+| **orderMaxCall** | Long | Yes | `1` | Maximum redial attempts per contact |
+| **replayInterval** | Long | Yes | `600` | Redial interval in seconds. For example, 10 minutes = `600` |
 | **maxCall** | Integer | No | `20` | Maximum concurrent calls. `0` means the system default behavior is used |
 | **maxRingTime** | Integer | No | `40` | Maximum ringing time in seconds. `0` means the system default behavior is used |
 | **taskCallbackUrl** | String | No | `"https://example.com/webhook/task"` | Callback URL for task status changes |
-| **callCallbackUrl** | String | No | `"https://example.com/webhook/call"` | Callback URL when a call ends. The API value takes priority. If omitted, the page configuration is used. If neither is configured, no callback is sent |
+| **callCallbackUrl** | String | No | `"https://example.com/webhook/call"` | Call record callback URL for the contacts imported with this request. If omitted, the console call record callback setting applies. |
 | **countryCode** | String | No | `"86"` | Default country code. Use this when phone numbers in `callList` do not include the country code |
 | **callList** | Array | No |  | Initial contact list imported during task creation. Omit or pass an empty array to create an empty task first and import contacts later |
 
@@ -74,7 +75,7 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 
 | Parameter | Type | Required | Example Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| **contactId** | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh"` | Contact ID (globally unique) |
+| **contactId** | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh"` | Contact ID, unique within the task. |
 | **other** | String | No | `"contact-ext-001"` | Contact passthrough field. The same value is returned in the call record callback |
 | **name** | String | Yes | `"Jones"` | Contact name |
 | **phoneNumber** | String | Yes | `"13800000001"` | Phone number |
@@ -87,7 +88,7 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | Parameter | Type | Required | Example Value | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | **name** | String | Yes | `"customerName"` | Variable name. It must match an existing variable defined in the workflow |
-| **value** | Object | No | `"Lucy"` | Variable value |
+| **value** | Object | No | `"Lucy"` | Variable value. Values are converted to strings before import. Send a string to control its representation. |
 
 ---
 
@@ -116,6 +117,8 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 ### Notes
 
 1. If you only want to create an empty task, omit `callList` or pass an empty array, then import contacts later through the append-contacts API.
+2. The response can contain `code: 0` when individual contacts fail to import. Check `successCount`, `totalCount`, and `errList`. If creation or import throws an exception and the request fails as a whole, the task and its initial contact import are rolled back together.
+3. If the workflow reads the human-transfer group from a contact variable, every importable contact must resolve to a valid skill group ID (Omni) or agent group number (legacy CC). A missing, malformed, inaccessible, or unverifiable group causes the entire import to fail.
 
 ---
 

@@ -199,33 +199,6 @@ This callback is used to receive call record notifications from NXLink AI Agent 
 }
 ```
 
-### Response Body Parameters
+## Acknowledging Delivery
 
-| Parameter | Type | Required | Example Value | Description |
-|----------|------|----------|---------------|-------------|
-| code | Integer | Yes | `0` | Business response code. `0` indicates success |
-| data | Object | No | `{}` | Business data payload |
-
----
-
-## Response Example
-
-### Body Example
-
-```json
-{
-  "code": 0,
-  "data": ""
-}
-```
-
-## Error Codes 
-
-Code | Description
--- | --
-1001 | Authentication failed (missing public parameters)
-1002 | Authentication failed (parameter error)
-1003 | Authentication failed (invalid signature)
-1004 | Authentication failed (timestamp expired)
-1005 | Authentication failed (insufficient authority)
-20000| Business Error
+Return HTTP `200 OK` after accepting the callback. The response body may be empty. The sender ignores the body and treats other HTTP status codes as failures that may trigger a retry. Use `callId` to deduplicate deliveries.

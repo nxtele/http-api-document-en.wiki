@@ -55,7 +55,7 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 
 | Parameter | Type | Required | Example | Description |
 |---------|------|----------|---------|-------------|
-| contactId | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh"` | Contact ID (globally unique) |
+| contactId | String | Yes | `"52145b00-abc9-4a87-94c2-ed1e1e42x4rfvmh"` | Contact ID, unique within the task. |
 | other | String | No | `"contact-ext-001"` | Contact passthrough field. The same value is returned in the call record callback |
 | name | String | Yes | `"Jones"` | Contact name |
 | phoneNumber | String | Yes | `"86130XXXX"` | Phone number |
@@ -68,7 +68,7 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 | Parameter | Type | Required | Example | Description |
 |---------|------|----------|---------|-------------|
 | name | String | Yes | `"key1"` | Variable name (must match an existing variable in the workflow) |
-| value | Object | No | `"value1"` | Variable value |
+| value | String | No | `"value1"` | Variable value, sent as a string. |
 
 ---
 
@@ -77,6 +77,9 @@ NXLink is deployed across multiple global regions. Please select the appropriate
 1. `callCallbackUrl` uses the value provided in the current API request first. If omitted, the system uses the value configured on the page. If neither is configured, no callback will be sent.
 2. `taskId` is the internal system task ID, and `userTaskId` is the caller-defined task ID. If both are provided, `userTaskId` is used first to locate the task.
 3. At least one of `taskId` or `userTaskId` must be provided.
+4. Contacts can be appended when the task is Ready (`1`), In Progress (`2`), or Paused (`5`). The request fails if a contact ID is repeated in the request or already exists in the task.
+5. If individual numbers fail to import, read `data.successCount` and `data.errList` to reconcile the import results.
+6. If the workflow reads the human-transfer group from a contact variable, every importable contact must resolve to a valid skill group ID (Omni) or agent group number (legacy CC). A missing, malformed, inaccessible, or unverifiable group causes the entire import to fail.
 
 ---
 

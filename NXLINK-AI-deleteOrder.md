@@ -1,6 +1,6 @@
 # Delete Contacts from a Task
 
-Remove existing contacts (orders) from an outbound task.
+Stop further calls to a contact in an outbound task by removing its pending call records.
 
 - **URL**: `https://api-hk.nxlink.ai/openapi/aiagent/order/delete`
 - **Method**: `POST`
@@ -43,7 +43,7 @@ NXLink is deployed across multiple global regions. Choose the endpoint that matc
 | userTaskId | String | No | `"EXT-TASK-202603250001"` | Caller-defined task ID. Recommended as the preferred identifier. At least one of `taskId` or `userTaskId` is required |
 | contactId | String | Yes | `"52145b00-abc9-4a87-94c2-56hu4rfo"` | Contact ID |
 
-> **Note**: Only contacts in the **Pending / Not Started** state can be deleted.
+> **Note**: The request fails if the contact is completed or has no pending call records. On success, the pending call records are removed and the contact is marked as manually stopped.
 >
 > If both `taskId` and `userTaskId` are provided, `userTaskId` is used first to locate the task.
 
@@ -64,17 +64,7 @@ NXLink is deployed across multiple global regions. Choose the endpoint that matc
 | code | Integer | Result code |
 | message | String | Result message |
 | traceId | String | Trace ID for request tracking |
-| data | Array | Response payload, returns an array of UUIDs |
-
----
-
-### Data Element
-
-| Parameter | Type | Description |
-|----------|------|-------------|
-| callId | Integer | Call ID |
-
----
+| data | Null | Null on success. |
 
 ## Response Example
 

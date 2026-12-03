@@ -45,14 +45,14 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 |---------|------|----------|---------|-------------|
 | taskId | String | No | `"52145b00-abc9-4a87-94c2-ed1e1e42ec1c"` | Task ID, which is the internal system task ID. At least one of `taskId` or `userTaskId` is required. If both are provided, `userTaskId` takes priority |
 | userTaskId | String | No | `"EXT-TASK-202603250001"` | Caller-defined task ID. Recommended as the preferred identifier. At least one of `taskId` or `userTaskId` is required |
-| startTs | Integer | No | `1736215928` | Start timestamp (seconds) |
-| endTs | Integer | No | `1746583929` | End timestamp (seconds) |
+| startTs | Integer | No | `1736215928` | Filter by call start time from this Unix timestamp in seconds, inclusive. |
+| endTs | Integer | No | `1746583929` | Filter by call start time through this Unix timestamp in seconds, inclusive. |
 | callId | String | No | `"call_2023112501234"` | Call ID |
 | phone | String | No | `"1380xxxxx"` | Phone number |
 | callResult | Integer | No | `1` | Call result code |
-| userIntent | String | No | `"Interested"` | Conversation tag (available when callResult is 1, 3, 17, or 21) |
+| userIntent | String | No | `"Interested"` | Conversation tags separated by commas (ASCII or full-width). Matches any supplied tag exactly. |
 | pageNumber | Integer | Yes | `1` | Page number |
-| pageSize | Integer | Yes | `10` | Page size |
+| pageSize | Integer | Yes | `10` | Page size from 10 to 1000. |
 | minElapsed | Long | No | `60` | Minimum call duration (seconds) |
 | maxElapsed | Long | No | `300` | Maximum call duration (seconds) |
 
@@ -65,10 +65,7 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
   "userTaskId": "EXT-TASK-202603250001",
   "startTs": 1736238951,
   "endTs": 1746606952,
-  "callId": "",
-  "phone": "",
-  "callResult": "",
-  "userIntent": "",
+  "userIntent": "Interested,Follow-up",
   "pageNumber": 1,
   "pageSize": 10,
   "minElapsed": 0,
@@ -90,6 +87,9 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
 
 | Field | Type | Description |
 |------|------|-------------|
+| code | Integer | Result field within the pagination object. May be null. Use the top-level `code`. |
+| message | String | Result message within the pagination object. May be null. |
+| traceId | String | Trace ID within the pagination object. May be null. |
 | total | Integer | Total number of records |
 | pageNumber | Integer | Current page number |
 | pageSize | Integer | Page size |
@@ -232,6 +232,9 @@ NXLink is deployed across multiple global regions. Please choose the appropriate
   "message": "success",
   "traceId": null,
   "data": {
+    "code": null,
+    "message": null,
+    "traceId": null,
     "total": 4,
     "pageNumber": 1,
     "pageSize": 10,
